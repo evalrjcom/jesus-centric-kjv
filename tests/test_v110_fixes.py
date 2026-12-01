@@ -20,7 +20,8 @@ def test_version_constants_agree():
     for rel in (".github/workflows/process-kjv.yml", ".github/workflows/rule-suggestion-pr.yml",
                 ".github/ISSUE_TEMPLATE/rule-suggestion.yml"):
         assert f"version {jk.__version__}" in (ROOT / rel).read_text(), rel
-    for rel in ("tools/suggestion_to_rule.py", "tests_browser/test_viewer.py"):
+    for rel in ("tools/suggestion_to_rule.py", "tests_browser/test_viewer.py", "red_letter.py",
+                "tools/build_red_letter.py", "tests/test_red_letter.py"):   # CHANGED v1.5.0
         assert f"Version: {jk.__version__}" in (ROOT / rel).read_text(), rel
     assert f"(v{jk.__version__})" in (ROOT / "README.md").read_text()
 

@@ -1,4 +1,4 @@
-"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 1.4.2
+"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 1.5.0
 
 Kept out of tests/ because it needs Playwright and Chromium:
   python3 -m pip install 'playwright>=1.45,<2' pytest && python3 -m playwright install --with-deps chromium
@@ -235,3 +235,42 @@ def test_share_sends_the_link_once(page):
     assert "Gen" in d["url"]
     assert d["url"] not in d["text"] and "http" not in d["text"]
     assert d["text"].startswith("\u201CIn the beginning GOD created")
+
+
+# ---- v1.5.0: words of JESUS ---------------------------------------------------------------------------
+def test_words_of_jesus_red_italic_in_quotes(page):
+    open_at(page, "#John/3/3")
+    v = page.locator('.verse[data-ref="3:3"] .verse-text')
+    html = v.inner_html()
+    assert html.index('class="jq jq-o"') < html.index('<span class="jw">Truly, truly')
+    assert html.rstrip().endswith('<span class="jq jq-c" aria-hidden="true"></span>')
+    jw = v.locator(".jw").first
+    assert jw.evaluate("e => getComputedStyle(e).fontStyle") == "italic"
+    red = page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--red').trim()")
+    assert jw.evaluate("e => getComputedStyle(e).color") == page.evaluate(
+        "c => { const d = document.createElement('div'); d.style.color = c; document.body.append(d);"
+        " const x = getComputedStyle(d).color; d.remove(); return x; }", red)
+    # the quotation marks come from CSS, so the verse text itself is unchanged
+    assert v.evaluate("e => e.textContent").startswith("JESUS answered and said to him, Truly")
+    assert v.locator(".jq-o").evaluate("e => getComputedStyle(e, '::before').content") == '"\u201c"'
+
+
+def test_words_toggle_and_persistence(page):
+    open_at(page, "#Mark/5/41")
+    sel = '.verse[data-ref="5:41"]'
+    assert page.inner_html(sel).count('class="jw"') == 3
+    page.click("#wordsToggle")
+    assert 'class="jw"' not in page.inner_html(sel)
+    assert page.get_attribute("#wordsToggle", "aria-pressed") == "false"
+    page.reload()
+    page.wait_for_selector(sel)
+    assert 'class="jw"' not in page.inner_html(sel)          # remembered
+    page.click("#wordsToggle")
+    assert page.inner_html(sel).count('class="jw"') == 3
+
+
+def test_viewer_works_without_red_letter_file(page):
+    page.route("**/red_letter.json", lambda r: r.fulfill(status=404, body="nope"))
+    open_at(page, "#John/3/3")
+    assert 'class="jw"' not in page.inner_html('.verse[data-ref="3:3"]')
+    assert page.is_hidden("#wordsToggle")
