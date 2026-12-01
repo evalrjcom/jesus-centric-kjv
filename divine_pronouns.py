@@ -29,14 +29,14 @@ How a pronoun is resolved (heuristic, tuned for precision):
       exclude = he (not divine)
   * Which resolved referents carry [JESUS]: JESUS_REFERENTS (mark="jesus", default) or all (mark="all").
 
-Version: 1.5.0
+Version: 1.5.1
 """
 import csv
 import io
 import re
 from pathlib import Path
 
-__version__ = "1.5.0"
+__version__ = "1.5.1"
 
 JESUS_MARK = "[JESUS]"
 ACTIONS = ("include", "divine", "exclude")   # CHANGED v1.4.0: + divine (HE without [JESUS])
@@ -141,6 +141,7 @@ TOKEN = re.compile(
 DIVINE_RES = [(re.compile(rf"^(?:{p})$"), c) for p, c in DIVINE_PATTERNS]
 SPEECH_VERBS = {"said", "says", "saith", "saying", "answered", "written", "cried", "sware",
                 "swore", "testified", "prayed"}
+INVERSION_VERBS = {"said", "says", "saith", "answered", "answers", "answereth", "cried", "cries", "crieth"}  # v1.5.1
 PREDICATE_VERBS = {"is", "was", "be", "art", "are", "am", "were", "became", "become", "been"}
 APPOSITIVE = re.compile(r"^,\s+(?:even\s+)?(?:the\s+|our\s+|my\s+)?(?P<d>"
                         + "|".join(f"(?:{p})" for p, _ in DIVINE_PATTERNS) + r"|Spirit|Father|Son)(?![\w\[])")
@@ -265,6 +266,14 @@ class Resolver:
                     cur_subject = None
             pw = [w for w in prev_words if w not in DETERMINERS]
             subj = (not pw) or pw[-1] in SUBJECT_PREV or quote_opened   # first word of a quote too
+            # NEW v1.5.1: KJV inverted subject, "Then saith JESUS unto him", "And said Peter": a name right
+            # after a sentence-initial speech verb is its subject, so the 'him' that follows is someone else
+            # (Mt 4:10: "Then says JESUS to him, Get you hence, Satan" was HIM[JESUS]).
+            # Narration only: "Thus says the LORD" opens a prophet's speech, and its LORD must not become the
+            # antecedent of the narrator's next "And he said".
+            if (not subj and quote_start is None and pw and pw[-1] in INVERSION_VERBS
+                    and (len(pw) == 1 or pw[-2] in SUBJECT_PREV)):
+                subj = True
             quote_opened = False
             sentence_start = not prev_words
             if m.group("pron"):
