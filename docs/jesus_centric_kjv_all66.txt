@@ -55,7 +55,7 @@ GENESIS
 2:23: And Adam said, This is now bone of my bones, and flesh of my flesh: she shall be called Woman, because she was taken out of Man.
 2:24: Therefore shall a man leave his father and his mother, and shall cleave to his wife: and they shall be one flesh.
 2:25: And they were both naked, the man and his wife, and were not ashamed.
-3:1: Now the serpent was more subtil than any beast of the field which the LORD GOD had made. And HE said to the woman, Yes, has GOD said, You shall not eat of every tree of the garden?
+3:1: Now the serpent was more subtil than any beast of the field which the LORD GOD had made. And he said to the woman, Yes, has GOD said, You shall not eat of every tree of the garden?
 3:2: And the woman said to the serpent, We may eat of the fruit of the trees of the garden:
 3:3: But of the fruit of the tree which is in the midst of the garden, GOD has said, You shall not eat of it, neither shall you touch it, lest you die.
 3:4: And the serpent said to the woman, You shall not surely die:
@@ -1705,7 +1705,7 @@ EXODUS
 7:17: Thus says the LORD, In this you shall know that I am the LORD: look, I will smite with the rod that is in mine hand upon the waters which are in the river, and they shall be turned to blood.
 7:18: And the fish that is in the river shall die, and the river shall stink; and the Egyptians shall lothe to drink of the water of the river.
 7:19: And the LORD spoke to Moses, Say to Aaron, Take your rod, and stretch out yours hand upon the waters of Egypt, upon their streams, upon their rivers, and upon their ponds, and upon all their pools of water, that they may become blood; and that there may be blood throughout all the land of Egypt, both in vessels of wood, and in vessels of stone.
-7:20: And Moses and Aaron did so, as the LORD commanded; and HE lifted up the rod, and struck the waters that were in the river, in the sight of Pharaoh, and in the sight of his servants; and all the waters that were in the river were turned to blood.
+7:20: And Moses and Aaron did so, as the LORD commanded; and he lifted up the rod, and struck the waters that were in the river, in the sight of Pharaoh, and in the sight of his servants; and all the waters that were in the river were turned to blood.
 7:21: And the fish that was in the river died; and the river stank, and the Egyptians could not drink of the water of the river; and there was blood throughout all the land of Egypt.
 7:22: And the magicians of Egypt did so with their enchantments: and Pharaoh’s heart was hardened, neither did he listen to them; as the LORD had said.
 7:23: And Pharaoh turned and went into his house, neither did he set his heart to this also.
@@ -30632,7 +30632,7 @@ JAMES
 2:19: They went out from us, but they were not of us; for if they had been of us, they would no doubt have continued with us: but they went out, that they might be made manifest that they were not all of us.
 2:20: But you have an unction from the Holy One, and you know all things.
 2:21: I have not written to you because you know not the truth, but because you know it, and that no lie is of the truth.
-2:22: Who is a liar but he that denies that JESUS is the CHRIST[JESUS]? HE[JESUS] is antichrist, that denies the Father and the Son.
+2:22: Who is a liar but he that denies that JESUS is the CHRIST[JESUS]? He is antichrist, that denies the Father and the Son.
 2:23: Whoever denies the Son, the same has not the Father: (but) he that acknowledges the Son has the Father also.
 2:24: Let that therefore abide in you, which you have heard from the beginning. If that which you have heard from the beginning shall remain in you, you also shall continue in the Son, and in the Father.
 2:25: And this is the promise that HE has promised us, even eternal life.

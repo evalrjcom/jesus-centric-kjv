@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.4.1"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.4.2"""
 import sys
 from pathlib import Path
 
@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 import divine_pronouns as dp  # noqa: E402
 import jesus_centric_kjv_processor as jk  # noqa: E402
 
-BOOKS = ("Ge", "Ps", "Isa", "Mt", "Joh", "Heb")
+BOOKS = ("Ge", "Ex", "2Ki", "Ps", "Isa", "Mt", "Joh", "Eph", "Heb", "1Jo")   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
 
 
 @pytest.fixture(scope="module")
@@ -191,3 +191,17 @@ def test_cli_pronoun_mark_flag(tmp_path):
     jk.main([str(src), str(out), "--pronoun-mark", "all"])
     assert "darkness HE[JESUS] called" in out.read_text(encoding="utf-8")
     jk.PRONOUN_MARK = "jesus"
+
+
+# ---- v1.4.2: a divine name in a subordinate / relative clause is not the next sentence's 'he' ------------
+def test_serpent_not_god(run):
+    t, _ = run
+    assert "which the LORD GOD had made. And he said to the woman" in t["Ge 3:1"]
+
+
+def test_main_subject_rule_keeps_real_antecedents(run):
+    t, _ = run
+    assert "the LORD hearkened to him: for HE saw the oppression" in t["2Ki 13:4"]
+    assert "and HE[JESUS] is the saviour of the body" in t["Eph 5:23"]
+    assert "? He is antichrist" in t["1Jo 2:22"]          # the liar, not CHRIST
+    assert "and he lifted up the rod" in t["Ex 7:20"]      # Aaron (override)

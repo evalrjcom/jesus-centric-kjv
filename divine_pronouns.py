@@ -29,14 +29,14 @@ How a pronoun is resolved (heuristic, tuned for precision):
       exclude = he (not divine)
   * Which resolved referents carry [JESUS]: JESUS_REFERENTS (mark="jesus", default) or all (mark="all").
 
-Version: 1.4.1
+Version: 1.4.2
 """
 import csv
 import io
 import re
 from pathlib import Path
 
-__version__ = "1.4.1"
+__version__ = "1.4.2"
 
 JESUS_MARK = "[JESUS]"
 ACTIONS = ("include", "divine", "exclude")   # CHANGED v1.4.0: + divine (HE without [JESUS])
@@ -120,6 +120,7 @@ porter watchman workman warrior one whoever whosoever whoso everyone nobody some
 grandson firstborn bondman bondservant slave elder chief officer herdman keeper physician merchant poor needy
 upright simple slothful drunkard stranger sojourner traveller wayfaring builder smith potter carpenter
 """.split())
+RELATIVE_WORDS = {"which", "that", "whom", "who", "whose"}   # NEW v1.4.2
 GENERIC_FOLLOW = re.compile(r"^\s+(?:that|which|who|whom|whose)\b")
 SENT_ME = re.compile(r"^\s+(?:that|which|who)\s+(?:sent|has sent|hath sent)\s+me\b")
 # Words before a mention that leave it in subject position ("And JESUS said", "when the LORD saw").
@@ -175,7 +176,7 @@ def raw_title_flags(raw, phrase_rx):
 
 class Mention:
     __slots__ = ("kind", "cat", "verse", "sent", "clause", "subject", "csubj", "pron", "conf", "start", "end",
-                 "word", "generic", "ssubj", "quote", "wordno", "voc", "fp")
+                 "word", "generic", "ssubj", "quote", "wordno", "voc", "fp", "rel")
 
     def __init__(self, **kw):
         for k in self.__slots__:
@@ -293,6 +294,8 @@ class Resolver:
                 possessive = text[m.end():m.end() + 2] in ("’s", "'s")
                 mm = add("divine", cat, m, d, subj=subj and not possessive)
                 mm.voc = bool(prev_words) and prev_words[-1] == "o"
+                # NEW v1.4.2: subject of a relative clause ("the beast ... which the LORD GOD had made")
+                mm.rel = bool(pw) and pw[-1] in RELATIVE_WORDS
                 # "the word of the LORD came to him", "the anger of the LORD ... against him",
                 # "GOD's anger ... him": for 'him' these bind like a subject (him is someone else)
                 head = [w for w in prev_words if w not in DETERMINERS]
@@ -383,6 +386,17 @@ class Resolver:
                 return "ambiguous", x.cat, "low", f"{x.word!r} is followed by quoted speech in its verse"
             if block_divine:
                 return "other", x.cat, "low", "the clause subject is divine, so 'him' is someone else"
+            # NEW v1.4.2: "Now the serpent was more subtil than any beast ... which the LORD GOD had made. And
+            # he said to the woman" (Gen 3:1). A subject 'he' that opens a new sentence continues the previous
+            # sentence's MAIN subject; a divine name that sits later in that sentence (a relative or
+            # subordinate clause, an object) is not the antecedent when the main subject is someone else.
+            if (m.pron == "he" and m.subject and m.csubj is None
+                    and (x.verse != m.verse or x.sent != m.sent)
+                    and (not x.subject or x.rel)
+                    and x.ssubj is not None and x.ssubj is not x
+                    and x.ssubj.kind == "human" and x.ssubj.quote == x.quote):
+                return "ambiguous", x.cat, "low", (f"{x.word!r} is not the main subject of its sentence "
+                                                   f"({x.ssubj.word!r} is)")
             cs = m.csubj
             if m.pron in ("he", "his", "himself") and cs is not None and cs is not x and cs.kind != "divine":
                 return "ambiguous", x.cat, "low", f"clause subject {cs.word!r} is not divine"
