@@ -29,18 +29,21 @@ How a pronoun is resolved (heuristic, tuned for precision):
       exclude = he (not divine)
   * Which resolved referents carry [JESUS]: JESUS_REFERENTS (mark="jesus", default) or all (mark="all").
 
-Version: 1.5.1
+Version: 1.6.0
 """
 import csv
 import io
 import re
 from pathlib import Path
 
-__version__ = "1.5.1"
+__version__ = "1.6.0"
 
 JESUS_MARK = "[JESUS]"
 ACTIONS = ("include", "divine", "exclude")   # CHANGED v1.4.0: + divine (HE without [JESUS])
 MARK_MODES = ("jesus", "all")
+# NEW v1.6.0: which pronoun forms are written in capitals (NKJV capitalizes all of them for deity)
+FORMS = ("he", "him", "his", "himself")
+DEFAULT_FORMS = FORMS
 # Referents that get [JESUS] in mark="jesus" mode. "LORD (NT)" is "the Lord" in the New Testament, which is
 # JESUS far more often than the Father; fix the exceptions with a `divine` override.
 JESUS_REFERENTS = {"Jesus", "LORD (NT)"}
@@ -73,8 +76,8 @@ def load_overrides(path, book_index=None) -> list:
         m = re.match(r"^(\S+) (\d+):(\d+)$", ref)
         if not m or (book_index is not None and m.group(1) not in book_index):
             raise OverridesError(f"{path}:{n}: bad ref {ref!r} (expected e.g. 'Ps 23:2')")
-        if word.lower() not in ("he", "him"):
-            raise OverridesError(f"{path}:{n}: word must be 'he' or 'him', got {word!r}")
+        if word.lower() not in FORMS:   # CHANGED v1.6.0: + his, himself
+            raise OverridesError(f"{path}:{n}: word must be one of {', '.join(FORMS)}, got {word!r}")
         try:
             occ_n = int(occ)
         except ValueError:
@@ -194,10 +197,11 @@ def _min_conf(a, b):
 class Resolver:
     """Resolve he/him across the verses of one book. Call reset() at each book, then verse() in order."""
 
-    def __init__(self, common_words, overrides_by_key=None, lookback=2, mark="jesus"):
+    def __init__(self, common_words, overrides_by_key=None, lookback=2, mark="jesus", forms=DEFAULT_FORMS):
         if mark not in MARK_MODES:   # CHANGED v1.4.0
             raise ValueError(f"mark must be one of {MARK_MODES}, got {mark!r}")
         self.mark = mark
+        self.forms = tuple(forms)   # NEW v1.6.0
         self.common = common_words
         self.overrides = overrides_by_key or {}
         self.used_overrides = set()
@@ -469,7 +473,7 @@ class Resolver:
                         reason += "; Gospel narrative: JESUS is the current subject"
                 else:
                     reason = "already marked [JESUS]"
-                if mm.pron in ("he", "him"):
+                if mm.pron in self.forms:
                     counts[mm.pron] = counts.get(mm.pron, 0) + 1
                     occ = counts[mm.pron]
                     status = "include" if (mm.kind == "divine" and CONF_ORDER.get(mm.conf, 0) >= 2) else "skip"
@@ -598,15 +602,16 @@ def write_review(decisions, prefix, book_order, samples=None):
     lines = [
         "# Divine pronouns review",
         "",
-        "`he` / `him` that refer to GOD (the LORD, GOD, the Father), JESUS or the Holy Spirit are written",
-        "`HE` / `HIM`; those that refer to JESUS also get the marker: `HE[JESUS]` / `HIM[JESUS]`. `his` and",
-        "`himself` are left as they are. Detection is a heuristic tuned for precision: unclear cases are left",
-        "unchanged and listed as ambiguous. Fix any verse with a row in `divine_pronouns.tsv` (`ref`, `word`,",
+        "`he` / `him` / `his` / `himself` that refer to GOD (the LORD, GOD, the Father), JESUS or the Holy Spirit",
+        "are written `HE` / `HIM` / `HIS` / `HIMSELF` (as the NKJV capitalizes them); those that refer to JESUS also",
+        "get the marker: `HE[JESUS]`, `HIS[JESUS]`. Detection is a heuristic tuned for precision: unclear cases are",
+        "left unchanged and listed as ambiguous. Fix any verse with a row in `divine_pronouns.tsv` (`ref`, `word`,",
         "`occurrence`, `include` = HE[JESUS] / `divine` = HE / `exclude` = he).",
         "",
-        f"- he/him in the text: **{total}**",
+        f"- he/him/his/himself in the text: **{total}**",
         f"- changed to HE / HIM: **{len(changed)}**, of which **{n_marked}** carry [JESUS] "
-        f"(he {by_word.get('he', 0)}, him {by_word.get('him', 0)}; confidence high {by_conf.get('high', 0)}, "
+        f"(he {by_word.get('he', 0)}, him {by_word.get('him', 0)}, his {by_word.get('his', 0)}, "
+        f"himself {by_word.get('himself', 0)}; confidence high {by_conf.get('high', 0)}, "
         f"medium {by_conf.get('medium', 0)})",
         f"- already carried [JESUS] from jesus_types.tsv (now capitalized): **{len(already)}**",
         f"- ambiguous, left unchanged: **{len(ambiguous)}**",

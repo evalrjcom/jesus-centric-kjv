@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.5.1"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.6.0"""
 import sys
 from pathlib import Path
 
@@ -70,7 +70,7 @@ def test_humans_stay_lowercase(run):
 
 def test_jesus_in_the_gospels(run):
     t, _ = run
-    assert "JESUS stretched forth his hand, and caught him" in t["Mt 14:31"]   # him = Peter
+    assert "JESUS stretched forth HIS[JESUS] hand, and caught him" in t["Mt 14:31"]   # his = JESUS, him = Peter
     assert t["Joh 8:20"].startswith("These words spoke JESUS in the treasury, as HE[JESUS] taught")
 
 
@@ -221,3 +221,25 @@ def test_inversion_rule_limits(run):
     assert "the mother of JESUS says to HIM[JESUS]" in t["Joh 2:3"]                # JESUS is the object here
     assert "And he said, Thus says the LORD" in t["1Ki 20:14"]                      # LORD inside a speech
     assert "whom also HE[JESUS] named apostles" in t["Lu 6:13"]
+
+
+def test_his_and_himself_capitalized(run):
+    t, _ = run
+    assert "JESUS HIMSELF[JESUS] baptized not, but HIS[JESUS] disciples" in t["Joh 4:2"]
+    assert "life in HIMSELF; so has HE given to the Son to have life in HIMSELF[JESUS]" in t["Joh 5:26"]
+    assert "he received his sight, and followed HIM[JESUS]" in t["Lu 18:43"]   # the healed man's sight stays lowercase
+
+
+def test_pronoun_forms_option():
+    r = dp.Resolver(set(), forms=("he", "him"))
+    new, _ = r.verse("Joh 20:20", "Joh", "And when he had so said, he shewed them his hands", False)
+    assert " his hands" in new
+
+
+def test_overrides_accept_his_and_himself(tmp_path):
+    f = tmp_path / "o.tsv"
+    f.write_text("Mt 5:1\this\t1\tinclude\nMt 5:1\thimself\t1\tdivine\n", encoding="utf-8")
+    assert len(dp.load_overrides(str(f))) == 2
+    f.write_text("Mt 5:1\tthem\t1\tinclude\n", encoding="utf-8")
+    with pytest.raises(dp.OverridesError, match="word must be one of"):
+        dp.load_overrides(str(f))

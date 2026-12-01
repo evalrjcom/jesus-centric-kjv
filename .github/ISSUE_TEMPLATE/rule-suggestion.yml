@@ -1,4 +1,4 @@
-# rule-suggestion.yml  —  version 1.5.1
+# rule-suggestion.yml  —  version 1.6.0
 # Field LABELS are parsed by tools/suggestion_to_rule.py (FIELDS). Change both together.
 # Field IDs are used by the viewer's Suggest button to pre-fill the form (?ref=...&current_text=...).
 name: Rule suggestion
@@ -105,12 +105,14 @@ body:
       options:
         - he
         - him
+        - his
+        - himself
 
   - type: dropdown
     id: action
     attributes:
       label: "Divine pronoun: action"
-      description: include = HE[JESUS] / HIM[JESUS] (refers to JESUS); divine = HE / HIM without the marker (GOD the Father or the Holy Spirit); exclude = keep lowercase. Required for Add; for Change, pick only if it should change.
+      description: include = HE[JESUS] / HIS[JESUS] (refers to JESUS); divine = HE / HIS without the marker (GOD the Father or the Holy Spirit); exclude = keep lowercase. Required for Add; for Change, pick only if it should change.
       options:
         - include
         - divine

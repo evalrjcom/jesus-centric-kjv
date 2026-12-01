@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """Turn a "Rule suggestion" issue (.github/ISSUE_TEMPLATE/rule-suggestion.yml) into a TSV edit.
 
-Version: 1.5.1
+Version: 1.6.0
 
 Each suggestion makes exactly one edit to swaps.tsv, jesus_types.tsv or divine_pronouns.tsv:
   Add     append a new row (rejected if a row with the same key exists)
   Change  rewrite the row with that key in place (rejected if none exists, or nothing changes)
   Remove  delete the row with that key (rejected if none exists)
 Row keys: swap = old word (case-insensitive); Jesus-type marker = verse + target + occurrence;
-divine pronoun = verse + he/him + occurrence. Comments, blank lines and row order are preserved.
+divine pronoun = verse + he/him/his/himself + occurrence. Comments, blank lines and row order are preserved.
 
 Used by .github/workflows/rule-suggestion-pr.yml, also runnable locally:
 
@@ -34,7 +34,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
-__version__ = "1.5.1"
+__version__ = "1.6.0"
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -201,7 +201,7 @@ def build_row(form: dict) -> dict:
             row = f"{ref}\t{target}\t{occ}\t{match}\t{theme}"
     else:
         ref = parse_ref(form.get("ref"))
-        word = _choice(form.get("pronoun"), ("he", "him"), "Divine pronoun: word", True)
+        word = _choice(form.get("pronoun"), ("he", "him", "his", "himself"), "Divine pronoun: word", True)
         occ = parse_occurrence(form.get("occurrence"))
         action = _choice(form.get("action"), dp.ACTIONS, "Divine pronoun: action", add)
         note = clean_field(form.get("note"), "Divine pronoun: note", required=False, max_len=MAX_LONG)
