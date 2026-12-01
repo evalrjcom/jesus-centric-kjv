@@ -1,4 +1,4 @@
-# Jesus-Centric KJV
+# Jesus-Centric KJV (v1.2.0)
 
 Independent modernization and Jesus-centric markup of the public-domain King James Version.
 
@@ -8,7 +8,9 @@ Independent modernization and Jesus-centric markup of the public-domain King Jam
 - Name Jesus forced to JESUS
 - [JESUS] markers on configured titles and (contextually) pronouns
 - GitHub Pages searchable viewer organized by books, with **JESUS**, **LORD**, and **GOD** highlighted in red
-- Suggest-a-change button that opens a pre-filled Issue
+- Suggest-a-change button that opens a pre-filled Issue (with the selected verse reference and text)
+- Type a reference (`John 3:16`, `1 cor 13:4-7`, `ps 23`) in the search box and press Enter to jump there; `/` focuses search, `Esc` clears a selection
+- Search ignores `[JESUS]` markers, so `he will draw near` finds `He[JESUS] will draw near`
 - GitHub Action that regenerates the processed text on changes to the processor
 
 ## Usage
@@ -27,7 +29,10 @@ python3 jesus_centric_kjv_processor.py input_kjv.txt output.txt
 Options:
 - `--italics strip|keep|html`: PCE marks translator-supplied words with `[ ]` (printed in italics). The default, `strip`, keeps the words and drops the brackets. `keep` leaves the brackets, which can be confused with `[JESUS]` markers. `html` wraps them in `<i>…</i>`, which the viewer renders as italics.
 - `--titles-json FILE`: Psalm titles and epistle colophons (`<<…>>` in PCE) are kept out of the verse text. Use this to save them as JSON metadata.
-- `--timeout SECONDS`: download timeout when the source is fetched from a URL (default 30).
+- `--timeout SECONDS`: download timeout when the source is fetched from a URL (default 30, max 600).
+- `--sha256 HEX`: require the source bytes to have this SHA-256 (recommended with a URL `--source`).
+- `--strict-titles`: add `[JESUS]` to Word / Lamb / Christ / Messiah / Son of Man / Son of God only where the KJV capitalizes the title (for example the Lamb in Revelation, not "a lamb of the first year" in Numbers). Off by default, so the published text is unchanged.
+- `--debug`: show a full traceback on error. `--version`: print the processor version.
 - `--swaps PATH`: TSV of word swaps, one `old<TAB>new` pair per line (default: `swaps.tsv` next to the script). `#` comments and blank lines are allowed.
 - `--write-replacements-md [PATH]`: regenerate `REPLACEMENTS.md` from the swaps file and exit.
 - `--types PATH`: TSV of per-verse `[JESUS]` markers (default: `jesus_types.tsv` next to the script).
@@ -59,6 +64,36 @@ If `docs/TEXT-PCE.txt` is missing, the script downloads it from
 Every load is validated: 66 books, 1,189 chapters and 31,102 verses, in canonical order with no duplicates. The script exits with an error if any check fails.
 
 Tests: `python3 -m pytest -q tests`
+
+Viewer tests (headless Chromium; CI runs them in the `viewer` job and uploads screenshots of failures):
+
+```bash
+python3 -m pip install -r requirements-dev.txt
+python3 -m playwright install --with-deps chromium
+python3 -m pytest -q tests_browser
+```
+
+A full run takes about 12 seconds (the swap pass is one combined regex). Output files are written atomically, so an interrupted run never leaves a half-written text.
+
+## Rule suggestions → pull requests
+Anyone can suggest a word swap, a Jesus-type marker or a divine-pronoun fix with the **Rule suggestion** issue form (the viewer's *Suggest* button opens it with the selected verse filled in). `.github/workflows/rule-suggestion-pr.yml` then:
+
+1. checks the suggestion (`tools/suggestion_to_rule.py`): one verse, the target or pronoun really is in that verse, the swap word occurs in the KJV, no duplicates, and no tabs, line breaks or leading `#` that could inject extra rows;
+2. adds the row, regenerates `REPLACEMENTS.md` / `JESUS_TYPES.md`, runs the tests and the processor;
+3. opens (or updates) a pull request from `rule-suggestion/issue-N` that lists every verse whose text changes, and links it on the issue. If the suggestion is invalid, the bot explains why on the issue instead.
+
+Suggestions from owners, members and collaborators are built right away. Anyone else's wait until a maintainer adds the `rule-approved` label; if the author edits the issue afterwards, the maintainer re-applies the label to rebuild. Every PR still needs a human merge.
+
+One-time setup:
+
+```bash
+gh label create rule-suggestion --color 1d76db --description "Suggested rule (issue form)"
+gh label create rule-approved  --color 0e8a16 --description "Maintainer: let the bot open a PR"
+```
+
+Then enable *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*. PRs opened with the default token do not start other workflows; add a fine-grained token as the `RULES_BOT_TOKEN` secret (contents and pull requests: write) if you want the normal CI to run on them too (the bot already runs the tests and the processor before opening the PR).
+
+Run the converter locally: `python3 tools/suggestion_to_rule.py apply --body-file issue.md --issue 42`.
 
 ## Viewer (GitHub Pages)
 The processed text is served from the `/docs` folder.

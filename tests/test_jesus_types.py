@@ -26,7 +26,8 @@ def _base(line):
 
 def test_types_load_and_cover_all_66_books():
     entries = jk.load_types(jk.DEFAULT_TYPES_PATH)
-    assert entries == jk.TYPES and len(entries) == 69
+    # CHANGED v1.2.0: rows are added by the rule-suggestion bot, so the count is a floor, not a constant
+    assert entries == jk.TYPES and len(entries) >= 69
     assert {e["abbr"] for e in entries} == {b[0] for b in jk.BOOKS}
 
 
