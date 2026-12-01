@@ -1,4 +1,4 @@
-# process-kjv.yml  —  version 1.4.2
+# process-kjv.yml  —  version 1.5.0
 name: Process Jesus-Centric KJV
 
 on:
@@ -10,6 +10,8 @@ on:
       - 'jesus_types.tsv'
       - 'divine_pronouns.py'
       - 'divine_pronouns.tsv'
+      - 'red_letter.py'
+      - 'red_letter.tsv'
       - 'REPLACEMENTS.md'
       - 'JESUS_TYPES.md'
       - 'docs/TEXT-PCE.txt'
@@ -25,6 +27,8 @@ on:
       - 'jesus_types.tsv'
       - 'divine_pronouns.py'
       - 'divine_pronouns.tsv'
+      - 'red_letter.py'
+      - 'red_letter.tsv'
       - 'REPLACEMENTS.md'
       - 'JESUS_TYPES.md'
       - 'docs/TEXT-PCE.txt'
@@ -86,7 +90,7 @@ jobs:
           set -euo pipefail
           git config --local user.name "github-actions[bot]"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/jesus_centric_kjv_all66.txt REPLACEMENTS.md JESUS_TYPES.md
+          git add docs/jesus_centric_kjv_all66.txt docs/red_letter.json REPLACEMENTS.md JESUS_TYPES.md   # CHANGED v1.5.0: + red_letter.json
           if git diff --staged --quiet; then
             echo "No changes to commit"
             exit 0

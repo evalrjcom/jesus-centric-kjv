@@ -1,4 +1,4 @@
-# rule-suggestion-pr.yml  —  version 1.4.2
+# rule-suggestion-pr.yml  —  version 1.5.0
 # Turns a "Rule suggestion" issue (.github/ISSUE_TEMPLATE/rule-suggestion.yml) into a pull request
 # that adds, changes or removes one row in swaps.tsv, jesus_types.tsv or divine_pronouns.tsv
 # (CHANGED v1.3.0: Change / Remove; rows are matched by key, comments and order are kept).
@@ -143,7 +143,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
-          git add swaps.tsv jesus_types.tsv divine_pronouns.tsv REPLACEMENTS.md JESUS_TYPES.md docs/jesus_centric_kjv_all66.txt
+          git add swaps.tsv jesus_types.tsv divine_pronouns.tsv REPLACEMENTS.md JESUS_TYPES.md docs/jesus_centric_kjv_all66.txt docs/red_letter.json
           git commit -m "Apply rule suggestion from #$ISSUE"
           git push --force origin "HEAD:refs/heads/$BRANCH"
           title="$(cat "$RUNNER_TEMP/title.txt")"

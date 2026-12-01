@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Jesus-Centric KJV viewer  —  index.html version 1.4.2 (VIEWER_VERSION in the script below) -->
+<!-- Jesus-Centric KJV viewer  —  index.html version 1.5.0 (VIEWER_VERSION in the script below) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -197,6 +197,13 @@
       font-size: 0.85em;
     }
     .divine { color: var(--red); font-weight: 600; }
+    /* NEW v1.5.0: words of JESUS in red italics, inside quotation marks drawn by CSS (so copying the
+       verse text does not pick them up). KJV supplied words (<i>) inside them are set upright. */
+    .jw { color: var(--red); font-style: italic; }
+    .jw i { font-style: normal; }
+    .jq { color: var(--red); }
+    .jq-o::before { content: "\201C"; }
+    .jq-c::after { content: "\201D"; }
     mark { background: #5c4a2a; color: var(--text); }
     [data-theme="light"] mark { background: #f3d9a4; color: var(--text); }
     .verse.search-hit {
@@ -464,6 +471,7 @@
       <select id="chapterJump" title="Jump to chapter"></select>
       <input type="search" id="search" placeholder="Search or John 3:16…" aria-label="Search verses or jump to a reference" />
       <button class="ctrl" id="redToggle" title="Show only red-letter verses">Red only</button>
+      <button class="ctrl active" id="wordsToggle" title="Words of JESUS in red italics" aria-pressed="true">Words</button>
       <button class="ctrl" id="colorCycle" title="Cycle red color">Color</button>
       <button class="ctrl" id="themeToggle" title="Toggle light/dark mode">Light</button>
       <div class="settings-row">
@@ -489,9 +497,11 @@
   <button id="backTop" title="Back to top">↑</button>
   <div id="toast" role="status" aria-live="polite"></div>
   <script>
-    const VIEWER_VERSION = "1.4.2";
+    const VIEWER_VERSION = "1.5.0";
     const REPO = "evalrjcom/jesus-centric-kjv";
     const TXT_URL = "jesus_centric_kjv_all66.txt";
+    const RED_URL = "red_letter.json";   // NEW v1.5.0: words of JESUS (optional; the viewer works without it)
+    let showWords = true;
     const versesEl = document.getElementById("verses");
     const spacerEl = document.getElementById("virtualSpacer");
     const windowEl = document.getElementById("virtualWindow");
@@ -503,6 +513,7 @@
     const statusEl = document.getElementById("status");
     const suggestEl = document.getElementById("suggest");
     const redToggleEl = document.getElementById("redToggle");
+    const wordsToggleEl = document.getElementById("wordsToggle");   // NEW v1.5.0
     const colorCycleEl = document.getElementById("colorCycle");
     const themeToggleEl = document.getElementById("themeToggle");
     const fontSizeEl = document.getElementById("fontSize");
@@ -840,6 +851,10 @@
       DIVINE_RE.lastIndex = 0;
       return DIVINE_RE.test(text);
     }
+    // NEW v1.5.0: "Red only" also keeps verses with words of JESUS (when they are shown)
+    function isRedVerse(v) {
+      return hasDivine(v.text) || (showWords && !!v.jw);
+    }
     // CHANGED v1.1.0: one renderer for divine highlight + search marks + italics, working on ranges.
     // Before, three chained regex replaces ran on HTML: the JESUS rule wrapped the inside of
     // "[JESUS]" first so the "[JESUS]" rule never fired (brackets never red), a search hit inside
@@ -851,6 +866,8 @@
       let m;
       while ((m = DIVINE_RE.exec(plain))) ranges.push([m.index, m.index + m[0].length, "d"]);
       verse.ital.forEach(r => ranges.push([r[0], r[1], "i"]));
+      const jw = showWords && verse.jw ? verse.jw : null;   // NEW v1.5.0: [start, end, opens, closes]
+      if (jw) jw.forEach(r => ranges.push([r[0], r[1], "j"]));
       if (q) {
         const st = stripMarkers(plain, true);
         const hay = foldSearch(st.text);
@@ -871,6 +888,11 @@
         if (inside("i")) seg = "<i>" + seg + "</i>";
         if (inside("d")) seg = '<span class="divine">' + seg + "</span>";
         if (inside("m")) seg = "<mark>" + seg + "</mark>";
+        if (inside("j")) seg = '<span class="jw">' + seg + "</span>";
+        if (jw) {
+          jw.forEach(r => { if (r[0] === a && r[2]) seg = '<span class="jq jq-o" aria-hidden="true"></span>' + seg; });
+          jw.forEach(r => { if (r[1] === b && r[3]) seg += '<span class="jq jq-c" aria-hidden="true"></span>'; });
+        }
         html += seg;
       }
       return html;
@@ -1013,7 +1035,7 @@
       const q = foldSearch(query.trim());
       let lastChap = 0;
       book.verses.forEach(v => {
-        if (redOnly && !hasDivine(v.text)) return;
+        if (redOnly && !isRedVerse(v)) return;
         if (q && !verseMatches(v, q)) return;
         if (v.chapter !== lastChap) {
           list.push({ type: "ch", chapter: v.chapter });
@@ -1369,7 +1391,7 @@
       let n = 0;
       books.forEach((book, bookIdx) => {
         const matches = book.verses.filter(v => {
-          if (redOnly && !hasDivine(v.text)) return false;
+          if (redOnly && !isRedVerse(v)) return false;
           return verseMatches(v, fq);
         });
         if (!matches.length) return;
@@ -1690,13 +1712,56 @@
       applyTheme(saved === "light" || saved === "dark" ? saved : (prefersLight ? "light" : "dark"));
     })();
 
+    // NEW v1.5.0: copy the [start, end, opens, closes] ranges onto the verses. Ranges are validated
+    // (numbers, inside the verse, increasing) so a stale or tampered file cannot break rendering.
+    function attachRedLetter(data) {
+      wordsToggleEl.hidden = !data;
+      if (!data || data.version !== 1 || !data.books || typeof data.books !== "object") return;
+      books.forEach(book => {
+        const map = Object.prototype.hasOwnProperty.call(data.books, book.name) ? data.books[book.name] : null;
+        if (!map) return;
+        book.verses.forEach(v => {
+          const rows = Object.prototype.hasOwnProperty.call(map, v.ref) ? map[v.ref] : null;
+          if (!Array.isArray(rows)) return;
+          let last = 0;
+          const ok = rows.every(r => Array.isArray(r) && r.length === 4
+            && Number.isInteger(r[0]) && Number.isInteger(r[1])
+            && r[0] >= last && r[0] < r[1] && r[1] <= v.plain.length && (last = r[1], true));
+          if (ok && rows.length) v.jw = rows.map(r => [r[0], r[1], !!r[2], !!r[3]]);
+        });
+      });
+    }
+
+    function applyWords(on) {
+      showWords = on;
+      wordsToggleEl.classList.toggle("active", on);
+      wordsToggleEl.setAttribute("aria-pressed", on ? "true" : "false");
+      store.set("kjv-words", on ? "1" : "0");
+    }
+    wordsToggleEl.onclick = () => {
+      applyWords(!showWords);
+      if (redOnly) {                       // the "Red only" filter depends on it: rebuild the list
+        if (searchEl.value.trim()) doSearch();
+        else showBook(currentBook);
+      } else {
+        lastStart = -1;                    // same verses, new markup: force a re-render in place
+        renderWindow();
+      }
+    };
+    applyWords(store.get("kjv-words") !== "0");
+
     async function load() {
       try {
         // CHANGED v1.1.0: revalidate so a new CI build shows without a hard refresh
+        // NEW v1.5.0: the words-of-JESUS file loads alongside the text; if it is missing or bad, the
+        // viewer still works, just without red letters.
+        const redP = fetch(RED_URL, { cache: "no-cache" })
+          .then(r => (r.ok ? r.json() : null)).catch(() => null);
         const res = await fetch(TXT_URL, { cache: "no-cache" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const raw = await res.text();
         parseText(raw);
+        attachRedLetter(await redP);
         if (!books.length) throw new Error("no books found in " + TXT_URL);
         renderSidebar();
         loadPosition();
