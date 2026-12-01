@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.5.0"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.5.1"""
 import sys
 from pathlib import Path
 
@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 import divine_pronouns as dp  # noqa: E402
 import jesus_centric_kjv_processor as jk  # noqa: E402
 
-BOOKS = ("Ge", "Ex", "2Ki", "Ps", "Isa", "Mt", "Joh", "Eph", "Heb", "1Jo")   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
+BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
 
 
 @pytest.fixture(scope="module")
@@ -205,3 +205,19 @@ def test_main_subject_rule_keeps_real_antecedents(run):
     assert "and HE[JESUS] is the saviour of the body" in t["Eph 5:23"]
     assert "? He is antichrist" in t["1Jo 2:22"]          # the liar, not CHRIST
     assert "and he lifted up the rod" in t["Ex 7:20"]      # Aaron (override)
+
+
+# ---- v1.5.1: inverted subject "Then saith JESUS unto him" ----------------------------------------------
+def test_inverted_subject_him_is_someone_else(run):
+    t, _ = run
+    assert t["Mt 4:10"].startswith("Then says JESUS to him, Get you hence, Satan")
+    assert t["Mt 26:52"].startswith("Then said JESUS to him, Put up again")         # Peter
+    assert t["Joh 4:48"].startswith("Then said JESUS to him, Except you see")       # the nobleman
+    assert t["Ac 7:33"].startswith("Then said the LORD to him, Put off")            # Moses
+
+
+def test_inversion_rule_limits(run):
+    t, _ = run
+    assert "the mother of JESUS says to HIM[JESUS]" in t["Joh 2:3"]                # JESUS is the object here
+    assert "And he said, Thus says the LORD" in t["1Ki 20:14"]                      # LORD inside a speech
+    assert "whom also HE[JESUS] named apostles" in t["Lu 6:13"]

@@ -23257,7 +23257,7 @@ MATTHEW
 4:7: JESUS said to him, It is written again, You shall not tempt the LORD your GOD.
 4:8: Again, the devil takes him up into an exceeding high mountain, and shows him all the kingdoms of the world, and the glory of them;
 4:9: And says to him, All these things will I give you, if you will fall down and worship me.
-4:10: Then says JESUS to HIM[JESUS], Get you hence, Satan: for it is written, You shall worship the LORD your GOD, and him only shall you serve.
+4:10: Then says JESUS to him, Get you hence, Satan: for it is written, You shall worship the LORD your GOD, and him only shall you serve.
 4:11: Then the devil leaves him, and, look, angels came and ministered to him.
 4:12: Now when JESUS had heard that John was cast into prison, he departed into Galilee;
 4:13: And leaving Nazareth, he came and lived in Capernaum, which is upon the sea coast, in the borders of Zabulon and Nephthalim:
@@ -24144,7 +24144,7 @@ MATTHEW
 26:49: And forthwith he came to JESUS, and said, Hail, master; and kissed him.
 26:50: And JESUS said to him, Friend, therefore are you come? Then came they, and laid hands on JESUS, and took HIM[JESUS].
 26:51: And, look, one of them which were with JESUS stretched out his hand, and drew his sword, and struck a servant of the high priest’s, and struck off his ear.
-26:52: Then said JESUS to HIM[JESUS], Put up again your sword into his place: for all they that take the sword shall perish with the sword.
+26:52: Then said JESUS to him, Put up again your sword into his place: for all they that take the sword shall perish with the sword.
 26:53: Thinkest you that I cannot now pray to my Father, and HE shall presently give me more than twelve legions of angels?
 26:54: But how then shall the scriptures be fulfilled, that thus it must be?
 26:55: In that same hour said JESUS to the multitudes, Are you come out as against a thief with swords and staves for to take me? I sat daily with you teaching in the temple, and you laid no hold on me.
@@ -25199,7 +25199,7 @@ LUKE
 6:10: And looking round about upon them all, he said to the man, Stretch forth your hand. And he did so: and his hand was restored whole as the other.
 6:11: And they were filled with madness; and communed one with another what they might do to JESUS.
 6:12: And it happened in those days, that he went out into a mountain to pray, and continued all night in prayer to GOD.
-6:13: And when it was day, he called to him his disciples: and of them he chose twelve, whom also he named apostles;
+6:13: And when it was day, he called to him his disciples: and of them he chose twelve, whom also HE[JESUS] named apostles;
 6:14: Simon, (whom he also named Peter,) and Andrew his brother, James and John, Philip and Bartholomew,
 6:15: Matthew and Thomas, James the son of Alphaeus, and Simon called Zelotes,
 6:16: And Judas the brother of James, and Judas Iscariot, which also was the traitor.
@@ -26245,7 +26245,7 @@ JOHN
 4:45: Then when he was come into Galilee, the Galilaeans received him, having seen all the things that he did at Jerusalem at the feast: for they also went to the feast.
 4:46: So JESUS came again into Cana of Galilee, where he made the water wine. And there was a certain nobleman, whose son was sick at Capernaum.
 4:47: When he heard that JESUS was come out of Judaea into Galilee, he went to him, and besought him that he would come down, and heal his son: for he was at the point of death.
-4:48: Then said JESUS to HIM[JESUS], Except you see signs and wonders, you will not believe.
+4:48: Then said JESUS to him, Except you see signs and wonders, you will not believe.
 4:49: The nobleman says to him, Sir, come down before my child die.
 4:50: JESUS says to him, Go your way; your son lives. And the man believed the WORD[JESUS] that JESUS had spoken to him, and he went his way.
 4:51: And as he was now going down, his servants met him, and told him, saying, Your son lives.
@@ -27191,7 +27191,7 @@ ACTS
 7:30: And when forty years were expired, there appeared to him in the wilderness of mount Sina an angel of the LORD in a flame of fire in a bush.
 7:31: When Moses saw it, he wondered at the sight: and as he drew near to look it, the voice of the LORD came to him,
 7:32: Saying, I am the GOD of your fathers, the GOD of Abraham, and the GOD of Isaac, and the GOD of Jacob. Then Moses trembled, and dared not look.
-7:33: Then said the LORD to HIM[JESUS], Put off your shoes from your feet: for the place where you stand is holy ground.
+7:33: Then said the LORD to him, Put off your shoes from your feet: for the place where you stand is holy ground.
 7:34: I have seen, I have seen the affliction of my people which is in Egypt, and I have heard their groaning, and am come down to deliver them. And now come, I will send you into Egypt.
 7:35: This Moses whom they refused, saying, Who made you a ruler and a judge? the same did GOD send to be a ruler and a deliverer by the hand of the angel which appeared to him in the bush.
 7:36: He brought them out, after that he had shewed wonders and signs in the land of Egypt, and in the Red sea, and in the wilderness forty years.
