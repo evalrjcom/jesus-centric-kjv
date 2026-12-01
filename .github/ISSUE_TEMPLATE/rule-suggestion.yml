@@ -1,0 +1,111 @@
+# rule-suggestion.yml  —  version 1.2.0
+# Field LABELS are parsed by tools/suggestion_to_rule.py (FIELDS). Change both together.
+# Field IDs are used by the viewer's Suggest button to pre-fill the form (?ref=...&current_text=...).
+name: Rule suggestion
+description: Suggest a word swap, a Jesus-type marker or a divine-pronoun fix. A bot turns it into a pull request.
+title: "[Rule] "
+labels: ["rule-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Fill in **Rule type**, the fields for that type, and **Reason**. Leave the other sections empty.
+        A bot checks the suggestion against the Bible text and opens a pull request that shows every verse it changes.
+        Suggestions from people outside the project wait for a maintainer to add the `rule-approved` label.
+
+  - type: dropdown
+    id: rule_type
+    attributes:
+      label: Rule type
+      options:
+        - Word swap (swaps.tsv)
+        - Jesus-type marker (jesus_types.tsv)
+        - Divine pronoun override (divine_pronouns.tsv)
+    validations:
+      required: true
+
+  - type: input
+    id: ref
+    attributes:
+      label: Verse reference
+      description: "Jesus-type marker and divine pronoun only. One verse, e.g. `John 3:16`, `Ps 23:2`, `1 Samuel 3:4`."
+      placeholder: John 3:16
+
+  - type: input
+    id: old_word
+    attributes:
+      label: "Word swap: old KJV word or phrase"
+      description: Whole word or phrase, matched case-insensitively. Capitalization of the result follows the text.
+      placeholder: thee
+
+  - type: input
+    id: new_word
+    attributes:
+      label: "Word swap: modern replacement"
+      placeholder: you
+
+  - type: input
+    id: target
+    attributes:
+      label: "Jesus-type marker: target word or phrase"
+      description: As it reads in the processed (modernized) verse. `[JESUS]` is added right after it.
+      placeholder: her seed
+
+  - type: input
+    id: occurrence
+    attributes:
+      label: Occurrence in the verse
+      description: Marker and pronoun only. Which match in the verse, counting from 1.
+      value: "1"
+
+  - type: dropdown
+    id: match
+    attributes:
+      label: "Jesus-type marker: match strength"
+      options:
+        - strong
+        - moderate
+        - weak
+
+  - type: input
+    id: theme
+    attributes:
+      label: "Jesus-type marker: theme"
+      placeholder: The seed of the woman who will bruise the serpent's head.
+
+  - type: dropdown
+    id: pronoun
+    attributes:
+      label: "Divine pronoun: word"
+      options:
+        - he
+        - him
+
+  - type: dropdown
+    id: action
+    attributes:
+      label: "Divine pronoun: action"
+      description: include = write He[JESUS] / Him[JESUS]; exclude = keep lowercase.
+      options:
+        - include
+        - exclude
+
+  - type: input
+    id: note
+    attributes:
+      label: "Divine pronoun: note"
+      placeholder: Suffering Servant (Messianic)
+
+  - type: textarea
+    id: current_text
+    attributes:
+      label: Current text (optional)
+      description: Filled in automatically when you use the Suggest button in the viewer.
+
+  - type: textarea
+    id: reason
+    attributes:
+      label: Reason
+      description: Why this change is right (context, cross-references).
+    validations:
+      required: true

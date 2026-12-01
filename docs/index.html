@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Jesus-Centric KJV viewer  —  index.html version 1.2.0 (VIEWER_VERSION in the script below) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -38,6 +39,7 @@
       --red: #c0392b;
       --flash: rgba(139, 105, 20, 0.42);
       --hit-hover: rgba(139, 105, 20, 0.16);
+      --active-bg: #efe8da;
     }
     * { box-sizing: border-box; }
     html, body { height: 100%; margin: 0; }
@@ -113,7 +115,7 @@
     }
     #sidebar a:hover { background: var(--bg); }
     #sidebar a.active {
-      background: #1e242c;
+      background: var(--active-bg, #1e242c);   /* CHANGED v1.1.0: was hard-coded dark in light mode */
       color: var(--accent);
       border-left-color: var(--accent);
       font-weight: 600;
@@ -156,6 +158,10 @@
       position: relative;
     }
     #virtualSpacer { width: 100%; }
+    /* CHANGED v1.1.0: every virtual row is wrapped; flow-root keeps child margins inside it so
+       offsetHeight is the row's true height (needed by the measured-height virtualizer). */
+    .vi { display: flow-root; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     #virtualWindow {
       position: absolute;
       top: 0;
@@ -456,15 +462,15 @@
       <input type="search" id="bookSearch" placeholder="Find book…" list="bookList" />
       <datalist id="bookList"></datalist>
       <select id="chapterJump" title="Jump to chapter"></select>
-      <input type="search" id="search" placeholder="Search verses…" />
+      <input type="search" id="search" placeholder="Search or John 3:16…" aria-label="Search verses or jump to a reference" />
       <button class="ctrl" id="redToggle" title="Show only red-letter verses">Red only</button>
       <button class="ctrl" id="colorCycle" title="Cycle red color">Color</button>
       <button class="ctrl" id="themeToggle" title="Toggle light/dark mode">Light</button>
       <div class="settings-row">
-        <label>Size <input type="range" id="fontSize" min="14" max="22" value="16" style="width:70px"></label>
-        <label>Width <input type="range" id="readWidth" min="600" max="1200" value="900" step="50" style="width:70px"></label>
+        <label>Size <input aria-label="Font size" type="range" id="fontSize" min="14" max="22" value="16" style="width:70px"></label>
+        <label>Width <input aria-label="Reading width" type="range" id="readWidth" min="600" max="1200" value="900" step="50" style="width:70px"></label>
       </div>
-      <a class="btn" id="suggest" href="#" target="_blank">Suggest</a>
+      <a class="btn" id="suggest" href="#" target="_blank" rel="noopener noreferrer">Suggest</a>
     </div>
   </header>
   <div class="layout">
@@ -483,6 +489,7 @@
   <button id="backTop" title="Back to top">↑</button>
   <div id="toast" role="status" aria-live="polite"></div>
   <script>
+    const VIEWER_VERSION = "1.2.0";
     const REPO = "evalrjcom/jesus-centric-kjv";
     const TXT_URL = "jesus_centric_kjv_all66.txt";
     const versesEl = document.getElementById("verses");
@@ -512,10 +519,16 @@
     let colorIdx = 0;
 
     let items = [];
-    let itemHeight = 42;
+    // CHANGED v1.1.0: measured-height virtualizer. The old code assumed every row was 42px, but
+    // verses wrap to 2-6 lines, so rows were drawn at the wrong offsets, content slid faster than the
+    // scrollbar, and jump-to-verse landed on the wrong place in long chapters.
+    let heights = [];          // per item: measured height, or an estimate until measured
+    let offsets = [0];         // prefix sums of heights (length items.length + 1)
+    let offsetsDirty = true;
     let buffer = 8;
     let lastStart = -1;
-    let ignoreHashChange = false;
+    let lastEnd = -1;          // CHANGED v1.1.0: the old end check was a tautology (never re-rendered on end change)
+    let expectedHash = null;   // CHANGED v1.1.0: replaces the setTimeout-based ignoreHashChange race
     let flashTarget = null; // { bookIdx, chapter, verse, start, duration }
     let pinRender = null; // { start, end } keep a chapter laid out naturally when jumping to a verse
     let selectedRange = null; // { bookIdx, chapter, start, end }
@@ -568,6 +581,17 @@
     const ID_TO_NAME = {};
     Object.keys(BOOK_IDS).forEach(name => { ID_TO_NAME[BOOK_IDS[name].toLowerCase()] = name; });
 
+    // CHANGED v1.1.0: localStorage throws in Safari private mode / when storage is blocked. The theme
+    // restore ran at top level, so one SecurityError stopped the whole viewer from loading.
+    const store = {
+      get(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { window.localStorage.setItem(k, v); } catch (e) { /* quota / disabled */ } }
+    };
+    function clampNum(v, lo, hi, dflt) {
+      const n = Number(v);
+      return Number.isFinite(n) ? Math.min(hi, Math.max(lo, n)) : dflt;
+    }
+
     function compactKey(s) {
       return String(s).replace(/^the\s+/i, "").replace(/[\s_\-]+/g, "").toLowerCase();
     }
@@ -617,11 +641,11 @@
     function setHash(bookIdx, chapter, verse, replace, endVerse) {
       const h = makeHash(bookIdx, chapter, verse, endVerse);
       if (!h || location.hash === h) return;
-      ignoreHashChange = true;
+      // CHANGED v1.1.0: remember the hash we set and ignore exactly that hashchange. The old
+      // flag was cleared by setTimeout(0), which can run before the async hashchange event and
+      // re-open the verse (double render, scroll jump).
       if (replace) history.replaceState(null, "", h);
-      else location.hash = h;
-      // location.hash fires hashchange; replaceState does not. Clear the guard either way.
-      setTimeout(() => { ignoreHashChange = false; }, 0);
+      else { expectedHash = h; location.hash = h; }
     }
     function parseHash(hash) {
       const m = String(hash || "").match(/^#\/?([^\/#]+)(?:\/(\d+))?(?:\/(\d+)(?:-(\d+))?)?\/?$/);
@@ -655,7 +679,8 @@
     // e.g. "CHRIST[JESUS] JESUS" or "WORD[JESUS] of truth". Strip the brackets for copy/share;
     // surrounding words such as CHRIST, JESUS, LORD, and GOD are kept.
     function plainVerseText(text) {
-      return String(text || "").replace(/\[JESUS\]/g, "").replace(/\s+/g, " ").trim();
+      // CHANGED v1.1.0: also drop <i></i> from --italics html builds
+      return String(text || "").replace(/<\/?i>/g, "").replace(/\[JESUS\]/g, "").replace(/\s+/g, " ").trim();
     }
     function formatCitation(bookIdx, chapter, start, end) {
       const name = displayBookName(books[bookIdx] && books[bookIdx].name);
@@ -760,29 +785,95 @@
       selectAnchor = null;
       lastStart = -1;
       renderWindow();
-    }
-
-    function highlightDivine(text) {
-      return text
-        .replace(/\b(JESUS|LORD|GOD)\b/g, '<span class="divine">$1</span>')
-        .replace(/\bI AM\b/g, '<span class="divine">I AM</span>')
-        .replace(/\[JESUS\]/g, '<span class="divine">[JESUS]</span>');
+      updateSuggest();
     }
 
     // Apostrophe-insensitive search: straight ', curly ‘ ’, modifier ʼ, backtick and acute accent
     // all match each other. Matching uses folded copies; the original text is what gets displayed.
     const APOS_CLASS = "['\u2018\u2019\u02BC`\u00B4]";
     const APOS_RE = new RegExp(APOS_CLASS, "g");
+    const MARK = "[JESUS]";
+    // Folding is char-for-char (same length) so positions map straight back to the displayed text.
     function foldSearch(s) {
       return String(s).replace(APOS_RE, "'").toLowerCase();
     }
-    function searchRegex(q) {
-      const esc = String(q).replace(APOS_RE, "'").replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      return new RegExp("(" + esc.replace(/'/g, APOS_CLASS) + ")", "gi");
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     }
-
+    // Split "<i>supplied</i> words" (--italics html) into plain text + italic ranges.
+    function parseItalics(text) {
+      const ital = [];
+      let plain = "", open = -1, last = 0;
+      const re = /<(\/?)i>/g;
+      let m;
+      while ((m = re.exec(text))) {
+        plain += text.slice(last, m.index);
+        last = re.lastIndex;
+        if (!m[1]) open = plain.length;
+        else if (open >= 0) { ital.push([open, plain.length]); open = -1; }
+      }
+      plain += text.slice(last);
+      return { plain, ital };
+    }
+    // Text with the [JESUS] markers removed, plus a map back to positions in the displayed text.
+    // CHANGED v1.1.0: search used to run on the marked-up text, so "he will" never found
+    // "He[JESUS] will" and "word of god" missed "WORD[JESUS] of GOD".
+    function stripMarkers(plain, wantMap) {
+      let out = "";
+      const map = wantMap ? [] : null;
+      for (let i = 0; i < plain.length; ) {
+        if (plain.startsWith(MARK, i)) { i += MARK.length; continue; }
+        out += plain[i];
+        if (map) map.push(i);
+        i++;
+      }
+      return { text: out, map };
+    }
+    const DIVINE_RE = /\[JESUS\]|\b(?:JESUS|LORD|GOD)\b|\bI AM\b/g;
     function hasDivine(text) {
-      return /\b(JESUS|LORD|GOD)\b|\bI AM\b|\[JESUS\]/.test(text);
+      DIVINE_RE.lastIndex = 0;
+      return DIVINE_RE.test(text);
+    }
+    // CHANGED v1.1.0: one renderer for divine highlight + search marks + italics, working on ranges.
+    // Before, three chained regex replaces ran on HTML: the JESUS rule wrapped the inside of
+    // "[JESUS]" first so the "[JESUS]" rule never fired (brackets never red), a search hit inside
+    // a divine word ("jes") broke its highlight, and verse text went into innerHTML unescaped.
+    function renderVerseHtml(verse, q) {
+      const plain = verse.plain;
+      const ranges = [];   // [start, end, kind]
+      DIVINE_RE.lastIndex = 0;
+      let m;
+      while ((m = DIVINE_RE.exec(plain))) ranges.push([m.index, m.index + m[0].length, "d"]);
+      verse.ital.forEach(r => ranges.push([r[0], r[1], "i"]));
+      if (q) {
+        const st = stripMarkers(plain, true);
+        const hay = foldSearch(st.text);
+        for (let i = hay.indexOf(q); i >= 0 && q.length; i = hay.indexOf(q, i + q.length)) {
+          ranges.push([st.map[i], st.map[i + q.length - 1] + 1, "m"]);
+        }
+      }
+      if (!ranges.length) return escapeHtml(plain);
+      const cuts = new Set([0, plain.length]);
+      ranges.forEach(r => { cuts.add(r[0]); cuts.add(r[1]); });
+      const pts = [...cuts].sort((a, b) => a - b);
+      let html = "";
+      for (let k = 0; k + 1 < pts.length; k++) {
+        const a = pts[k], b = pts[k + 1];
+        if (a === b) continue;
+        let seg = escapeHtml(plain.slice(a, b));
+        const inside = kind => ranges.some(r => r[2] === kind && r[0] <= a && r[1] >= b);
+        if (inside("i")) seg = "<i>" + seg + "</i>";
+        if (inside("d")) seg = '<span class="divine">' + seg + "</span>";
+        if (inside("m")) seg = "<mark>" + seg + "</mark>";
+        html += seg;
+      }
+      return html;
+    }
+    function verseMatches(v, q) {
+      if (!q) return true;
+      // "3:16" alone matches the verse reference exactly (it used to also hit 13:16, 23:16...)
+      if (/^\d+:\d+$/.test(q)) return v.ref === q;
+      return v.fold.includes(q);
     }
 
     function parseText(raw) {
@@ -799,17 +890,27 @@
         }
         const m = trimmed.match(/^(\d+):(\d+):\s+(.*)/);
         if (m && current) {
+          // CHANGED v1.1.0: precompute display text, italic ranges and the folded search key once.
+          const it = parseItalics(m[3]);
           current.verses.push({
             ref: `${m[1]}:${m[2]}`,
             chapter: parseInt(m[1], 10),
-            text: m[3]
+            text: m[3],
+            plain: it.plain,
+            ital: it.ital,
+            fold: foldSearch(stripMarkers(it.plain, false).text)
           });
         }
       }
     }
 
+    let saveTimer = null;
+    function savePositionSoon() {   // CHANGED v1.1.0: debounced save while scrolling
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(savePosition, 400);
+    }
     function savePosition() {
-      localStorage.setItem("kjv-pos", JSON.stringify({
+      store.set("kjv-pos", JSON.stringify({
         book: currentBook,
         chapter: currentChapter,
         redOnly,
@@ -821,24 +922,27 @@
 
     function loadPosition() {
       try {
-        const p = JSON.parse(localStorage.getItem("kjv-pos") || "{}");
-        if (typeof p.book === "number" && books[p.book]) currentBook = p.book;
-        if (typeof p.chapter === "number") currentChapter = p.chapter;
+        const p = JSON.parse(store.get("kjv-pos") || "{}") || {};
+        if (Number.isInteger(p.book) && books[p.book]) currentBook = p.book;
+        if (Number.isInteger(p.chapter) && p.chapter > 0) currentChapter = p.chapter;
         if (typeof p.redOnly === "boolean") {
           redOnly = p.redOnly;
           redToggleEl.classList.toggle("active", redOnly);
         }
-        if (typeof p.colorIdx === "number") {
+        if (Number.isInteger(p.colorIdx) && p.colorIdx >= 0) {   // CHANGED v1.1.0: negative gave undefined
           colorIdx = p.colorIdx % redColors.length;
           document.documentElement.style.setProperty("--red", redColors[colorIdx]);
         }
-        if (p.fontSize) {
-          fontSizeEl.value = p.fontSize;
-          document.documentElement.style.setProperty("--font-size", p.fontSize + "px");
+        // CHANGED v1.1.0: stored values went straight into CSS unchecked; clamp to the slider ranges.
+        if (p.fontSize != null) {
+          const fs = clampNum(p.fontSize, 14, 22, 16);
+          fontSizeEl.value = fs;
+          document.documentElement.style.setProperty("--font-size", fs + "px");
         }
-        if (p.maxWidth) {
-          readWidthEl.value = p.maxWidth;
-          document.documentElement.style.setProperty("--max-width", p.maxWidth + "px");
+        if (p.maxWidth != null) {
+          const mw = clampNum(p.maxWidth, 600, 1200, 900);
+          readWidthEl.value = mw;
+          document.documentElement.style.setProperty("--max-width", mw + "px");
         }
       } catch (e) {}
     }
@@ -904,7 +1008,7 @@
       let lastChap = 0;
       book.verses.forEach(v => {
         if (redOnly && !hasDivine(v.text)) return;
-        if (q && !foldSearch(v.ref + " " + v.text).includes(q)) return;
+        if (q && !verseMatches(v, q)) return;
         if (v.chapter !== lastChap) {
           list.push({ type: "ch", chapter: v.chapter });
           lastChap = v.chapter;
@@ -914,29 +1018,73 @@
       return list;
     }
 
+    // ---- measured-height virtualizer (CHANGED v1.1.0) ------------------------------------------
+    function estimateHeight(it) {
+      const fs = parseFloat(fontSizeEl.value) || 16;
+      const lineH = fs * 1.65;
+      if (it.type === "ch") return it.bookName ? fs * 1.25 * 1.65 + fs * 1.6 : fs * 1.15 * 1.65 + fs * 1.6;
+      const width = Math.max(200, (windowEl.clientWidth || versesEl.clientWidth || 600) - 80);
+      const charsPerLine = Math.max(20, width / (fs * 0.5));
+      return Math.ceil(it.verse.plain.length / charsPerLine) * lineH + fs * 0.7;
+    }
+    function resetHeights() {
+      heights = items.map(estimateHeight);
+      offsetsDirty = true;
+      lastStart = lastEnd = -1;
+    }
+    function rebuildOffsets() {
+      if (!offsetsDirty) return;
+      offsets = new Array(items.length + 1);
+      offsets[0] = 0;
+      for (let i = 0; i < items.length; i++) offsets[i + 1] = offsets[i] + heights[i];
+      offsetsDirty = false;
+    }
+    function offsetOf(i) {
+      rebuildOffsets();
+      return offsets[Math.max(0, Math.min(i, items.length))];
+    }
+    function indexAt(y) {   // last item whose top <= y (binary search, O(log n))
+      rebuildOffsets();
+      let lo = 0, hi = items.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (offsets[mid] <= y) lo = mid; else hi = mid - 1;
+      }
+      return Math.max(0, lo);
+    }
+    function setItems(list) {
+      items = list;
+      resetHeights();
+    }
+    let measuring = false;
     function renderWindow() {
       if (!items.length) {
-        windowEl.innerHTML = "";
+        // CHANGED v1.1.0: say why the pane is empty instead of a blank page
+        windowEl.textContent = searchEl.value.trim() ? "No verses match this search." : (redOnly ? "No red-letter verses here." : "");
+        windowEl.style.transform = "none";
         spacerEl.style.height = "0";
+        lastStart = lastEnd = -1;
         return;
       }
+      rebuildOffsets();
       const scrollTop = versesEl.scrollTop;
       const viewH = versesEl.clientHeight;
-      let start = Math.max(0, Math.floor(scrollTop / itemHeight) - buffer);
-      let end = Math.min(items.length, Math.ceil((scrollTop + viewH) / itemHeight) + buffer);
+      let start = Math.max(0, indexAt(scrollTop) - buffer);
+      let end = Math.min(items.length, indexAt(scrollTop + viewH) + 1 + buffer);
       if (pinRender) {
         start = Math.min(start, pinRender.start);
         end = Math.max(end, pinRender.end);
       }
-      if (start === lastStart && end === lastStart + (end - start)) return;
+      if (start === lastStart && end === lastEnd) return;
       lastStart = start;
-
-      spacerEl.style.height = (items.length * itemHeight) + "px";
-      windowEl.style.transform = `translateY(${start * itemHeight}px)`;
+      lastEnd = end;
 
       const frag = document.createDocumentFragment();
       for (let i = start; i < end; i++) {
         const it = items[i];
+        const row = document.createElement("div");
+        row.className = "vi";
+        row.dataset.vi = String(i);
         if (it.type === "ch") {
           const h = document.createElement("h3");
           if (it.bookName) {
@@ -947,87 +1095,137 @@
             h.id = "ch-" + it.chapter;
             h.textContent = "Chapter " + it.chapter;
           }
-          frag.appendChild(h);
+          row.appendChild(h);
         } else {
-          const div = document.createElement("div");
-          div.className = "verse";
-          div.dataset.ref = it.verse.ref;
-          div.dataset.chapter = String(it.verse.chapter);
-          div.dataset.verse = String(verseNum(it.verse));
-          div.dataset.idx = String(i);
-          if (it.bookIdx != null) {
-            div.classList.add("search-hit");
-            div.setAttribute("role", "link");
-            div.tabIndex = 0;
-            div.dataset.bookIdx = String(it.bookIdx);
-            const label = (books[it.bookIdx] ? books[it.bookIdx].name : "") + " " + it.verse.ref;
-            div.setAttribute("aria-label", label.trim());
-          }
-          const vNum = verseNum(it.verse);
-          const thisBookIdx = it.bookIdx != null ? it.bookIdx : currentBook;
-          if (flashTarget
-              && flashTarget.bookIdx === thisBookIdx
-              && it.verse.chapter === flashTarget.chapter) {
-            const lo = flashTarget.verse;
-            const hi = flashTarget.endVerse || flashTarget.verse;
-            if (vNum >= Math.min(lo, hi) && vNum <= Math.max(lo, hi)) {
-              const elapsed = Date.now() - flashTarget.start;
-              if (elapsed < flashTarget.duration) {
-                div.classList.add("flash");
-                div.style.animationDelay = (-elapsed) + "ms";
-              }
-            }
-          }
-          if (selectedRange
-              && selectedRange.bookIdx === thisBookIdx
-              && it.verse.chapter === selectedRange.chapter
-              && vNum >= selectedRange.start
-              && vNum <= selectedRange.end) {
-            div.classList.add("selected");
-            if (vNum === selectedRange.end) div.classList.add("show-actions");
-          }
-          let plain = it.verse.text;
-          if (it.query) {
-            plain = plain.replace(searchRegex(it.query), "\x00$1\x00");
-          }
-          let textHtml = highlightDivine(plain);
-          textHtml = textHtml.replace(/\x00([^\x00]+)\x00/g, "<mark>$1</mark>");
-          div.innerHTML = `<span class="verse-ref">${it.verse.ref}</span><span class="verse-text">${textHtml}</span>`;
-          const actions = document.createElement("span");
-          actions.className = "verse-actions";
-          const citation = (books[thisBookIdx] ? books[thisBookIdx].name : "") + " " + it.verse.ref;
-          const mkBtn = (act, label, aria) => {
-            const b = document.createElement("button");
-            b.type = "button";
-            b.className = "verse-act";
-            b.setAttribute("data-act", act);
-            b.setAttribute("aria-label", aria);
-            b.tabIndex = -1;
-            b.textContent = label;
-            return b;
-          };
-          const trigger = mkBtn("menu", "Share", "Copy or share " + citation.trim());
-          trigger.classList.add("verse-act-trigger");
-          trigger.setAttribute("aria-haspopup", "true");
-          trigger.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>';
-          actions.appendChild(trigger);
-          actions.appendChild(mkBtn("copy", "Copy", "Copy " + citation.trim()));
-          actions.appendChild(mkBtn("link", "Copy link", "Copy link to " + citation.trim()));
-          actions.appendChild(mkBtn("share", "Share", "Share " + citation.trim()));
-          if (div.classList.contains("selected")) {
-            actions.querySelectorAll(".verse-act:not(.verse-act-trigger)").forEach(b => { b.tabIndex = 0; });
-          }
-          div.appendChild(actions);
-          frag.appendChild(div);
+          row.appendChild(buildVerseEl(it, i));
         }
+        frag.appendChild(row);
       }
       windowEl.innerHTML = "";
       windowEl.appendChild(frag);
+      windowEl.style.transform = `translateY(${offsets[start]}px)`;
+      spacerEl.style.height = offsets[items.length] + "px";
+      measureRendered(scrollTop);
+    }
+    // Replace estimates with real heights, keeping the first visible row where it was on screen.
+    function measureRendered(scrollTop) {
+      if (measuring) return;
+      const anchor = indexAt(scrollTop);
+      const anchorDelta = scrollTop - offsets[anchor];
+      let changed = false;
+      windowEl.querySelectorAll(".vi").forEach(row => {
+        const i = +row.dataset.vi;
+        const h = row.offsetHeight;
+        if (h > 0 && Math.abs(h - heights[i]) > 0.5) { heights[i] = h; changed = true; }
+      });
+      if (!changed) return;
+      offsetsDirty = true;
+      rebuildOffsets();
+      const first = +windowEl.firstChild.dataset.vi;
+      windowEl.style.transform = `translateY(${offsets[first]}px)`;
+      spacerEl.style.height = offsets[items.length] + "px";
+      const want = offsets[anchor] + anchorDelta;
+      if (Math.abs(want - versesEl.scrollTop) > 0.5) {
+        measuring = true;
+        versesEl.scrollTop = want;
+        measuring = false;
+      }
+      // the window may now be too short for the viewport: render again (bounded: heights only converge)
+      lastStart = lastEnd = -1;
+      requestAnimationFrame(renderWindow);
+    }
+    // CHANGED v1.1.0: keep the chapter dropdown and saved position in step with scrolling (before,
+    // reopening the site always went back to the chapter last picked from the dropdown).
+    let suppressTrackUntil = 0;   // programmatic jumps must not overwrite the chapter they jumped to
+    function trackChapter(scrollTop) {
+      if (performance.now() < suppressTrackUntil) return;
+      if (!items.length || items[0].bookName) return;   // not in search results
+      const it = items[indexAt(scrollTop + 4)];
+      const ch = it && (it.type === "ch" ? it.chapter : it.verse.chapter);
+      if (ch && ch !== currentChapter) {
+        currentChapter = ch;
+        if (chapterJumpEl.value !== String(ch)) chapterJumpEl.value = String(ch);
+        savePositionSoon();
+      }
+    }
+    function buildVerseEl(it, i) {
+      const div = document.createElement("div");
+      div.className = "verse";
+      div.dataset.ref = it.verse.ref;
+      div.dataset.chapter = String(it.verse.chapter);
+      div.dataset.verse = String(verseNum(it.verse));
+      div.dataset.idx = String(i);
+      if (it.bookIdx != null) {
+        div.classList.add("search-hit");
+        div.setAttribute("role", "link");
+        div.tabIndex = 0;
+        div.dataset.bookIdx = String(it.bookIdx);
+        const label = (books[it.bookIdx] ? books[it.bookIdx].name : "") + " " + it.verse.ref;
+        div.setAttribute("aria-label", label.trim());
+      }
+      const vNum = verseNum(it.verse);
+      const thisBookIdx = it.bookIdx != null ? it.bookIdx : currentBook;
+      if (flashTarget
+          && flashTarget.bookIdx === thisBookIdx
+          && it.verse.chapter === flashTarget.chapter) {
+        const lo = flashTarget.verse;
+        const hi = flashTarget.endVerse || flashTarget.verse;
+        if (vNum >= Math.min(lo, hi) && vNum <= Math.max(lo, hi)) {
+          const elapsed = Date.now() - flashTarget.start;
+          if (elapsed < flashTarget.duration) {
+            div.classList.add("flash");
+            div.style.animationDelay = (-elapsed) + "ms";
+          }
+        }
+      }
+      if (selectedRange
+          && selectedRange.bookIdx === thisBookIdx
+          && it.verse.chapter === selectedRange.chapter
+          && vNum >= selectedRange.start
+          && vNum <= selectedRange.end) {
+        div.classList.add("selected");
+        if (vNum === selectedRange.end) div.classList.add("show-actions");
+      }
+      const refEl = document.createElement("span");
+      refEl.className = "verse-ref";
+      refEl.textContent = it.verse.ref;
+      const textEl = document.createElement("span");
+      textEl.className = "verse-text";
+      textEl.innerHTML = renderVerseHtml(it.verse, it.query);   // escaped inside renderVerseHtml
+      div.appendChild(refEl);
+      div.appendChild(textEl);
+      const actions = document.createElement("span");
+      actions.className = "verse-actions";
+      const citation = (books[thisBookIdx] ? books[thisBookIdx].name : "") + " " + it.verse.ref;
+      const mkBtn = (act, label, aria) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "verse-act";
+        b.setAttribute("data-act", act);
+        b.setAttribute("aria-label", aria);
+        b.tabIndex = -1;
+        b.textContent = label;
+        return b;
+      };
+      const trigger = mkBtn("menu", "Share", "Copy or share " + citation.trim());
+      trigger.classList.add("verse-act-trigger");
+      trigger.setAttribute("aria-haspopup", "true");
+      trigger.innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>';
+      actions.appendChild(trigger);
+      actions.appendChild(mkBtn("copy", "Copy", "Copy " + citation.trim()));
+      actions.appendChild(mkBtn("link", "Copy link", "Copy link to " + citation.trim()));
+      actions.appendChild(mkBtn("share", "Share", "Share " + citation.trim()));
+      if (div.classList.contains("selected")) {
+        actions.querySelectorAll(".verse-act:not(.verse-act-trigger)").forEach(b => { b.tabIndex = 0; });
+      }
+      div.appendChild(actions);
+      return div;
     }
 
     function showBook(idx, opts) {
       opts = opts || {};
       pinRender = null;
+      suppressTrackUntil = performance.now() + 400;
       currentBook = idx;
       if (opts.chapter) currentChapter = opts.chapter;
       const book = books[idx];
@@ -1044,9 +1242,9 @@
       }
       bookTitleEl.textContent = book.name;
       // Chapter view is unfiltered so a leftover search query can stay in the box.
-      items = buildItems(book, "");
+      setItems(buildItems(book, ""));
       statusEl.textContent = `${items.filter(i => i.type === "v").length} verses`;
-      lastStart = -1;
+      updateSuggest(selectedRange);
       updateChapterSelect();
       setActiveSidebar(idx);
       savePosition();
@@ -1058,7 +1256,7 @@
         if (currentChapter > 1) {
           const idxCh = items.findIndex(it => it.type === "ch" && it.chapter === currentChapter);
           if (idxCh >= 0) {
-            versesEl.scrollTop = idxCh * itemHeight;
+            versesEl.scrollTop = offsetOf(idxCh);
             renderWindow();
           }
         }
@@ -1085,7 +1283,7 @@
       const idxCh = items.findIndex(it => it.type === "ch" && it.chapter === chapter);
       if (itemIdx < 0) {
         if (idxCh >= 0) {
-          versesEl.scrollTop = idxCh * itemHeight;
+          versesEl.scrollTop = offsetOf(idxCh);
           lastStart = -1;
           renderWindow();
         }
@@ -1113,7 +1311,7 @@
         end: Math.min(items.length, pinEnd)
       };
       const viewH = versesEl.clientHeight || 600;
-      versesEl.scrollTop = Math.max(0, itemIdx * itemHeight - viewH / 2 + itemHeight / 2);
+      versesEl.scrollTop = Math.max(0, offsetOf(itemIdx) - viewH / 2 + heights[itemIdx] / 2);
       lastStart = -1;
       renderWindow();
       const sel = `.verse[data-chapter="${chapter}"][data-verse="${verse}"]`;
@@ -1160,26 +1358,64 @@
         return;
       }
       bookTitleEl.textContent = "Search results";
-      items = [];
+      const fq = foldSearch(q);   // CHANGED v1.1.0: folded once, not once per verse
+      const list = [];
+      let n = 0;
       books.forEach((book, bookIdx) => {
         const matches = book.verses.filter(v => {
           if (redOnly && !hasDivine(v.text)) return false;
-          return foldSearch(v.ref + " " + v.text).includes(foldSearch(q));
+          return verseMatches(v, fq);
         });
         if (!matches.length) return;
-        items.push({ type: "ch", bookName: book.name });
-        matches.forEach(v => items.push({ type: "v", verse: v, query: foldSearch(q), bookIdx }));
+        list.push({ type: "ch", bookName: book.name });
+        matches.forEach(v => list.push({ type: "v", verse: v, query: fq, bookIdx }));
+        n += matches.length;
       });
-      statusEl.textContent = items.filter(i => i.type === "v").length + " matches";
-      lastStart = -1;
+      setItems(list);
+      statusEl.textContent = n + (n === 1 ? " match" : " matches");
       versesEl.scrollTop = 0;
       renderWindow();
     }
 
-    function updateSuggest() {
-      const title = encodeURIComponent("Jesus reference suggestion");
-      const body = encodeURIComponent("**Book / Chapter:Verse:**\n\n**Current text:**\n\n**Suggested change:**\n\n**Reason:**\n");
-      suggestEl.href = `https://github.com/${REPO}/issues/new?title=${title}&body=${body}&labels=suggestion`;
+    // CHANGED v1.1.0: when verses are selected, the Suggest issue is pre-filled with the reference
+    // and current text. CHANGED v1.2.0: opens the "Rule suggestion" issue form, which a bot turns
+    // into a pull request (field ids match .github/ISSUE_TEMPLATE/rule-suggestion.yml).
+    function updateSuggest(range) {
+      const params = new URLSearchParams({ template: "rule-suggestion.yml", title: "[Rule] " });
+      if (range && books[range.bookIdx]) {
+        const pl = sharePayload(range.bookIdx, range.chapter, range.start, range.end);
+        params.set("title", "[Rule] " + pl.citation);
+        // the form takes one verse; the whole selection goes into "current text"
+        params.set("ref", formatCitation(range.bookIdx, range.chapter, range.start, range.start));
+        params.set("current_text", pl.citation + "\n" + pl.body.slice(0, 1500));
+      }
+      suggestEl.href = `https://github.com/${REPO}/issues/new?` + params.toString();
+    }
+    // CHANGED v1.1.0: "John 3:16", "1 Cor 13", "ps 23:1-3" in the search box jump straight there.
+    // Stricter than findBookIndexBySlug (which falls back to substring matching): an exact id,
+    // alias or name, or a prefix of 3+ letters, so a search such as "the 1" never jumps to a book.
+    function resolveBookStrict(name) {
+      const raw = String(name).trim().replace(/\.$/, "").replace(/^(iii|ii|i)\s+/i, (m, r) => ({ i: "1 ", ii: "2 ", iii: "3 " }[r.toLowerCase()]));
+      const lower = raw.toLowerCase(), compact = compactKey(raw);
+      const id = (ID_TO_NAME[lower] && BOOK_IDS[ID_TO_NAME[lower]]) || BOOK_ALIASES[lower] || BOOK_ALIASES[compact]
+        || (ID_TO_NAME[compact] && BOOK_IDS[ID_TO_NAME[compact]]);
+      if (id && ID_TO_NAME[id.toLowerCase()]) {
+        const i = books.findIndex(b => b.name === ID_TO_NAME[id.toLowerCase()]);
+        if (i >= 0) return i;
+      }
+      const keys = books.map(b => compactKey(b.name.replace(/^FIRST /, "1 ").replace(/^SECOND /, "2 ")));
+      let i = keys.indexOf(compact);
+      if (i < 0 && compact.replace(/^\d/, "").length >= 3) i = keys.findIndex(k => k.startsWith(compact));
+      return i;
+    }
+    function parseReference(q) {
+      const m = String(q).trim().match(/^((?:[1-3]|i{1,3})?\s*[a-z][a-z .]*?)\.?\s*(\d+)(?:\s*[:.]\s*(\d+)(?:\s*[-\u2013]\s*(\d+))?)?$/i);
+      if (!m) return null;
+      const bookIdx = resolveBookStrict(m[1]);
+      if (bookIdx < 0) return null;
+      const chapter = parseInt(m[2], 10);
+      if (!books[bookIdx].verses.some(v => v.chapter === chapter)) return null;
+      return { bookIdx, chapter, verse: m[3] ? parseInt(m[3], 10) : 0, endVerse: m[4] ? parseInt(m[4], 10) : 0 };
     }
 
     function findBestBookMatch(query) {
@@ -1194,10 +1430,29 @@
       return -1;
     }
 
+    // CHANGED v1.1.0: rAF-coalesced scroll rendering (one render per frame, not per scroll event)
+    let scrollRaf = 0;
     versesEl.onscroll = () => {
-      renderWindow();
-      backTopEl.classList.toggle("show", versesEl.scrollTop > 400);
+      if (measuring || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(() => {
+        scrollRaf = 0;
+        renderWindow();
+        trackChapter(versesEl.scrollTop);
+        backTopEl.classList.toggle("show", versesEl.scrollTop > 400);
+      });
     };
+    // CHANGED v1.1.0: re-measure after width / font changes (rows were never re-laid out on resize)
+    let relayoutTimer = null;
+    function relayout() {
+      clearTimeout(relayoutTimer);
+      relayoutTimer = setTimeout(() => {
+        const anchor = items.length ? indexAt(versesEl.scrollTop) : 0;
+        resetHeights();
+        versesEl.scrollTop = offsetOf(anchor);
+        renderWindow();
+      }, 120);
+    }
+    window.addEventListener("resize", relayout);
 
     bookSearchEl.oninput = () => {
       const val = bookSearchEl.value.trim();
@@ -1239,10 +1494,33 @@
     searchEl.onkeydown = (e) => {
       if (e.key === "Enter") {
         clearTimeout(searchTimer);
+        const ref = parseReference(searchEl.value);
+        if (ref) {
+          searchEl.value = "";
+          openVerse(ref.bookIdx, ref.chapter, ref.verse, { endVerse: ref.endVerse });
+          searchEl.blur();
+          return;
+        }
         if (searchEl.value.trim()) doSearch();
         else showBook(currentBook);
+      } else if (e.key === "Escape") {
+        searchEl.value = "";
+        searchEl.blur();
+        showBook(currentBook);
       }
     };
+    // CHANGED v1.1.0: keyboard shortcuts: "/" focuses search, Escape clears a verse selection.
+    document.addEventListener("keydown", (e) => {
+      const tag = (e.target && e.target.tagName) || "";
+      const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(tag) || (e.target && e.target.isContentEditable);
+      if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        searchEl.focus();
+        searchEl.select();
+      } else if (e.key === "Escape" && !typing) {
+        clearSelection();
+      }
+    });
 
     function resultVerseEl(target) {
       return target && target.closest ? target.closest(".verse.search-hit") : null;
@@ -1281,6 +1559,7 @@
       const replace = true;
       const endVerse = selectedRange.end !== selectedRange.start ? selectedRange.end : 0;
       setHash(bookIdx, chapter, selectedRange.start, replace, endVerse);
+      updateSuggest(selectedRange);
     }
     let skipVerseOpen = false;
     function isVerseActionTarget(target) {
@@ -1347,10 +1626,11 @@
     });
 
     window.addEventListener("hashchange", () => {
-      if (ignoreHashChange) {
-        ignoreHashChange = false;
+      if (expectedHash !== null && location.hash === expectedHash) {
+        expectedHash = null;
         return;
       }
+      expectedHash = null;
       applyHash(location.hash);
     });
 
@@ -1370,12 +1650,14 @@
 
     fontSizeEl.oninput = () => {
       document.documentElement.style.setProperty("--font-size", fontSizeEl.value + "px");
-      savePosition();
+      savePositionSoon();
+      relayout();
     };
 
     readWidthEl.oninput = () => {
       document.documentElement.style.setProperty("--max-width", readWidthEl.value + "px");
-      savePosition();
+      savePositionSoon();
+      relayout();
     };
 
     backTopEl.onclick = () => {
@@ -1385,7 +1667,7 @@
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       themeToggleEl.textContent = theme === "dark" ? "Light" : "Dark";
-      localStorage.setItem("kjv-theme", theme);
+      store.set("kjv-theme", theme);
       const themeColor = document.querySelector('meta[name="theme-color"]');
       if (themeColor) themeColor.setAttribute("content", theme === "dark" ? "#0d0f12" : "#f7f5f2");
     }
@@ -1395,15 +1677,21 @@
       applyTheme(current === "dark" ? "light" : "dark");
     };
 
-    // Restore theme (default dark)
-    applyTheme(localStorage.getItem("kjv-theme") || "dark");
+    // Restore theme (default: the OS preference, then dark). CHANGED v1.1.0: only "light"/"dark" accepted.
+    (function () {
+      const saved = store.get("kjv-theme");
+      const prefersLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+      applyTheme(saved === "light" || saved === "dark" ? saved : (prefersLight ? "light" : "dark"));
+    })();
 
     async function load() {
       try {
-        const res = await fetch(TXT_URL);
-        if (!res.ok) throw new Error("fetch failed");
+        // CHANGED v1.1.0: revalidate so a new CI build shows without a hard refresh
+        const res = await fetch(TXT_URL, { cache: "no-cache" });
+        if (!res.ok) throw new Error("HTTP " + res.status);
         const raw = await res.text();
         parseText(raw);
+        if (!books.length) throw new Error("no books found in " + TXT_URL);
         renderSidebar();
         loadPosition();
         if (!applyHash(location.hash, { replaceHash: true })) {
@@ -1411,8 +1699,10 @@
         }
         updateSuggest();
       } catch (e) {
+        console.error("viewer load failed:", e);
+        bookTitleEl.textContent = "Unavailable";
         statusEl.textContent = "Processed text not found.";
-        windowEl.innerHTML = "<p>The processed text file is not yet available.</p>";
+        windowEl.textContent = "The processed text could not be loaded (" + (e && e.message ? e.message : e) + "). Please try again later.";
       }
     }
 

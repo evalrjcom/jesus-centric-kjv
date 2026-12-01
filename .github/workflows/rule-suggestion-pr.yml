@@ -1,0 +1,171 @@
+# rule-suggestion-pr.yml  —  version 1.2.0
+# Turns a "Rule suggestion" issue (.github/ISSUE_TEMPLATE/rule-suggestion.yml) into a pull request
+# that adds one row to swaps.tsv, jesus_types.tsv or divine_pronouns.tsv.
+#
+# Trust model:
+#   * Owners / members / collaborators: the PR is opened (and updated on edit) automatically.
+#   * Anyone else: nothing happens until a maintainer adds the `rule-approved` label. Later edits by
+#     the author do NOT update the PR; a maintainer removes and re-adds `rule-approved` to rebuild it.
+#   * The issue body only ever reaches the tools via environment variables / files, never shell code.
+#   * Every PR still needs a human merge.
+#
+# One-time setup (repo admin):
+#   gh label create rule-suggestion --color 1d76db --description "Suggested rule (issue form)"
+#   gh label create rule-approved  --color 0e8a16 --description "Maintainer: let the bot open a PR"
+#   Settings -> Actions -> General -> "Allow GitHub Actions to create and approve pull requests".
+#   Optional: a fine-grained token in secret RULES_BOT_TOKEN (contents + pull requests: write).
+#   PRs opened with the default GITHUB_TOKEN do not trigger other workflows, so the normal CI only
+#   runs on them with that secret (or after a maintainer closes and re-opens the PR). This workflow
+#   runs the tests and the processor itself before opening the PR either way.
+name: Rule suggestion to PR
+
+on:
+  issues:
+    types: [opened, edited, labeled, reopened]
+
+permissions: {}
+
+concurrency:
+  group: rule-suggestion-${{ github.event.issue.number }}
+  cancel-in-progress: true
+
+jobs:
+  to-pr:
+    if: >-
+      github.event.issue.state == 'open' &&
+      contains(github.event.issue.labels.*.name, 'rule-suggestion') &&
+      (github.event.action != 'labeled' || github.event.label.name == 'rule-approved')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      ISSUE: ${{ github.event.issue.number }}
+      BRANCH: rule-suggestion/issue-${{ github.event.issue.number }}
+    steps:
+      - name: Decide whether to build
+        id: gate
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const trusted = ['OWNER', 'MEMBER', 'COLLABORATOR'].includes(issue.author_association);
+            const approved = issue.labels.some(l => l.name === 'rule-approved');
+            const action = context.payload.action;
+            const say = async (marker, text) => {
+              const { data } = await github.rest.issues.listComments({ ...context.repo, issue_number: issue.number, per_page: 100 });
+              if (data.some(c => c.body && c.body.includes(marker))) return;
+              await github.rest.issues.createComment({ ...context.repo, issue_number: issue.number, body: marker + '\n' + text });
+            };
+            let run = trusted || (approved && action !== 'edited');
+            if (!trusted && !approved && action === 'opened') {
+              await say('<!-- rule-bot-waiting -->', 'Thanks! A maintainer will review this suggestion. Once they add the `rule-approved` label, a bot opens a pull request showing every verse it changes.');
+            }
+            if (!trusted && approved && action === 'edited') {
+              await say('<!-- rule-bot-edited-' + issue.updated_at + ' -->', 'This suggestion was edited after approval. A maintainer needs to remove and re-add `rule-approved` to rebuild the pull request.');
+            }
+            core.setOutput('run', run ? 'true' : 'false');
+
+      - name: Checkout
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.RULES_BOT_TOKEN || github.token }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+
+      - name: Baseline processed text (current main)
+        if: steps.gate.outputs.run == 'true'
+        run: python3 jesus_centric_kjv_processor.py "$RUNNER_TEMP/old.txt"
+
+      - name: Parse and validate the suggestion
+        if: steps.gate.outputs.run == 'true'
+        id: apply
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          python3 -c 'import os, pathlib; pathlib.Path(os.environ["RUNNER_TEMP"], "body.md").write_text(os.environ.get("ISSUE_BODY") or "", encoding="utf-8")'
+          set +e
+          python3 tools/suggestion_to_rule.py apply --body-file "$RUNNER_TEMP/body.md" --issue "$ISSUE" \
+            --author "$AUTHOR" --out "$RUNNER_TEMP/summary.json" --error-out "$RUNNER_TEMP/error.md"
+          rc=$?
+          set -e
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          if [ "$rc" -ne 0 ] && [ "$rc" -ne 2 ]; then exit "$rc"; fi
+
+      - name: Explain a rejected suggestion
+        if: steps.gate.outputs.run == 'true' && steps.apply.outputs.rc == '2'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const fs = require('fs');
+            const msg = fs.readFileSync(process.env.RUNNER_TEMP + '/error.md', 'utf8');
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number,
+              body: '<!-- rule-bot-error -->\nThe bot could not turn this into a rule:\n\n' + msg + '\nEdit the issue to fix it and the bot will try again.' });
+
+      - name: Rebuild generated docs, run tests and the processor
+        if: steps.gate.outputs.run == 'true' && steps.apply.outputs.rc == '0'
+        run: |
+          python3 jesus_centric_kjv_processor.py --write-replacements-md
+          python3 jesus_centric_kjv_processor.py --write-types-md
+          python3 -m pip install --quiet 'pytest>=8,<10'
+          python3 -m pytest -q tests
+          python3 jesus_centric_kjv_processor.py --source docs/TEXT-PCE.txt docs/jesus_centric_kjv_all66.txt
+          python3 tools/suggestion_to_rule.py diff --old "$RUNNER_TEMP/old.txt" --new docs/jesus_centric_kjv_all66.txt \
+            --summary "$RUNNER_TEMP/summary.json" --out "$RUNNER_TEMP/pr_body.md"
+          python3 -c 'import json, os; print(json.load(open(os.environ["RUNNER_TEMP"] + "/summary.json"))["title"])' > "$RUNNER_TEMP/title.txt"
+
+      - name: Push branch and open or update the pull request
+        if: steps.gate.outputs.run == 'true' && steps.apply.outputs.rc == '0'
+        id: pr
+        env:
+          GH_TOKEN: ${{ secrets.RULES_BOT_TOKEN || github.token }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add swaps.tsv jesus_types.tsv divine_pronouns.tsv REPLACEMENTS.md JESUS_TYPES.md docs/jesus_centric_kjv_all66.txt
+          git commit -m "Add rule suggested in #$ISSUE"
+          git push --force origin "HEAD:refs/heads/$BRANCH"
+          title="$(cat "$RUNNER_TEMP/title.txt")"
+          num="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          if [ -n "$num" ]; then
+            gh pr edit "$num" --title "$title" --body-file "$RUNNER_TEMP/pr_body.md"
+          else
+            gh pr create --base "${{ github.event.repository.default_branch }}" --head "$BRANCH" \
+              --title "$title" --body-file "$RUNNER_TEMP/pr_body.md"
+            num="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')"
+          fi
+          echo "number=$num" >> "$GITHUB_OUTPUT"
+
+      - name: Link the pull request on the issue
+        if: steps.gate.outputs.run == 'true' && steps.apply.outputs.rc == '0'
+        uses: actions/github-script@v9
+        env:
+          PR: ${{ steps.pr.outputs.number }}
+        with:
+          script: |
+            const marker = '<!-- rule-bot-pr -->';
+            const body = `${marker}\nPull request #${process.env.PR} adds this rule and lists every verse it changes. A maintainer will review and merge it.`;
+            const { data } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number, per_page: 100 });
+            const old = data.find(c => c.body && c.body.includes(marker));
+            if (old) await github.rest.issues.updateComment({ ...context.repo, comment_id: old.id, body });
+            else await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number, body });
+
+      - name: Report a build failure
+        if: failure() && steps.gate.outputs.run == 'true'
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const url = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number,
+              body: `<!-- rule-bot-failed -->\nThe suggestion was valid, but the tests or the processor failed with it ([run log](${url})). A maintainer will take a look.` });

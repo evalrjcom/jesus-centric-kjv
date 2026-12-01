@@ -1,0 +1,209 @@
+"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 1.2.0
+
+Kept out of tests/ because it needs Playwright and Chromium:
+  python3 -m pip install 'playwright>=1.45,<2' pytest && python3 -m playwright install --with-deps chromium
+  python3 -m pytest -q tests_browser
+Screenshots of failing tests go to $VIEWER_ARTIFACTS (default: tests_browser/artifacts).
+"""
+import functools
+import http.server
+import os
+import threading
+from pathlib import Path
+
+import pytest
+
+pw = pytest.importorskip("playwright.sync_api")
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+ARTIFACTS = Path(os.environ.get("VIEWER_ARTIFACTS", Path(__file__).parent / "artifacts"))
+
+# Is the target verse inside the scroll pane? Returns [top offset, pane height] or null.
+POS_JS = """sel => { const e = document.querySelector(sel); if (!e) return null;
+  const c = document.getElementById('verses').getBoundingClientRect(), r = e.getBoundingClientRect();
+  return [Math.round(r.top - c.top), Math.round(c.height)]; }"""
+
+
+class _QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+@pytest.fixture(scope="session")
+def base_url():
+    handler = functools.partial(_QuietHandler, directory=str(DOCS))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    t = threading.Thread(target=srv.serve_forever, daemon=True)
+    t.start()
+    yield f"http://127.0.0.1:{srv.server_address[1]}/"
+    srv.shutdown()
+
+
+@pytest.fixture(scope="session")
+def browser():
+    with pw.sync_playwright() as p:
+        b = p.chromium.launch()
+        yield b
+        b.close()
+
+
+@pytest.fixture
+def page(browser, base_url, request):
+    ctx = browser.new_context(viewport={"width": 1200, "height": 800})
+    pg = ctx.new_page()
+    pg.errors = []
+    pg.on("pageerror", lambda e: pg.errors.append(str(e)))
+    pg.on("console", lambda m: m.type == "error" and pg.errors.append(m.text))
+    pg.base = base_url
+    yield pg
+    if getattr(request.node, "rep_call", None) is not None and request.node.rep_call.failed:
+        ARTIFACTS.mkdir(parents=True, exist_ok=True)
+        pg.screenshot(path=str(ARTIFACTS / f"{request.node.name}.png"), full_page=True)
+    ctx.close()
+
+
+def open_at(page, hash_=""):
+    page.goto(page.base + hash_)
+    page.wait_for_function("document.querySelectorAll('.verse').length > 0")
+    page.wait_for_timeout(400)   # let the measuring pass settle
+
+
+def settle(page):
+    page.evaluate("() => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)))")
+    page.wait_for_timeout(120)
+
+
+def search(page, text):
+    page.fill("#search", text)
+    page.press("#search", "Enter")
+    page.wait_for_timeout(300)
+
+
+def test_loads_without_console_errors(page):
+    open_at(page)
+    assert page.text_content("#bookTitle") == "GENESIS"
+    assert page.evaluate("books.length") == 66
+    assert page.evaluate("books.reduce((n, b) => n + b.verses.length, 0)") == 31102
+    assert page.errors == []
+
+
+def test_deep_link_centers_and_flashes_verse(page):
+    open_at(page, "#John/3/16")
+    assert page.text_content("#bookTitle") == "JOHN"
+    assert page.get_attribute(".verse.flash", "data-ref") == "3:16"
+    top, height = page.evaluate(POS_JS, ".verse.flash")
+    assert 0 <= top <= height, "flashed verse is outside the pane"
+    assert page.evaluate("location.hash") == "#John/3/16"
+
+
+def test_jesus_markers_fully_red(page):
+    open_at(page, "#John/3/16")
+    assert page.evaluate("[...document.querySelectorAll('.divine')].some(s => s.textContent === '[JESUS]')")
+
+
+def test_long_chapter_jump_lands_on_last_verse(page):
+    open_at(page, "#Ps/119/176")
+    assert page.get_attribute(".verse.flash", "data-ref") == "119:176"
+    top, height = page.evaluate(POS_JS, ".verse.flash")
+    assert 0 <= top <= height
+    assert page.eval_on_selector("#chapterJump", "e => e.value") == "119"
+
+
+@pytest.mark.parametrize("viewport", [(1200, 800), (390, 760)], ids=["desktop", "mobile"])
+def test_virtual_rows_contiguous_and_cover_viewport(browser, base_url, viewport):
+    ctx = browser.new_context(viewport={"width": viewport[0], "height": viewport[1]})
+    pg = ctx.new_page()
+    pg.base = base_url
+    open_at(pg, "#Ps/1")
+    total = pg.evaluate("document.getElementById('verses').scrollHeight")
+    problems = []
+    for y in list(range(0, total, max(1, total // 12))) + [total]:
+        pg.evaluate("y => { document.getElementById('verses').scrollTop = y; }", y)
+        settle(pg)
+        r = pg.evaluate("""() => {
+          const v = document.getElementById('verses'), c = v.getBoundingClientRect();
+          const rows = [...document.querySelectorAll('.vi')];
+          let gaps = 0;
+          for (let i = 1; i < rows.length; i++) {
+            if (Math.abs(rows[i - 1].getBoundingClientRect().bottom - rows[i].getBoundingClientRect().top) > 1) gaps++;
+          }
+          const hit = yy => { const e = document.elementFromPoint(c.left + 60, yy); return !!(e && e.closest('.vi')); };
+          // at the very end of a book the pane bottom is the window's padding, not a row
+          const atEnd = +rows[rows.length - 1].dataset.vi === items.length - 1;
+          return { gaps, top: hit(c.top + 20), bottom: atEnd || hit(c.bottom - 20), y: v.scrollTop };
+        }""")
+        if r["gaps"] or not r["top"] or not r["bottom"]:
+            problems.append(r)
+    ctx.close()
+    assert problems == []
+
+
+def test_scrolling_reaches_last_verse_of_psalms(page):
+    open_at(page, "#Ps/1")
+    for _ in range(4):   # heights converge as rows get measured
+        page.evaluate("() => { const v = document.getElementById('verses'); v.scrollTop = v.scrollHeight; }")
+        settle(page)
+    assert page.locator('.verse[data-ref="150:6"]').count() == 1
+    top, height = page.evaluate(POS_JS, '.verse[data-ref="150:6"]')
+    assert 0 <= top <= height
+
+
+def test_search_ignores_jesus_markers(page):
+    open_at(page)
+    search(page, "he will draw near")
+    assert page.text_content("#status") == "1 match"
+    assert "He" in page.inner_text("mark")
+
+
+def test_partial_search_keeps_divine_highlight(page):
+    open_at(page)
+    search(page, "jesus wept")
+    assert page.text_content("#status") == "1 match"
+    assert page.evaluate("!!document.querySelector('mark .divine, .divine mark')")
+
+
+def test_reference_jump_selects_range(page):
+    open_at(page)
+    search(page, "1 cor 13:4-7")
+    assert page.text_content("#bookTitle") == "1 CORINTHIANS"
+    assert page.evaluate("location.hash") == "#1Cor/13/4-7"
+    assert page.locator(".verse.selected").count() == 4
+
+
+def test_plain_search_ending_in_number_does_not_jump(page):
+    open_at(page)
+    search(page, "the 1")
+    assert page.text_content("#bookTitle") == "Search results"
+
+
+def test_suggest_opens_prefilled_issue_form(page):
+    open_at(page, "#John/3/16")
+    page.click('.verse[data-ref="3:16"] .verse-text')
+    href = page.get_attribute("#suggest", "href")
+    assert "template=rule-suggestion.yml" in href
+    assert "ref=John+3%3A16" in href and "current_text=" in href
+
+
+def test_loads_when_storage_is_blocked(browser, base_url):
+    ctx = browser.new_context()
+    pg = ctx.new_page()
+    errors = []
+    pg.on("pageerror", lambda e: errors.append(str(e)))
+    pg.add_init_script("Object.defineProperty(window, 'localStorage', "
+                       "{ get() { throw new DOMException('denied', 'SecurityError'); } })")
+    pg.goto(base_url)
+    pg.wait_for_function("document.querySelectorAll('.verse').length > 0")
+    assert pg.text_content("#bookTitle") == "GENESIS"
+    assert errors == []
+    ctx.close()
+
+
+def test_missing_text_shows_message(browser, base_url):
+    ctx = browser.new_context()
+    pg = ctx.new_page()
+    pg.route("**/jesus_centric_kjv_all66.txt", lambda r: r.fulfill(status=404, body="nope"))
+    pg.goto(base_url)
+    pg.wait_for_function("document.getElementById('status').textContent.length > 0")
+    assert "not found" in pg.text_content("#status")
+    ctx.close()

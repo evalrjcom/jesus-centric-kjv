@@ -19,9 +19,15 @@ How a pronoun is resolved (heuristic, tuned for precision):
   * Confidence: high = divine name in the same verse; medium = previous verse, or a pronoun chain one verse
     back; low = two verses back. Only high and medium are applied; low and ambiguous go to the review list.
   * divine_pronouns.tsv (ref, word, occurrence, action[, note]) overrides any decision: include / exclude.
+
+Version: 1.2.0
 """
+import csv
+import io
 import re
 from pathlib import Path
+
+__version__ = "1.2.0"
 
 JESUS_MARK = "[JESUS]"
 ACTIONS = ("include", "exclude")
@@ -39,6 +45,8 @@ def load_overrides(path, book_index=None) -> list:
         raw = path.read_text(encoding="utf-8-sig")
     except FileNotFoundError:
         raise OverridesError(f"{path}: file not found") from None
+    except UnicodeDecodeError as e:   # CHANGED v1.1.0: was an uncaught traceback
+        raise OverridesError(f"{path}: not valid UTF-8 ({e})") from e
     out, seen = [], set()
     for n, line in enumerate(raw.splitlines(), 1):
         if not line.strip() or line.strip().startswith("#"):
@@ -471,8 +479,17 @@ REVIEW_SAMPLES = [
 
 
 def _csv_cell(s):
+    """Kept for API compatibility. CHANGED v1.1.0: also quotes CR; leading = + - @ are prefixed with '
+    so a review CSV opened in a spreadsheet cannot run as a formula (CSV injection)."""
     s = str(s if s is not None else "")
-    return '"' + s.replace('"', '""') + '"' if any(c in s for c in ',"\n') else s
+    if s[:1] in ("=", "+", "-", "@"):
+        s = "'" + s
+    return '"' + s.replace('"', '""') + '"' if any(c in s for c in ',"\n\r') else s
+
+
+def _csv_safe(x):
+    s = "" if x is None else str(x)
+    return "'" + s if s[:1] in ("=", "+", "-", "@") else s
 
 
 def write_review(decisions, prefix, book_order, samples=None):
@@ -481,22 +498,30 @@ def write_review(decisions, prefix, book_order, samples=None):
     if prefix.suffix in (".md", ".csv"):
         prefix = prefix.with_suffix("")
     md_path, csv_path = prefix.with_suffix(".md"), prefix.with_suffix(".csv")
+    md_path.parent.mkdir(parents=True, exist_ok=True)   # CHANGED v1.1.0: --pronoun-review out/x failed
     changed = [d for d in decisions if d["status"] == "include" and not d["already"]]
     already = [d for d in decisions if d["status"] == "include" and d["already"]]
     ambiguous = [d for d in decisions if d["status"] != "include" and d["kind"] in ("ambiguous", "other")]
     overrides = [d for d in decisions if d["reason"].startswith("override")]
+    # CHANGED v1.1.0: `d in changed` on lists compared dicts element by element (O(n^2), ~4 s on the
+    # full Bible, and equal-valued dicts could be confused). Membership is now by identity.
+    changed_ids, already_ids = {id(d) for d in changed}, {id(d) for d in already}
+    ambiguous_ids, override_ids = {id(d) for d in ambiguous}, {id(d) for d in overrides}
     by_ref = {}
     for d in decisions:
         by_ref.setdefault(d["ref"], []).append(d)
 
-    rows = ["ref,word,occurrence,status,referent,confidence,reason,before,after"]
+    buf = io.StringIO()
+    w = csv.writer(buf, lineterminator="\n")   # CHANGED v1.1.0: stdlib csv (CR/quote-safe)
+    w.writerow(["ref", "word", "occurrence", "status", "referent", "confidence", "reason", "before", "after"])
     for d in decisions:
-        if d in changed or d in already or d in ambiguous or d in overrides:
-            status = ("changed" if d in changed else "already marked" if d in already
+        i = id(d)
+        if i in changed_ids or i in already_ids or i in ambiguous_ids or i in override_ids:
+            status = ("changed" if i in changed_ids else "already marked" if i in already_ids
                       else "excluded by override" if d["status"] == "exclude" else "ambiguous (unchanged)")
-            rows.append(",".join(_csv_cell(x) for x in (d["ref"], d["word"], d["occurrence"], status, d["referent"],
-                                                       d["confidence"], d["reason"], d["before"], d["after"])))
-    csv_path.write_text("\n".join(rows) + "\n", encoding="utf-8")
+            w.writerow([_csv_safe(x) for x in (d["ref"], d["word"], d["occurrence"], status, d["referent"],
+                                               d["confidence"], d["reason"], d["before"], d["after"])])
+    csv_path.write_text(buf.getvalue(), encoding="utf-8")
 
     def count(ds, key):
         out = {}
@@ -544,7 +569,7 @@ def write_review(decisions, prefix, book_order, samples=None):
         if not ds:
             continue
         notes = "; ".join(f"{d['word']}#{d['occurrence']}: "
-                          f"{'CHANGED' if d in changed else 'kept'} ({d['referent'] or '-'}, {d['reason']})"
+                          f"{'CHANGED' if id(d) in changed_ids else 'kept'} ({d['referent'] or '-'}, {d['reason']})"
                           for d in ds)
         lines += [f"**{ref}**", "", f"- before: {ds[0]['before']}", f"- after: {ds[0]['after']}",
                   f"- why: {notes}", ""]

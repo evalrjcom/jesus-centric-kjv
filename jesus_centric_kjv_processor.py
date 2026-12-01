@@ -6,13 +6,19 @@ uppercases JESUS, and adds [JESUS] markers.
 
 Canonical source text: the Pure Cambridge Edition (PCE) of the KJV from https://www.bibleprotector.com,
 stored in this repo as docs/TEXT-PCE.txt (one verse per line: "Abbrev C:V text").
+
+Version: 1.2.0 (see __version__; bump together with the docs/README version line)
 """
-import argparse, json, re, sys
+import argparse, hashlib, json, os, re, sys, tempfile
 import urllib.error, urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import divine_pronouns as dp  # noqa: E402
+
+__version__ = "1.2.0"
+# CHANGED v1.1.0: hard cap on a downloaded/loaded source (the real PCE file is ~4.5 MB).
+MAX_SOURCE_BYTES = 32 * 1024 * 1024
 
 # ---------------------------------------------------------------------------
 # Pure Cambridge Edition (PCE) source
@@ -83,6 +89,25 @@ def decode_pce(data: bytes) -> str:
         return data.decode("cp1252")  # strict: undefined bytes raise instead of being replaced
 
 
+def atomic_write_text(path, text: str) -> Path:
+    """CHANGED v1.1.0: write via a temp file + os.replace so an interrupted run never leaves a
+    truncated output (docs/*.txt is what CI commits and the viewer serves)."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=f".{path.name}.", suffix=".tmp", dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
+            f.write(text)
+        os.replace(tmp, path)
+    except BaseException:
+        try:
+            os.unlink(tmp)
+        except OSError:
+            pass
+        raise
+    return path
+
+
 def parse_pce(text: str) -> list:
     """Parse PCE text into a list of verse dicts in canonical order and validate it.
 
@@ -137,20 +162,23 @@ def validate(verses: list) -> None:
             raise PCEError(f"empty verse text at {v['abbr']} {v['chapter']}:{v['verse']}")
 
 
-def load_pce(source=None, timeout: float = 30.0):
+def load_pce(source=None, timeout: float = 30.0, sha256=None):
     """Load and validate the PCE text. Returns (verses, origin).
 
     source: a local path or http(s) URL. Default: docs/TEXT-PCE.txt next to this script, falling
     back to PCE_RAW_URL when the local file is missing.
+    sha256: optional hex digest; when given, the raw bytes must match it (CHANGED v1.1.0).
     """
     candidates = [str(source)] if source else [str(DEFAULT_PCE_PATH), PCE_RAW_URL]
     errors = []
     for cand in candidates:
-        if re.match(r"^https?://", cand):
+        if re.match(r"^https?://", cand, re.I):
             try:
-                with urllib.request.urlopen(cand, timeout=timeout) as r:
-                    data = r.read()
-            except (urllib.error.URLError, TimeoutError, OSError) as e:
+                req = urllib.request.Request(cand, headers={"User-Agent": f"jesus-centric-kjv/{__version__}"})
+                with urllib.request.urlopen(req, timeout=timeout) as r:
+                    # CHANGED v1.1.0: bounded read; r.read() was unbounded (memory exhaustion on a bad URL).
+                    data = r.read(MAX_SOURCE_BYTES + 1)
+            except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
                 errors.append(f"{cand}: download failed ({e})")
                 continue
         else:
@@ -158,8 +186,23 @@ def load_pce(source=None, timeout: float = 30.0):
             if not p.is_file():
                 errors.append(f"{p}: file not found")
                 continue
+            if p.stat().st_size > MAX_SOURCE_BYTES:
+                errors.append(f"{p}: larger than {MAX_SOURCE_BYTES} bytes")
+                continue
             data = p.read_bytes()
-        return parse_pce(decode_pce(data)), cand
+        if len(data) > MAX_SOURCE_BYTES:
+            errors.append(f"{cand}: larger than {MAX_SOURCE_BYTES} bytes")
+            continue
+        if sha256:
+            got = hashlib.sha256(data).hexdigest()
+            if got.lower() != sha256.strip().lower():
+                # Integrity failure is fatal: do not silently fall back to another candidate.
+                raise PCEError(f"{cand}: sha256 mismatch (expected {sha256}, got {got})")
+        try:
+            text = decode_pce(data)
+        except UnicodeDecodeError as e:  # CHANGED v1.1.0: was an uncaught traceback
+            raise PCEError(f"{cand}: not UTF-8 or Windows-1252 text ({e})") from None
+        return parse_pce(text), cand
     raise PCEError("could not load the PCE source text:\n  " + "\n  ".join(errors))
 
 
@@ -230,6 +273,11 @@ def load_swaps(path) -> dict:
                 f"{path}:{n}: duplicate swap key {old!r} "
                 f"(already mapped to {replacements[old]!r})"
             )
+        # CHANGED v1.1.0: swaps match case-insensitively, so "Unto" and "unto" would collide
+        # (only one could ever apply). Reject that instead of silently ignoring a row.
+        clash = next((k for k in replacements if k.lower() == old.lower()), None)
+        if clash is not None:
+            raise SwapsError(f"{path}:{n}: swap key {old!r} differs only in case from {clash!r}")
         replacements[old] = new
     if not replacements:
         raise SwapsError(f"{path}: no swap entries found")
@@ -242,11 +290,27 @@ def compile_replacements(mapping: dict):
     return sorted_items, [(make_pattern(old), new) for old, new in sorted_items]
 
 
+def compile_swap_engine(sorted_items):
+    """CHANGED v1.1.0: one alternation regex + dict lookup instead of 733 sequential re.sub calls.
+
+    Python's alternation is ordered, so listing keys longest-first keeps "phrase beats word".
+    Verified byte-identical to the sequential engine on all 31,102 PCE verses (no swap output
+    contains another swap key, so sequential application never chained). ~10x faster
+    (63 s -> 6.6 s for the swap pass). Returns (regex, lowercase-key lookup).
+    """
+    lut = {}
+    for old, new in sorted_items:
+        lut.setdefault(old.lower(), new)
+    rx = re.compile(r"(?<!\w)(?:" + "|".join(re.escape(old) for old, _ in sorted_items) + r")(?!\w)", re.I)
+    return rx, lut
+
+
 def apply_swaps(mapping: dict) -> None:
     """Install a swaps mapping as the process-wide REPLACEMENTS / COMPILED_REPLACEMENTS."""
-    global REPLACEMENTS, SORTED_REPLACEMENTS, COMPILED_REPLACEMENTS
+    global REPLACEMENTS, SORTED_REPLACEMENTS, COMPILED_REPLACEMENTS, SWAP_RX, SWAP_LUT
     REPLACEMENTS = mapping
     SORTED_REPLACEMENTS, COMPILED_REPLACEMENTS = compile_replacements(mapping)
+    SWAP_RX, SWAP_LUT = compile_swap_engine(SORTED_REPLACEMENTS)
 
 
 # Boundary that treats punctuation as non-word
@@ -261,6 +325,7 @@ REPLACEMENTS = load_swaps(DEFAULT_SWAPS_PATH)
 # Compiled once: with 700+ entries, compiling per line overflowed Python's regex cache (512)
 # and made a full run take many minutes.
 SORTED_REPLACEMENTS, COMPILED_REPLACEMENTS = compile_replacements(REPLACEMENTS)
+SWAP_RX, SWAP_LUT = compile_swap_engine(SORTED_REPLACEMENTS)
 
 
 # ---------------------------------------------------------------------------
@@ -434,7 +499,7 @@ def write_replacements_md(swaps=None, path=None) -> Path:
     lines.append("")
     lines.append(ART_RULE_MD.rstrip("\n"))
     lines.append("")
-    path.write_text("\n".join(lines), encoding="utf-8")
+    atomic_write_text(path, "\n".join(lines))
     return path
 
 
@@ -471,7 +536,7 @@ def write_types_md(entries=None, path=None) -> Path:
         lines.append(f"| {names[e['abbr']]} | {e['chapter']}:{e['verse']} | `{esc(e['target'])}` | "
                      f"{e['occurrence']} | {e['match']} | {esc(e['theme'])} |")
     lines.append("")
-    path.write_text("\n".join(lines), encoding="utf-8")
+    atomic_write_text(path, "\n".join(lines))
     return path
 
 
@@ -495,9 +560,9 @@ def match_case(found, target):
 ART_VERB_PATTERN = re.compile(r"(?<![Tt]he )(?<![Bb]y )(?<![\u2019'] )(?<!\w)art(?!\w)", re.I)
 
 def modernize_line(line):
-    # Pass 1: explicit replacements (longest first), keeping the original word's capitalization
-    for pattern, new in COMPILED_REPLACEMENTS:
-        line = pattern.sub(lambda m, new=new: match_case(m.group(0), new), line)
+    # Pass 1: explicit replacements (longest first), keeping the original word's capitalization.
+    # CHANGED v1.1.0: single pass over SWAP_RX (was a loop of 733 re.sub calls per verse).
+    line = SWAP_RX.sub(lambda m: match_case(m.group(0), SWAP_LUT[m.group(0).lower()]), line)
     # Pass 2: verb "art" -> "are" (noun "art" left alone, see ART_VERB_PATTERN)
     line = ART_VERB_PATTERN.sub(lambda m: match_case(m.group(0), "are"), line)
     # The general "-eth -> -s" pass was removed: it mangled words such as compasseth -> "compasss".
@@ -511,9 +576,16 @@ def capitalize_divine(line):
     return LORD_GOD_PATTERN.sub(repl, line)
 
 def uppercase_jesus(line):
-    return re.sub(r"\b[Jj]esus\b", "JESUS", line)
+    return _JESUS_RX.sub("JESUS", line)
 
-def add_jesus_marker(line):
+# CHANGED v1.1.0: optional strict title mode. The general rules match case-insensitively, so every
+# lowercase "word" / "lamb" (e.g. "a lamb of the first year", Nu 7:45) and Ezekiel's "son of man"
+# become WORD[JESUS] / LAMB[JESUS]. Strict mode only marks a title the KJV itself capitalizes.
+# Default stays loose so the published text does not change without a deliberate decision.
+STRICT_TITLES = False
+
+
+def add_jesus_marker(line, strict=None):
     # Protect the compound names "JESUS CHRIST" and "CHRIST JESUS" (any case) so that neither is
     # marked as CHRIST[JESUS]: JESUS is already named in them. Both are restored in capitals.
     protected = []
@@ -522,18 +594,25 @@ def add_jesus_marker(line):
         return f"__JESUS_NAME_PROTECTED_{len(protected) - 1}__"
     line = re.sub(r"\b(?:JESUS\s+CHRIST|CHRIST\s+JESUS)\b", protect, line, flags=re.I)
 
-    terms = [r"\bWord\b", r"\bLamb\b", r"\bChrist\b", r"\bMessiah\b", r"\bSon of Man\b", r"\bSon of God\b"]
     def repl(m):
         t = m.group(0).upper()
         return t if t == "JESUS" else f"{t}[JESUS]"
 
-    for term in terms:
-        line = re.compile(term, re.I).sub(repl, line)
+    strict = STRICT_TITLES if strict is None else strict
+    for rx in (_TITLE_RX_STRICT if strict else _TITLE_RX):   # CHANGED v1.1.0: precompiled
+        line = rx.sub(repl, line)
 
     # Restore protected names
     for i, name in enumerate(protected):
         line = line.replace(f"__JESUS_NAME_PROTECTED_{i}__", name)
     return line
+
+_TITLE_TERMS = [r"Word", r"Lamb", r"Christ", r"Messiah", r"Son of Man", r"Son of God"]
+_TITLE_RX = [re.compile(rf"\b{t}\b", re.I) for t in _TITLE_TERMS]
+# strict: first letter must be a capital as printed ("Son of man" in the Gospels, not Ezekiel's "son of man")
+_TITLE_RX_STRICT = [re.compile(rf"\b(?-i:{t[0]})(?i:{t[1:]})\b") for t in _TITLE_TERMS]
+_JESUS_RX = re.compile(r"\b[Jj]esus\b")
+
 
 def apply_type_markers(line, ref):
     """Apply jesus_types.tsv entries for verse `ref` ("Ge 3:15") to a processed 'C:V: text' line."""
@@ -559,8 +638,18 @@ def process_line(line, ref=None):
 
 
 def _is_pce_file(path: Path) -> bool:
+    # CHANGED v1.1.0: missing input gave a raw FileNotFoundError; and a 4000-byte cut can split a
+    # UTF-8 sequence, after which strict cp1252 raised on bytes such as 0x9D (from a closing curly
+    # quote). Sniffing now decodes leniently.
+    path = Path(path)
+    if not path.is_file():
+        raise PCEError(f"{path}: file not found")
     with open(path, "rb") as f:
-        head = decode_pce(f.read(4096)[:4000]) if path.stat().st_size else ""
+        chunk = f.read(4096)
+    try:
+        head = chunk.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        head = chunk.decode("utf-8", errors="ignore")   # only the ASCII "Ge 1:1" prefix matters
     first = next((l for l in head.splitlines() if l.strip()), "")
     m = PCE_LINE.match(first)
     return bool(m and m.group(1) in BOOK_INDEX)
@@ -578,6 +667,10 @@ def process_file(inp, outp, pronouns=True):
                 abbr = header_abbr[line]
             if m and abbr:
                 rows.append(["verse", process_line(line), f"{abbr} {m.group(1)}:{m.group(2)}", abbr])
+            elif line in header_abbr:
+                # CHANGED v1.1.0: book headers were run through the swap/marker pipeline too;
+                # they are structural and must pass through verbatim.
+                rows.append(["other", line, None, None])
             else:
                 rows.append(["other", process_line(line) if line.strip() else "", None, None])
     if pronouns:
@@ -586,18 +679,15 @@ def process_file(inp, outp, pronouns=True):
         texts, _ = mark_divine_pronouns(items, overrides=[])
         for r, t in zip(verse_rows, texts):
             r[1] = r[1].partition(": ")[0] + ": " + t
-    with open(outp, "w", encoding="utf-8", newline="\n") as fout:
-        for r in rows:
-            fout.write(r[1] + "\n")
+    atomic_write_text(outp, "".join(r[1] + "\n" for r in rows))
     print(f"Processed {inp} -> {outp}")
 
 
 def process_pce(source, outp, italics="strip", titles_json=None, timeout=30.0, pronouns=True,
-                pronoun_review=None):
-    verses, origin = load_pce(source, timeout=timeout)
+                pronoun_review=None, sha256=None):
+    verses, origin = load_pce(source, timeout=timeout, sha256=sha256)
     print(f"Loaded PCE from {origin}: {EXPECTED_BOOKS} books, {EXPECTED_CHAPTERS} chapters, {len(verses)} verses")
     outp = Path(outp)
-    outp.parent.mkdir(parents=True, exist_ok=True)
     used = set()
     items = []
     for v in verses:
@@ -617,22 +707,22 @@ def process_pce(source, outp, italics="strip", titles_json=None, timeout=30.0, p
             print(f"Wrote divine-pronoun review -> {md}, {csv_path}")
     else:
         texts = [t for _, _, t, _ in items]
-    with open(outp, "w", encoding="utf-8", newline="\n") as fout:
-        current = None
-        for v, text in zip(verses, texts):
-            if v["abbr"] != current:
-                current = v["abbr"]
-                fout.write(v["header"] + "\n")
-            fout.write(f"{v['chapter']}:{v['verse']}: {text}\n")
+    out, current = [], None
+    for v, text in zip(verses, texts):
+        if v["abbr"] != current:
+            current = v["abbr"]
+            out.append(v["header"] + "\n")
+        out.append(f"{v['chapter']}:{v['verse']}: {text}\n")
+    atomic_write_text(outp, "".join(out))   # CHANGED v1.1.0: atomic
     if titles_json:
-        Path(titles_json).write_text(json.dumps(titles_metadata(verses), ensure_ascii=False, indent=1) + "\n",
-                                     encoding="utf-8")
+        atomic_write_text(titles_json, json.dumps(titles_metadata(verses), ensure_ascii=False, indent=1) + "\n")
         print(f"Wrote Psalm titles / colophons -> {titles_json}")
     print(f"Processed {origin} -> {outp}")
 
 
 def main(argv=None):
     p = argparse.ArgumentParser(description="Jesus-centric KJV processor (source: Pure Cambridge Edition)")
+    p.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     p.add_argument("paths", nargs="*", type=Path, metavar="[input] [output]",
                    help="no args: PCE -> docs/jesus_centric_kjv_all66.txt; one arg: output path; "
                         "two args: input (PCE or legacy 'C:V: text' file) and output")
@@ -659,15 +749,24 @@ def main(argv=None):
                    help="PCE [italic] supplied words: strip brackets (default), keep [ ], or wrap in <i></i>")
     p.add_argument("--titles-json", type=Path, help="also write Psalm titles / colophons (<<...>>) as JSON")
     p.add_argument("--timeout", type=float, default=30.0, help="download timeout in seconds (default 30)")
+    p.add_argument("--sha256", help="expected SHA-256 of the source bytes (recommended with a URL --source)")
+    p.add_argument("--strict-titles", action="store_true",
+                   help="mark Word/Lamb/Christ/Son of Man... only where the KJV capitalizes the title")
+    p.add_argument("--debug", action="store_true", help="show a full traceback on error")
     args = p.parse_args(argv)
+    if not (0 < args.timeout <= 600):   # CHANGED v1.1.0: 0/negative timeouts made urlopen misbehave
+        p.error("--timeout must be between 0 and 600 seconds")
     if len(args.paths) > 2:
         p.error("expected at most two paths: [input] [output]")
+    global STRICT_TITLES
+    STRICT_TITLES = args.strict_titles
     try:
-        if Path(args.swaps) != DEFAULT_SWAPS_PATH or args.write_replacements_md:
+        # CHANGED v1.1.0: compare resolved paths (a relative "swaps.tsv" re-loaded needlessly)
+        if Path(args.swaps).resolve() != DEFAULT_SWAPS_PATH or args.write_replacements_md:
             apply_swaps(load_swaps(args.swaps))
-        if Path(args.types) != DEFAULT_TYPES_PATH or args.write_types_md:
+        if Path(args.types).resolve() != DEFAULT_TYPES_PATH or args.write_types_md:
             apply_types(load_types(args.types))
-        if Path(args.pronouns) != DEFAULT_PRONOUNS_PATH:
+        if Path(args.pronouns).resolve() != DEFAULT_PRONOUNS_PATH:
             apply_pronoun_overrides(dp.load_overrides(args.pronouns, BOOK_INDEX))
         pron = not args.no_divine_pronouns
         if args.write_types_md is not None:
@@ -682,14 +781,20 @@ def main(argv=None):
             inp, outp = args.paths
             if args.source:
                 p.error("give either an input path or --source, not both")
+            if Path(inp).resolve() == Path(outp).resolve():   # CHANGED v1.1.0: would clobber the input
+                p.error("input and output must be different files")
             if _is_pce_file(inp):
-                process_pce(inp, outp, args.italics, args.titles_json, args.timeout, pron, args.pronoun_review)
+                process_pce(inp, outp, args.italics, args.titles_json, args.timeout, pron, args.pronoun_review,
+                            args.sha256)
             else:
                 process_file(inp, outp, pron)
         else:
             outp = args.paths[0] if args.paths else DEFAULT_OUTPUT
-            process_pce(args.source, outp, args.italics, args.titles_json, args.timeout, pron, args.pronoun_review)
+            process_pce(args.source, outp, args.italics, args.titles_json, args.timeout, pron, args.pronoun_review,
+                        args.sha256)
     except Exception as e:
+        if args.debug:
+            raise
         print(f"error: {e}", file=sys.stderr)
         sys.exit(1)
 
