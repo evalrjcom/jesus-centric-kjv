@@ -1,4 +1,4 @@
-"""pytest hooks for the browser tests (version 1.2.0): expose each phase's report to fixtures."""
+"""pytest hooks for the browser tests (version 1.3.0): expose each phase's report to fixtures."""
 import pytest
 
 

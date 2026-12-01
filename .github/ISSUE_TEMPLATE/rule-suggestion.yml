@@ -1,15 +1,19 @@
-# rule-suggestion.yml  —  version 1.2.0
+# rule-suggestion.yml  —  version 1.3.0
 # Field LABELS are parsed by tools/suggestion_to_rule.py (FIELDS). Change both together.
 # Field IDs are used by the viewer's Suggest button to pre-fill the form (?ref=...&current_text=...).
 name: Rule suggestion
-description: Suggest a word swap, a Jesus-type marker or a divine-pronoun fix. A bot turns it into a pull request.
+description: Add, change or remove a word swap, Jesus-type marker or divine-pronoun fix. A bot turns it into a pull request.
 title: "[Rule] "
 labels: ["rule-suggestion"]
 body:
   - type: markdown
     attributes:
       value: |
-        Fill in **Rule type**, the fields for that type, and **Reason**. Leave the other sections empty.
+        Pick a **Rule type** and an **Action**, fill in the fields for that type, and give a **Reason**. Leave the other sections empty.
+
+        - **Add**: a new rule. Fill in every field for the type.
+        - **Change**: an existing rule. First identify it (swap: the old word; marker: verse + target + occurrence; pronoun: verse + word + occurrence), then fill in only what should change.
+        - **Remove**: an existing rule. Identify it as for Change; nothing else is needed.
         A bot checks the suggestion against the Bible text and opens a pull request that shows every verse it changes.
         Suggestions from people outside the project wait for a maintainer to add the `rule-approved` label.
 
@@ -21,6 +25,18 @@ body:
         - Word swap (swaps.tsv)
         - Jesus-type marker (jesus_types.tsv)
         - Divine pronoun override (divine_pronouns.tsv)
+    validations:
+      required: true
+
+  - type: dropdown
+    id: op
+    attributes:
+      label: Action
+      options:
+        - Add
+        - Change
+        - Remove
+      default: 0
     validations:
       required: true
 
@@ -42,14 +58,21 @@ body:
     id: new_word
     attributes:
       label: "Word swap: modern replacement"
+      description: Required for Add and Change; leave empty for Remove.
       placeholder: you
 
   - type: input
     id: target
     attributes:
       label: "Jesus-type marker: target word or phrase"
-      description: As it reads in the processed (modernized) verse. `[JESUS]` is added right after it.
+      description: As it reads in the processed (modernized) verse. `[JESUS]` is added right after it. For Change / Remove, the target of the existing row.
       placeholder: her seed
+
+  - type: input
+    id: new_target
+    attributes:
+      label: "Jesus-type marker: new target (change only)"
+      description: Optional. Moves the marker to a different word or phrase in the same verse (same occurrence number).
 
   - type: input
     id: occurrence
@@ -62,6 +85,7 @@ body:
     id: match
     attributes:
       label: "Jesus-type marker: match strength"
+      description: Required for Add; for Change, pick only if it should change.
       options:
         - strong
         - moderate
@@ -71,6 +95,7 @@ body:
     id: theme
     attributes:
       label: "Jesus-type marker: theme"
+      description: Required for Add; for Change, fill in only if it should change.
       placeholder: The seed of the woman who will bruise the serpent's head.
 
   - type: dropdown
@@ -85,7 +110,7 @@ body:
     id: action
     attributes:
       label: "Divine pronoun: action"
-      description: include = write He[JESUS] / Him[JESUS]; exclude = keep lowercase.
+      description: include = write He[JESUS] / Him[JESUS]; exclude = keep lowercase. Required for Add; for Change, pick only if it should change.
       options:
         - include
         - exclude

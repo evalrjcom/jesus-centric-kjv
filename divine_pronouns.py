@@ -20,14 +20,14 @@ How a pronoun is resolved (heuristic, tuned for precision):
     back; low = two verses back. Only high and medium are applied; low and ambiguous go to the review list.
   * divine_pronouns.tsv (ref, word, occurrence, action[, note]) overrides any decision: include / exclude.
 
-Version: 1.2.0
+Version: 1.3.0
 """
 import csv
 import io
 import re
 from pathlib import Path
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 
 JESUS_MARK = "[JESUS]"
 ACTIONS = ("include", "exclude")

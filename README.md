@@ -1,4 +1,4 @@
-# Jesus-Centric KJV (v1.2.0)
+# Jesus-Centric KJV (v1.3.0)
 
 Independent modernization and Jesus-centric markup of the public-domain King James Version.
 
@@ -76,11 +76,12 @@ python3 -m pytest -q tests_browser
 A full run takes about 12 seconds (the swap pass is one combined regex). Output files are written atomically, so an interrupted run never leaves a half-written text.
 
 ## Rule suggestions → pull requests
-Anyone can suggest a word swap, a Jesus-type marker or a divine-pronoun fix with the **Rule suggestion** issue form (the viewer's *Suggest* button opens it with the selected verse filled in). `.github/workflows/rule-suggestion-pr.yml` then:
+Anyone can **add, change or remove** a word swap, a Jesus-type marker or a divine-pronoun fix with the **Rule suggestion** issue form (the viewer's *Suggest* button opens it with the selected verse filled in). `.github/workflows/rule-suggestion-pr.yml` then:
 
 1. checks the suggestion (`tools/suggestion_to_rule.py`): one verse, the target or pronoun really is in that verse, the swap word occurs in the KJV, no duplicates, and no tabs, line breaks or leading `#` that could inject extra rows;
-2. adds the row, regenerates `REPLACEMENTS.md` / `JESUS_TYPES.md`, runs the tests and the processor;
-3. opens (or updates) a pull request from `rule-suggestion/issue-N` that lists every verse whose text changes, and links it on the issue. If the suggestion is invalid, the bot explains why on the issue instead.
+2. makes the edit: **Add** appends a row (an existing key is rejected with a hint to use Change); **Change** rewrites the matching row in place, keeping any field left empty; **Remove** deletes it. Rows are matched by key: the old word for a swap, verse + target + occurrence for a marker, verse + he/him + occurrence for a pronoun override. A rule that does not exist, a change that changes nothing, and removing a book's only Jesus-type marker are rejected. Comments and row order are kept;
+3. regenerates `REPLACEMENTS.md` / `JESUS_TYPES.md`, runs the tests and the processor;
+4. opens (or updates) a pull request from `rule-suggestion/issue-N` that shows the old and new row and every verse whose text changes, and links it on the issue. If the suggestion is invalid, the bot explains why on the issue instead.
 
 Suggestions from owners, members and collaborators are built right away. Anyone else's wait until a maintainer adds the `rule-approved` label; if the author edits the issue afterwards, the maintainer re-applies the label to rebuild. Every PR still needs a human merge.
 

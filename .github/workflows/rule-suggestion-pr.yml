@@ -1,6 +1,7 @@
-# rule-suggestion-pr.yml  —  version 1.2.0
+# rule-suggestion-pr.yml  —  version 1.3.0
 # Turns a "Rule suggestion" issue (.github/ISSUE_TEMPLATE/rule-suggestion.yml) into a pull request
-# that adds one row to swaps.tsv, jesus_types.tsv or divine_pronouns.tsv.
+# that adds, changes or removes one row in swaps.tsv, jesus_types.tsv or divine_pronouns.tsv
+# (CHANGED v1.3.0: Change / Remove; rows are matched by key, comments and order are kept).
 #
 # Trust model:
 #   * Owners / members / collaborators: the PR is opened (and updated on edit) automatically.
@@ -113,14 +114,22 @@ jobs:
 
       - name: Rebuild generated docs, run tests and the processor
         if: steps.gate.outputs.run == 'true' && steps.apply.outputs.rc == '0'
+        id: build
         run: |
           python3 jesus_centric_kjv_processor.py --write-replacements-md
           python3 jesus_centric_kjv_processor.py --write-types-md
           python3 -m pip install --quiet 'pytest>=8,<10'
-          python3 -m pytest -q tests
+          # CHANGED v1.3.0: failing tests (usually ones that pin the old rule) make a DRAFT PR that lists
+          # them, instead of stopping the bot; the processor itself must still succeed.
+          set +e
+          python3 -m pytest -q tests > "$RUNNER_TEMP/pytest.txt" 2>&1
+          tests_rc=$?
+          set -e
+          tail -n 25 "$RUNNER_TEMP/pytest.txt"
+          echo "tests_rc=$tests_rc" >> "$GITHUB_OUTPUT"
           python3 jesus_centric_kjv_processor.py --source docs/TEXT-PCE.txt docs/jesus_centric_kjv_all66.txt
           python3 tools/suggestion_to_rule.py diff --old "$RUNNER_TEMP/old.txt" --new docs/jesus_centric_kjv_all66.txt \
-            --summary "$RUNNER_TEMP/summary.json" --out "$RUNNER_TEMP/pr_body.md"
+            --summary "$RUNNER_TEMP/summary.json" --out "$RUNNER_TEMP/pr_body.md" --tests-log "$RUNNER_TEMP/pytest.txt"
           python3 -c 'import json, os; print(json.load(open(os.environ["RUNNER_TEMP"] + "/summary.json"))["title"])' > "$RUNNER_TEMP/title.txt"
 
       - name: Push branch and open or update the pull request
@@ -128,20 +137,24 @@ jobs:
         id: pr
         env:
           GH_TOKEN: ${{ secrets.RULES_BOT_TOKEN || github.token }}
+          TESTS_RC: ${{ steps.build.outputs.tests_rc }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
           git add swaps.tsv jesus_types.tsv divine_pronouns.tsv REPLACEMENTS.md JESUS_TYPES.md docs/jesus_centric_kjv_all66.txt
-          git commit -m "Add rule suggested in #$ISSUE"
+          git commit -m "Apply rule suggestion from #$ISSUE"
           git push --force origin "HEAD:refs/heads/$BRANCH"
           title="$(cat "$RUNNER_TEMP/title.txt")"
           num="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')"
+          draft=()
+          if [ "$TESTS_RC" != "0" ]; then draft=(--draft); fi
           if [ -n "$num" ]; then
             gh pr edit "$num" --title "$title" --body-file "$RUNNER_TEMP/pr_body.md"
+            if [ "$TESTS_RC" != "0" ]; then gh pr ready "$num" --undo || true; else gh pr ready "$num" || true; fi
           else
-            gh pr create --base "${{ github.event.repository.default_branch }}" --head "$BRANCH" \
+            gh pr create "${draft[@]}" --base "${{ github.event.repository.default_branch }}" --head "$BRANCH" \
               --title "$title" --body-file "$RUNNER_TEMP/pr_body.md"
             num="$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')"
           fi
@@ -152,10 +165,14 @@ jobs:
         uses: actions/github-script@v9
         env:
           PR: ${{ steps.pr.outputs.number }}
+          TESTS_RC: ${{ steps.build.outputs.tests_rc }}
         with:
           script: |
             const marker = '<!-- rule-bot-pr -->';
-            const body = `${marker}\nPull request #${process.env.PR} adds this rule and lists every verse it changes. A maintainer will review and merge it.`;
+            const draft = process.env.TESTS_RC !== '0'
+              ? ' It is a **draft** because some existing tests pin the old rule; a maintainer needs to update them first.'
+              : '';
+            const body = `${marker}\nPull request #${process.env.PR} makes this rule change and lists every verse it affects.${draft} A maintainer will review and merge it.`;
             const { data } = await github.rest.issues.listComments({ ...context.repo, issue_number: context.issue.number, per_page: 100 });
             const old = data.find(c => c.body && c.body.includes(marker));
             if (old) await github.rest.issues.updateComment({ ...context.repo, comment_id: old.id, body });
@@ -168,4 +185,4 @@ jobs:
           script: |
             const url = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
             await github.rest.issues.createComment({ ...context.repo, issue_number: context.issue.number,
-              body: `<!-- rule-bot-failed -->\nThe suggestion was valid, but the tests or the processor failed with it ([run log](${url})). A maintainer will take a look.` });
+              body: `<!-- rule-bot-failed -->\nThe suggestion was valid, but the processor failed with it ([run log](${url})). A maintainer will take a look.` });
