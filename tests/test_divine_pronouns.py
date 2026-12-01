@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD or JESUS -> He[JESUS] / Him[JESUS]."""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.4.0"""
 import sys
 from pathlib import Path
 
@@ -32,23 +32,32 @@ def run():
 
 def test_genesis_1_27_god_marked_man_not(run):
     t, _ = run
-    assert "in the image of GOD created He[JESUS] him; male and female created He[JESUS] them." in t["Ge 1:27"]
+    # CHANGED v1.4.0: GOD -> HE without [JESUS]
+    assert "in the image of GOD created HE him; male and female created HE them." in t["Ge 1:27"]
+
+
+def test_genesis_1_5_god_no_marker(run):
+    t, _ = run
+    assert "and the darkness HE called Night" in t["Ge 1:5"]
 
 
 def test_john_1_3_by_him(run):
     t, _ = run
-    assert t["Joh 1:3"].startswith("All things were made by Him[JESUS]; and without Him[JESUS] was not")
+    # the Word: the antecedent the heuristic finds is GOD (1:2), so divine_pronouns.tsv marks it `include`
+    assert t["Joh 1:3"].startswith("All things were made by HIM[JESUS]; and without HIM[JESUS] was not")
+    assert t["Joh 1:8"].startswith("He was not that Light")              # John the Baptist (`exclude`)
+    assert t["Joh 1:18"].endswith("HE[JESUS] has declared HIM.")          # the Son; HIM = the Father (`divine`)
 
 
 def test_psalm_23_shepherd(run):
     t, _ = run
-    assert t["Ps 23:2"].startswith("He[JESUS] makes me to lie down")
-    assert "he[JESUS]" not in t["Ps 23:2"]
+    assert t["Ps 23:2"].startswith("HE makes me to lie down")
+    assert "[JESUS]" not in t["Ps 23:2"]
 
 
 def test_spirit_of_truth_apposition(run):
     t, _ = run
-    assert t["Joh 16:13"].startswith("However when He[JESUS], the Spirit of truth, is come, He[JESUS] will guide")
+    assert t["Joh 16:13"].startswith("However when HE, the Spirit of truth, is come, HE will guide")   # Holy Spirit
 
 
 def test_humans_stay_lowercase(run):
@@ -62,13 +71,13 @@ def test_humans_stay_lowercase(run):
 def test_jesus_in_the_gospels(run):
     t, _ = run
     assert "JESUS stretched forth his hand, and caught him" in t["Mt 14:31"]   # him = Peter
-    assert t["Joh 8:20"].startswith("These words spoke JESUS in the treasury, as He[JESUS] taught")
+    assert t["Joh 8:20"].startswith("These words spoke JESUS in the treasury, as HE[JESUS] taught")
 
 
 def test_overrides_applied(run):
     t, _ = run
     assert "then would he not afterward" in t["Heb 4:8"]                # JESUS = Joshua here
-    assert t["Isa 53:5"].startswith("But He[JESUS] was wounded for our transgressions")
+    assert t["Isa 53:5"].startswith("But HE[JESUS] was wounded for our transgressions")
 
 
 def test_no_double_or_lowercase_markers(run):
@@ -80,14 +89,14 @@ def test_no_double_or_lowercase_markers(run):
 
 def test_swaps_still_apply(run):
     t, _ = run
-    assert "for He[JESUS] has done marvellous things" in t["Ps 98:1"]
+    assert "for HE has done marvellous things" in t["Ps 98:1"]
 
 
 def test_resolver_capitalizes_existing_type_marker():
     r = dp.Resolver(set())
     new, ds = r.verse("1Ch 17:14", "1Ch", "But I will settle him[JESUS] in my house", False)
-    assert new == "But I will settle Him[JESUS] in my house"
-    assert ds[0]["already"] and ds[0]["status"] == "include"
+    assert new == "But I will settle HIM[JESUS] in my house"
+    assert ds[0]["already"] and ds[0]["status"] == "include" and ds[0]["marked"]
 
 
 def test_decisions_have_referent_and_confidence(run):
@@ -100,7 +109,7 @@ def test_decisions_have_referent_and_confidence(run):
 def test_default_overrides_load():
     entries = dp.load_overrides(jk.DEFAULT_PRONOUNS_PATH, jk.BOOK_INDEX)
     assert entries == jk.PRONOUN_OVERRIDES and entries
-    assert {e["action"] for e in entries} <= {"include", "exclude"}
+    assert {e["action"] for e in entries} <= {"include", "divine", "exclude"}
 
 
 @pytest.mark.parametrize("row, msg", [
@@ -129,3 +138,56 @@ def test_review_files(tmp_path, run):
     md, csv = dp.write_review(ds, tmp_path / "rev", [b[0] for b in jk.BOOKS])
     assert "## By referent" in md.read_text(encoding="utf-8")
     assert csv.read_text(encoding="utf-8").startswith("ref,word,occurrence,status")
+
+
+# ---- v1.4.0: HE / HIM, and [JESUS] only for JESUS ---------------------------------------------------
+def test_marker_only_for_jesus_referents(run):
+    _, ds = run
+    inc = [d for d in ds if d["status"] == "include" and not d["already"]]
+    for d in inc:
+        if d["reason"].startswith("override"):
+            continue
+        if d["referent"] in ("God", "Holy Spirit"):
+            assert not d["marked"], d
+        if d["referent"] == "Jesus":
+            assert d["marked"], d
+
+
+def test_no_titlecase_divine_pronouns(run):
+    t, _ = run
+    for ref, text in t.items():
+        assert "He[JESUS]" not in text and "Him[JESUS]" not in text, ref
+
+
+def test_mark_all_restores_markers():
+    items = [("Ge 1:5", "Ge", "And GOD called the light day, and the darkness he called night.", None)]
+    assert jk.mark_divine_pronouns(items, overrides=[], mark="jesus")[0][0].endswith("darkness HE called night.")
+    assert jk.mark_divine_pronouns(items, overrides=[], mark="all")[0][0].endswith("darkness HE[JESUS] called night.")
+    with pytest.raises(ValueError, match="mark must be"):
+        dp.Resolver(set(), mark="some")
+
+
+@pytest.mark.parametrize("action, expect", [("include", "HE[JESUS] called"), ("divine", "HE called"),
+                                            ("exclude", "he called")])
+def test_override_actions(action, expect):
+    items = [("Ge 1:5", "Ge", "And GOD called the light day, and the darkness he called night.", None)]
+    ov = [{"ref": "Ge 1:5", "word": "he", "occurrence": 1, "action": action, "note": "", "line": 1}]
+    assert expect in jk.mark_divine_pronouns(items, overrides=ov)[0][0]
+
+
+def test_divine_override_keeps_types_marker():
+    r = dp.Resolver(set(), dp.index_overrides(
+        [{"ref": "1Ch 17:14", "word": "him", "occurrence": 1, "action": "divine", "note": "", "line": 1}]))
+    new, _ = r.verse("1Ch 17:14", "1Ch", "But I will settle him[JESUS] in my house", False)
+    assert new == "But I will settle HIM[JESUS] in my house"   # jesus_types.tsv marker is not removed
+
+
+def test_cli_pronoun_mark_flag(tmp_path):
+    src = tmp_path / "in.txt"
+    src.write_text("GENESIS\n1:5: And God called the light day, and the darkness he called night.\n", encoding="utf-8")
+    out = tmp_path / "out.txt"
+    jk.main([str(src), str(out)])
+    assert "darkness HE called" in out.read_text(encoding="utf-8")
+    jk.main([str(src), str(out), "--pronoun-mark", "all"])
+    assert "darkness HE[JESUS] called" in out.read_text(encoding="utf-8")
+    jk.PRONOUN_MARK = "jesus"

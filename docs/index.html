@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Jesus-Centric KJV viewer  —  index.html version 1.3.0 (VIEWER_VERSION in the script below) -->
+<!-- Jesus-Centric KJV viewer  —  index.html version 1.4.0 (VIEWER_VERSION in the script below) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -489,7 +489,7 @@
   <button id="backTop" title="Back to top">↑</button>
   <div id="toast" role="status" aria-live="polite"></div>
   <script>
-    const VIEWER_VERSION = "1.3.0";
+    const VIEWER_VERSION = "1.4.0";
     const REPO = "evalrjcom/jesus-centric-kjv";
     const TXT_URL = "jesus_centric_kjv_all66.txt";
     const versesEl = document.getElementById("verses");
@@ -829,7 +829,9 @@
       }
       return { text: out, map };
     }
-    const DIVINE_RE = /\[JESUS\]|\b(?:JESUS|LORD|GOD)\b|\bI AM\b/g;
+    // CHANGED v1.4.0: + HE / HIM (divine pronouns are uppercase now). "HE. " followed by a capital is the
+    // Psalm 119 acrostic letter (119:33), not a pronoun, so it is not highlighted.
+    const DIVINE_RE = /\[JESUS\]|\b(?:JESUS|LORD|GOD|HIM)\b|\bHE\b(?!\.\s+[A-Z])|\bI AM\b/g;
     function hasDivine(text) {
       DIVINE_RE.lastIndex = 0;
       return DIVINE_RE.test(text);

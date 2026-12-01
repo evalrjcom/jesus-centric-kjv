@@ -1,4 +1,4 @@
-# Jesus-Centric KJV (v1.3.0)
+# Jesus-Centric KJV (v1.4.0)
 
 Independent modernization and Jesus-centric markup of the public-domain King James Version.
 
@@ -10,7 +10,7 @@ Independent modernization and Jesus-centric markup of the public-domain King Jam
 - GitHub Pages searchable viewer organized by books, with **JESUS**, **LORD**, and **GOD** highlighted in red
 - Suggest-a-change button that opens a pre-filled Issue (with the selected verse reference and text)
 - Type a reference (`John 3:16`, `1 cor 13:4-7`, `ps 23`) in the search box and press Enter to jump there; `/` focuses search, `Esc` clears a selection
-- Search ignores `[JESUS]` markers, so `he will draw near` finds `He[JESUS] will draw near`
+- Search ignores `[JESUS]` markers, so `he will draw near` finds `HE[JESUS] will draw near`
 - GitHub Action that regenerates the processed text on changes to the processor
 
 ## Usage
@@ -54,10 +54,10 @@ Context rules that are not simple word pairs (currently the verb `art` → `are`
 ## Jesus-type markers
 Besides the general `[JESUS]` rules (Word, Lamb, Christ, Messiah, Son of Man, Son of God), `jesus_types.tsv` lists one verse per theme of the "books of the Bible reveal Christ" chart, with the word that points to Him (for example `her seed` in Gen 3:15 becomes `her seed[JESUS]`). Columns: `ref`, `target`, `occurrence`, `match` (strong, moderate or weak) and `theme`. A target that is not found in its verse fails the run, and a word that already carries `[JESUS]` is left alone. The generated table is in `JESUS_TYPES.md`; regenerate it with `python3 jesus_centric_kjv_processor.py --write-types-md`, or just edit `jesus_types.tsv` in the browser and let CI do it.
 
-## Divine pronouns (He[JESUS] / Him[JESUS])
-When `he` or `him` refers to GOD (the LORD, GOD, the Father), JESUS or the Holy Spirit, the processor capitalizes it and adds a marker: `He[JESUS]`, `Him[JESUS]` (for example Ps 23:2 "He[JESUS] makes me to lie down"). `his` and `himself` are not changed. The logic is in `divine_pronouns.py`: a pronoun takes the nearest earlier singular antecedent in the same verse or up to two verses back, with grammar checks (for example "JESUS said to him" keeps `him` lowercase). It is tuned for precision, so unclear cases stay lowercase.
+## Divine pronouns (HE / HIM, HE[JESUS] / HIM[JESUS])
+When `he` or `him` refers to GOD (the LORD, GOD, the Father), JESUS or the Holy Spirit, the processor writes it in capitals, `HE` / `HIM`, like GOD, LORD and JESUS. Only pronouns that refer to JESUS also get the marker: `HE[JESUS]`, `HIM[JESUS]`. For example Gen 1:5 "the darkness HE called Night" (GOD) and Joh 1:3 "All things were made by HIM[JESUS]" (the Word). Since v1.4.0; before, every divine pronoun was `He[JESUS]`. `--pronoun-mark all` puts the marker back on every divine pronoun. `his` and `himself` are not changed. The logic is in `divine_pronouns.py`: a pronoun takes the nearest earlier singular antecedent in the same verse or up to two verses back, with grammar checks (for example "JESUS said to him" keeps `him` lowercase). It is tuned for precision, so unclear cases stay lowercase.
 
-Fix a verse with a row in `divine_pronouns.tsv` (tab-separated `ref`, `word`, `occurrence`, `include` or `exclude`, optional note), for example `Heb 4:8	he	1	exclude	JESUS here is Joshua`. Edit it in the browser or locally; a row that matches no he/him fails the run. Options: `--pronouns PATH`, `--no-divine-pronouns`, and `--pronoun-review PREFIX` (writes `PREFIX.md` and `PREFIX.csv` with every change and every ambiguous case).
+Fix a verse with a row in `divine_pronouns.tsv` (tab-separated `ref`, `word`, `occurrence`, action, optional note). Actions: `include` = HE[JESUS] (refers to JESUS, e.g. a Messianic prophecy), `divine` = HE without the marker (GOD the Father or the Holy Spirit), `exclude` = lowercase, for example `Heb 4:8	he	1	exclude	JESUS here is Joshua`. Edit it in the browser or locally; a row that matches no he/him fails the run. Options: `--pronouns PATH`, `--pronoun-mark jesus|all`, `--no-divine-pronouns`, and `--pronoun-review PREFIX` (writes `PREFIX.md` and `PREFIX.csv` with every change and every ambiguous case; the CSV's `jesus_marker` column shows which got [JESUS]).
 
 If `docs/TEXT-PCE.txt` is missing, the script downloads it from
 `https://raw.githubusercontent.com/evalrjcom/jesus-centric-kjv/main/docs/TEXT-PCE.txt`.

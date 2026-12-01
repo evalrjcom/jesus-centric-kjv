@@ -1,13 +1,16 @@
 # Divine-pronoun overrides for jesus_centric_kjv_processor.py (divine_pronouns.py)
 #
-# The processor writes He[JESUS] / Him[JESUS] where its heuristic decides a he/him refers to GOD, JESUS
-# or the Holy Spirit. Use this file to fix a verse it gets wrong. Edit it in the browser or locally.
+# The processor writes HE / HIM where its heuristic decides a he/him refers to GOD, JESUS or the Holy
+# Spirit, and HE[JESUS] / HIM[JESUS] where it refers to JESUS. Use this file to fix a verse it gets wrong.
+# Edit it in the browser or locally.
 #
 # Columns (tab-separated): ref <TAB> word <TAB> occurrence <TAB> action <TAB> note (optional)
 #   ref         PCE reference, e.g. Ps 23:2 (book abbreviations as in jesus_types.tsv)
 #   word        he or him
 #   occurrence  which he (or him) in the verse, counting from 1, case-insensitive
-#   action      include (force He[JESUS] / Him[JESUS]) or exclude (keep lowercase, no marker)
+#   action      include (HE[JESUS] / HIM[JESUS]: refers to JESUS)
+#               divine  (HE / HIM without the marker: GOD the Father or the Holy Spirit)
+#               exclude (keep lowercase, no marker)
 # A row that does not match a he/him in its verse fails the run.
 #
 Isa 52:13	he	1	include	Suffering Servant (Messianic)
@@ -50,6 +53,11 @@ Isa 53:12	he	1	include	Suffering Servant (Messianic)
 Isa 53:12	he	2	include	Suffering Servant (Messianic)
 Isa 53:12	he	3	include	Suffering Servant (Messianic)
 Isa 53:12	he	4	include	Suffering Servant (Messianic)
+Joh 1:3	him	1	include	the Word (v1.4.0)
+Joh 1:3	him	2	include	the Word (v1.4.0)
+Joh 1:4	him	1	include	the Word (v1.4.0)
+Joh 1:7	him	1	exclude	John the Baptist (v1.4.0)
+Joh 1:8	he	1	exclude	John the Baptist (v1.4.0)
 Joh 1:10	he	1	include	the Word / the true Light
 Joh 1:10	him	1	include	the Word / the true Light
 Joh 1:10	him	2	include	the Word / the true Light
@@ -58,5 +66,25 @@ Joh 1:11	him	1	include	the Word / the true Light
 Joh 1:12	him	1	include	the Word / the true Light
 Joh 1:12	he	1	include	the Word / the true Light
 Joh 1:18	he	1	include	the only begotten Son
-Joh 1:18	him	1	include	the Father
+Joh 1:18	him	1	divine	the Father (v1.4.0: was include)
 Heb 4:8	he	1	exclude	JESUS here is Joshua (Greek form of the name)
+# v1.4.0: Gospel narrative pronouns the heuristic tied to GOD (a previous verse's speech) but that are JESUS
+Mt 16:27	he	1	include	the SON OF MAN (v1.4.0)
+Mr 7:9	he	1	include	JESUS speaking (v1.4.0)
+Mr 7:14	he	1	include	JESUS (v1.4.0)
+Mr 7:14	he	2	include	JESUS (v1.4.0)
+Lu 17:22	he	1	include	JESUS speaking (v1.4.0)
+Lu 21:5	he	1	include	JESUS speaking (v1.4.0)
+Lu 22:19	he	1	include	JESUS at the Last Supper (v1.4.0)
+Joh 8:30	he	1	include	JESUS speaking (v1.4.0)
+Joh 10:39	him	1	include	JESUS (v1.4.0)
+Joh 10:39	he	1	include	JESUS (v1.4.0)
+Joh 13:3	he	1	include	JESUS (v1.4.0)
+Joh 13:4	he	1	include	JESUS (v1.4.0)
+Joh 16:17	he	1	include	JESUS speaking (v1.4.0)
+# v1.4.0: not divine at all (the heuristic capitalized them before this release too)
+Lu 3:7	he	1	exclude	John the Baptist (v1.4.0)
+Lu 3:7	him	1	exclude	John the Baptist (v1.4.0)
+Lu 8:39	he	1	exclude	the healed man (v1.4.0)
+Lu 15:18	him	1	exclude	the father in the parable (v1.4.0)
+Lu 15:21	him	1	exclude	the father in the parable (v1.4.0)

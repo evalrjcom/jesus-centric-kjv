@@ -1,4 +1,4 @@
-"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 1.3.0
+"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 1.4.0
 
 Kept out of tests/ because it needs Playwright and Chromium:
   python3 -m pip install 'playwright>=1.45,<2' pytest && python3 -m playwright install --with-deps chromium
@@ -153,7 +153,7 @@ def test_search_ignores_jesus_markers(page):
     open_at(page)
     search(page, "he will draw near")
     assert page.text_content("#status") == "1 match"
-    assert "He" in page.inner_text("mark")
+    assert "HE" in page.inner_text("mark")   # CHANGED v1.4.0: divine pronouns are uppercase
 
 
 def test_partial_search_keeps_divine_highlight(page):
@@ -207,3 +207,14 @@ def test_missing_text_shows_message(browser, base_url):
     pg.wait_for_function("document.getElementById('status').textContent.length > 0")
     assert "not found" in pg.text_content("#status")
     ctx.close()
+
+
+def test_divine_pronouns_highlighted(page):
+    # NEW v1.4.0: HE / HIM without [JESUS] (Gen 1:5, GOD) are highlighted like GOD; the Psalm 119
+    # acrostic letter "HE." (119:33) is not a pronoun and stays plain.
+    open_at(page, "#Gen/1/5")
+    html = page.inner_html('.verse[data-ref="1:5"]')
+    assert '<span class="divine">HE</span> called Night' in html
+    open_at(page, "#Ps/119/33")
+    html = page.inner_html('.verse[data-ref="119:33"]')
+    assert '<span class="divine">HE</span>' not in html and "HE." in html
