@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Jesus-Centric KJV viewer  —  index.html version 1.4.0 (VIEWER_VERSION in the script below) -->
+<!-- Jesus-Centric KJV viewer  —  index.html version 1.4.1 (VIEWER_VERSION in the script below) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -489,7 +489,7 @@
   <button id="backTop" title="Back to top">↑</button>
   <div id="toast" role="status" aria-live="polite"></div>
   <script>
-    const VIEWER_VERSION = "1.4.0";
+    const VIEWER_VERSION = "1.4.1";
     const REPO = "evalrjcom/jesus-centric-kjv";
     const TXT_URL = "jesus_centric_kjv_all66.txt";
     const versesEl = document.getElementById("verses");
@@ -696,8 +696,10 @@
       const body = verses.map(v => plainVerseText(v.text)).join("\n");
       const citation = formatCitation(bookIdx, chapter, lo, hi);
       const url = siteVerseUrl(bookIdx, chapter, lo, hi === lo ? 0 : hi);
-      const full = "\u201C" + body + "\u201D \u2014 " + citation + " (Jesus-Centric KJV)\n" + url;
-      return { full, url, citation, title: citation + " (Jesus-Centric KJV)", body };
+      const quote = "\u201C" + body + "\u201D \u2014 " + citation + " (Jesus-Centric KJV)";
+      const full = quote + "\n" + url;
+      // CHANGED v1.4.1: `quote` (no URL) is what navigator.share gets as text; see shareOrCopy.
+      return { full, quote, url, citation, title: citation + " (Jesus-Centric KJV)", body };
     }
     function showToast(message) {
       if (!toastEl) return;
@@ -771,7 +773,9 @@
     }
     function shareOrCopy(payload) {
       if (navigator.share) {
-        navigator.share({ title: payload.title, text: payload.full, url: payload.url }).catch((err) => {
+        // CHANGED v1.4.1: text was payload.full, which already ends with the URL, and the URL was passed
+        // again as `url`, so iOS / Android showed two identical link previews. The URL now goes only in `url`.
+        navigator.share({ title: payload.title, text: payload.quote, url: payload.url }).catch((err) => {
           if (err && err.name === "AbortError") return;
           copyText(payload.full);
         });

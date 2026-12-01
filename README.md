@@ -1,4 +1,4 @@
-# Jesus-Centric KJV (v1.4.0)
+# Jesus-Centric KJV (v1.4.1)
 
 Independent modernization and Jesus-centric markup of the public-domain King James Version.
 
