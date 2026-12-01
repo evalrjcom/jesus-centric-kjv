@@ -1,4 +1,4 @@
-"""Tests for tools/suggestion_to_rule.py (issue form -> TSV row -> PR body).  Version: 1.2.0"""
+"""Tests for tools/suggestion_to_rule.py (issue form -> TSV row -> PR body).  Version: 1.3.0"""
 import json
 import re
 import sys
@@ -99,7 +99,7 @@ def test_duplicate_swap_rejected_and_file_untouched(repo_copy, tmp_path):
     err = tmp_path / "e.md"
     assert sr.main(["apply", "--body-file", str(tmp_path / "b.md"), "--issue", "1", "--error-out", str(err)]) == 2
     assert (repo_copy / "swaps.tsv").read_bytes() == before
-    assert "differs only in case" in err.read_text()
+    assert "Action: Change" in err.read_text()   # v1.3.0: same key, any case -> suggest Change
 
 
 def test_swap_for_word_not_in_bible_rejected():
@@ -144,3 +144,134 @@ def test_pr_body_diff_and_escaping(tmp_path):
     md = (tmp_path / "pr.md").read_text()
     assert "1 verse(s) changed" in md and "**John 1:2**" in md
     assert "a\\|'b" in md and "b '''x" in md and "Closes #3" in md
+
+
+# --------------------------------------------------------------------------- v1.3.0: Change / Remove
+def _apply(tmp_path, **fields):
+    (tmp_path / "b.md").write_text(body(**fields), encoding="utf-8")
+    out, err = tmp_path / "s.json", tmp_path / "e.md"
+    rc = sr.main(["apply", "--body-file", str(tmp_path / "b.md"), "--issue", "5", "--out", str(out),
+                  "--error-out", str(err)])
+    return rc, (json.loads(out.read_text()) if rc == 0 else err.read_text())
+
+
+def _rows(path):
+    return [l for l in path.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+
+
+def test_form_has_action_dropdown_with_add_default():
+    text = FORM.read_text(encoding="utf-8")
+    assert "label: Action" in text and "- Add" in text and "- Change" in text and "- Remove" in text
+
+
+def test_missing_action_means_add_for_old_issues():
+    f = sr.parse_issue_form(body(rule_type="Word swap (swaps.tsv)", old="x", new="y", reason="r"))
+    f.pop("op", None)
+    assert sr.build_row(f)["op"] == "add"
+
+
+def test_add_existing_key_points_to_change(repo_copy, tmp_path):
+    old, new = next(iter(jk.REPLACEMENTS.items()))
+    rc, err = _apply(tmp_path, rule_type="Word swap (swaps.tsv)", op="Add", old=old, new=new + "z", reason="r")
+    assert rc == 2 and "Action: Change" in err
+
+
+def test_change_swap_in_place_keeps_order_and_comments(repo_copy, tmp_path):
+    path = repo_copy / "swaps.tsv"
+    before = path.read_text(encoding="utf-8").splitlines()
+    old, new = list(jk.REPLACEMENTS.items())[10]
+    rc, s = _apply(tmp_path, rule_type="Word swap (swaps.tsv)", op="Change", old=old.upper(), new=new + "ed", reason="r")
+    assert rc == 0, s
+    after = path.read_text(encoding="utf-8").splitlines()
+    assert len(after) == len(before)
+    changed = [(a, b) for a, b in zip(before, after) if a != b]
+    assert changed == [(f"{old}\t{new}", f"{old}\t{new}ed")]
+    assert s["old_row"] == f"{old}\t{new}" and s["new_row"] == f"{old}\t{new}ed"
+    assert s["title"].startswith(f"Rule: change swap '{old.upper()}'")
+
+
+def test_change_identical_rejected(repo_copy, tmp_path):
+    old, new = next(iter(jk.REPLACEMENTS.items()))
+    rc, err = _apply(tmp_path, rule_type="Word swap (swaps.tsv)", op="Change", old=old, new=new, reason="r")
+    assert rc == 2 and "identical" in err
+
+
+def test_remove_swap(repo_copy, tmp_path):
+    path = repo_copy / "swaps.tsv"
+    n = len(_rows(path))
+    old, new = list(jk.REPLACEMENTS.items())[-1]
+    rc, s = _apply(tmp_path, rule_type="Word swap (swaps.tsv)", op="Remove", old=old, reason="r")
+    assert rc == 0, s
+    assert len(_rows(path)) == n - 1 and f"{old}\t{new}" not in _rows(path)
+    assert s["old_row"] == f"{old}\t{new}" and s["new_row"] is None
+
+
+def test_remove_missing_rule_rejected_and_file_untouched(repo_copy, tmp_path):
+    before = (repo_copy / "swaps.tsv").read_bytes()
+    rc, err = _apply(tmp_path, rule_type="Word swap (swaps.tsv)", op="Remove", old="zzqx", reason="r")
+    assert rc == 2 and "has no swap" in err
+    assert (repo_copy / "swaps.tsv").read_bytes() == before
+
+
+def test_change_type_marker_theme_only(repo_copy, tmp_path):
+    e = jk.TYPES[0]
+    rc, s = _apply(tmp_path, rule_type="Jesus-type marker (jesus_types.tsv)", op="Change", ref=e["ref"],
+                   target=e["target"], occurrence=str(e["occurrence"]), theme="New theme text", reason="r")
+    assert rc == 0, s
+    assert s["new_row"] == f"{e['ref']}\t{e['target']}\t{e['occurrence']}\t{e['match']}\tNew theme text"
+
+
+def test_change_type_marker_new_target_checked_in_verse(repo_copy, tmp_path):
+    e = next(t for t in jk.TYPES if t["ref"] == "Ge 3:15")
+    rc, err = _apply(tmp_path, rule_type="Jesus-type marker (jesus_types.tsv)", op="Change", ref="Ge 3:15",
+                     target=e["target"], occurrence="1", new_target="giraffe", reason="r")
+    assert rc == 2 and "not in the processed text" in err
+
+
+def test_remove_only_marker_of_a_book_rejected(repo_copy, tmp_path):
+    by_book = {}
+    for t in jk.TYPES:
+        by_book.setdefault(t["abbr"], []).append(t)
+    e = next(v[0] for v in by_book.values() if len(v) == 1)
+    rc, err = _apply(tmp_path, rule_type="Jesus-type marker (jesus_types.tsv)", op="Remove", ref=e["ref"],
+                     target=e["target"], occurrence=str(e["occurrence"]), reason="r")
+    assert rc == 2 and "only Jesus-type marker" in err
+
+
+def test_change_and_remove_pronoun_override(repo_copy, tmp_path):
+    path = repo_copy / "divine_pronouns.tsv"
+    o = jk.PRONOUN_OVERRIDES[0]   # whichever override exists, so the test survives bot edits
+    ref = o["ref"]
+    rc, s = _apply(tmp_path, rule_type="Divine pronoun override (divine_pronouns.tsv)", op="Change", ref=ref,
+                   pronoun=o["word"], occurrence=str(o["occurrence"]), note="Changed note", reason="r")
+    assert rc == 0, s
+    assert s["new_row"] == f"{ref}\t{o['word']}\t{o['occurrence']}\t{o['action']}\tChanged note"
+    n = len(_rows(path))
+    rc, s = _apply(tmp_path, rule_type="Divine pronoun override (divine_pronouns.tsv)", op="Remove", ref=ref,
+                   pronoun=o["word"], occurrence=str(o["occurrence"]), reason="r")
+    assert rc == 0, s
+    assert len(_rows(path)) == n - 1
+    assert not any(r.startswith(f"{ref}\t{o['word']}\t{o['occurrence']}\t") for r in _rows(path))
+
+
+def test_pr_body_shows_old_and_new_rows(tmp_path):
+    old, new = tmp_path / "o.txt", tmp_path / "n.txt"
+    old.write_text("JOHN\n1:1: a\n")
+    new.write_text("JOHN\n1:1: a\n")
+    summary = {"op": "change", "file": "swaps.tsv", "issue": 4, "author": "u", "old_row": "x\ty",
+               "new_row": "x\tz", "notes": [], "fields": {"old": "x", "new": "z", "resolved": ["x", "z"]}, "title": "t"}
+    (tmp_path / "s.json").write_text(json.dumps(summary))
+    sr.main(["diff", "--old", str(old), "--new", str(new), "--summary", str(tmp_path / "s.json"),
+             "--out", str(tmp_path / "pr.md")])
+    md = (tmp_path / "pr.md").read_text()
+    assert md.startswith("Changes one row in `swaps.tsv`")
+    assert "- x\ty" in md and "+ x\tz" in md and "resolved" not in md
+
+
+def test_failing_tests_listed_in_pr_body(tmp_path):
+    log = "....F\nFAILED tests/test_jesus_types.py::test_genesis_3_15_example - AssertionError: x\n1 failed, 4 passed\n"
+    assert sr.failed_tests(log) == ["tests/test_jesus_types.py::test_genesis_3_15_example"]
+    md = sr.pr_body({"op": "remove", "file": "swaps.tsv", "issue": 1, "author": "u", "old_row": "a\tb",
+                     "new_row": None, "notes": [], "fields": {"old": "a"}}, [], 0,
+                    sr.failed_tests(log))
+    assert "1 test(s) fail" in md and "test_genesis_3_15_example" in md

@@ -7,7 +7,7 @@ uppercases JESUS, and adds [JESUS] markers.
 Canonical source text: the Pure Cambridge Edition (PCE) of the KJV from https://www.bibleprotector.com,
 stored in this repo as docs/TEXT-PCE.txt (one verse per line: "Abbrev C:V text").
 
-Version: 1.2.0 (see __version__; bump together with the docs/README version line)
+Version: 1.3.0 (see __version__; bump together with the docs/README version line)
 """
 import argparse, hashlib, json, os, re, sys, tempfile
 import urllib.error, urllib.request
@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import divine_pronouns as dp  # noqa: E402
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 # CHANGED v1.1.0: hard cap on a downloaded/loaded source (the real PCE file is ~4.5 MB).
 MAX_SOURCE_BYTES = 32 * 1024 * 1024
 

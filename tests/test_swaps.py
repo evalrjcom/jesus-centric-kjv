@@ -28,7 +28,7 @@ def test_swaps_tsv_loads_every_entry():
     # CHANGED v1.2.0: was a hard-coded 733, which failed every PR from the rule-suggestion bot.
     swaps = jk.load_swaps(jk.DEFAULT_SWAPS_PATH)
     n = len(_tsv_pairs())
-    assert n >= 733
+    assert n > 0   # CHANGED v1.3.0: rows can be removed by the bot, so no fixed floor
     assert len(swaps) == len(jk.REPLACEMENTS) == len(jk.COMPILED_REPLACEMENTS) == n
     assert swaps == jk.REPLACEMENTS
 
@@ -37,7 +37,7 @@ def test_replacements_md_table_matches_swaps_tsv():
     md = jk.DEFAULT_REPLACEMENTS_MD.read_text(encoding="utf-8")
     md_pairs = TABLE_ROW.findall(md)
     tsv_pairs = _tsv_pairs()
-    assert len(md_pairs) == len(tsv_pairs) >= 733
+    assert len(md_pairs) == len(tsv_pairs) > 0
     assert dict(md_pairs) == dict(tsv_pairs)
     # The generated table is the TSV pairs sorted case-insensitively by source word
     assert md_pairs == sorted(tsv_pairs, key=lambda kv: kv[0].lower())
