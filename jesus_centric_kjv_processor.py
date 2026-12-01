@@ -7,7 +7,7 @@ uppercases JESUS, and adds [JESUS] markers.
 Canonical source text: the Pure Cambridge Edition (PCE) of the KJV from https://www.bibleprotector.com,
 stored in this repo as docs/TEXT-PCE.txt (one verse per line: "Abbrev C:V text").
 
-Version: 1.3.0 (see __version__; bump together with the docs/README version line)
+Version: 1.4.0 (see __version__; bump together with the docs/README version line)
 """
 import argparse, hashlib, json, os, re, sys, tempfile
 import urllib.error, urllib.request
@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import divine_pronouns as dp  # noqa: E402
 
-__version__ = "1.3.0"
+__version__ = "1.4.0"
 # CHANGED v1.1.0: hard cap on a downloaded/loaded source (the real PCE file is ~4.5 MB).
 MAX_SOURCE_BYTES = 32 * 1024 * 1024
 
@@ -418,10 +418,12 @@ def apply_types(entries: list) -> None:
 
 
 # ---------------------------------------------------------------------------
-# Divine pronouns (divine_pronouns.py): he/him that refer to GOD or JESUS -> He[JESUS] / Him[JESUS]
-# divine_pronouns.tsv holds manual include/exclude overrides for the heuristic.
+# Divine pronouns (divine_pronouns.py): he/him that refer to GOD -> HE / HIM; to JESUS -> HE[JESUS] / HIM[JESUS]
+# divine_pronouns.tsv holds manual include / divine / exclude overrides for the heuristic.
+# CHANGED v1.4.0: PRONOUN_MARK ("jesus" or "all") picks which divine pronouns carry [JESUS].
 # ---------------------------------------------------------------------------
 PRONOUN_OVERRIDES = dp.load_overrides(DEFAULT_PRONOUNS_PATH, BOOK_INDEX)
+PRONOUN_MARK = "jesus"
 
 
 def apply_pronoun_overrides(entries: list) -> None:
@@ -429,7 +431,7 @@ def apply_pronoun_overrides(entries: list) -> None:
     PRONOUN_OVERRIDES = entries
 
 
-def mark_divine_pronouns(items, overrides=None, common=None):
+def mark_divine_pronouns(items, overrides=None, common=None, mark=None):
     """Run the divine-pronoun stage over processed verses in canonical order.
 
     items: list of (ref, abbr, text, raw) where text is the processed verse (no 'C:V: ' prefix) and raw is
@@ -440,7 +442,7 @@ def mark_divine_pronouns(items, overrides=None, common=None):
     overrides = PRONOUN_OVERRIDES if overrides is None else overrides
     if common is None:
         common = dp.common_words(t for _, _, t, _ in items)
-    resolver = dp.Resolver(common, dp.index_overrides(overrides))
+    resolver = dp.Resolver(common, dp.index_overrides(overrides), mark=mark or PRONOUN_MARK)
     nt_start = BOOK_INDEX["Mt"]
     out, decisions, book = [], [], None
     for ref, abbr, text, raw in items:
@@ -701,7 +703,8 @@ def process_pce(source, outp, italics="strip", titles_json=None, timeout=30.0, p
     if pronouns:
         texts, decisions = mark_divine_pronouns(items)
         changed = sum(1 for d in decisions if d["status"] == "include" and not d["already"])
-        print(f"Divine pronouns: {changed} he/him marked")
+        jesus = sum(1 for d in decisions if d.get("marked") and not d["already"])
+        print(f"Divine pronouns: {changed} he/him -> HE/HIM, {jesus} with [JESUS]")
         if pronoun_review:
             md, csv_path = dp.write_review(decisions, pronoun_review, [b[0] for b in BOOKS])
             print(f"Wrote divine-pronoun review -> {md}, {csv_path}")
@@ -742,7 +745,10 @@ def main(argv=None):
     p.add_argument("--pronouns", type=Path, default=DEFAULT_PRONOUNS_PATH,
                    help="TSV of divine-pronoun overrides (default: divine_pronouns.tsv next to this script)")
     p.add_argument("--no-divine-pronouns", action="store_true",
-                   help="skip the stage that writes He[JESUS] / Him[JESUS] for pronouns of GOD or JESUS")
+                   help="skip the stage that writes HE / HIM (and HE[JESUS] / HIM[JESUS]) for divine pronouns")
+    p.add_argument("--pronoun-mark", choices=dp.MARK_MODES, default="jesus",
+                   help="which divine he/him get [JESUS]: jesus = only those that refer to JESUS (default), "
+                        "all = every divine pronoun (the pre-1.4.0 behaviour)")
     p.add_argument("--pronoun-review", type=Path, metavar="PREFIX",
                    help="also write PREFIX.md and PREFIX.csv listing every divine-pronoun decision")
     p.add_argument("--italics", choices=["strip", "keep", "html"], default="strip",
@@ -758,8 +764,9 @@ def main(argv=None):
         p.error("--timeout must be between 0 and 600 seconds")
     if len(args.paths) > 2:
         p.error("expected at most two paths: [input] [output]")
-    global STRICT_TITLES
+    global STRICT_TITLES, PRONOUN_MARK
     STRICT_TITLES = args.strict_titles
+    PRONOUN_MARK = args.pronoun_mark
     try:
         # CHANGED v1.1.0: compare resolved paths (a relative "swaps.tsv" re-loaded needlessly)
         if Path(args.swaps).resolve() != DEFAULT_SWAPS_PATH or args.write_replacements_md:

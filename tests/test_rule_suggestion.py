@@ -1,4 +1,4 @@
-"""Tests for tools/suggestion_to_rule.py (issue form -> TSV row -> PR body).  Version: 1.3.0"""
+"""Tests for tools/suggestion_to_rule.py (issue form -> TSV row -> PR body).  Version: 1.4.0"""
 import json
 import re
 import sys
@@ -275,3 +275,17 @@ def test_failing_tests_listed_in_pr_body(tmp_path):
                      "new_row": None, "notes": [], "fields": {"old": "a"}}, [], 0,
                     sr.failed_tests(log))
     assert "1 test(s) fail" in md and "test_genesis_3_15_example" in md
+
+
+def test_pronoun_divine_action_add_and_change(repo_copy, tmp_path):
+    # NEW v1.4.0: `divine` = HE / HIM without [JESUS]; the form offers it and the tool accepts it.
+    assert "- divine" in FORM.read_text(encoding="utf-8")
+    path = repo_copy / "divine_pronouns.tsv"
+    rc, s = _apply(tmp_path, rule_type="Divine pronoun override (divine_pronouns.tsv)", op="Add", ref="Ge 1:5",
+                   pronoun="he", occurrence="1", action="divine", note="GOD", reason="r")
+    assert rc == 0, s
+    assert "Ge 1:5\the\t1\tdivine\tGOD" in _rows(path)
+    rc, s = _apply(tmp_path, rule_type="Divine pronoun override (divine_pronouns.tsv)", op="Change", ref="Ge 1:5",
+                   pronoun="he", occurrence="1", action="include", reason="r")
+    assert rc == 0, s
+    assert s["new_row"] == "Ge 1:5\the\t1\tinclude\tGOD"

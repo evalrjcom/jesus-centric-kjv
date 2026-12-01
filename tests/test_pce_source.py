@@ -130,9 +130,10 @@ def test_cli_legacy_plain_input(tmp_path):
     src.write_text("JOHN\r\n3:16: For God so loved the world, that whosoever believeth in him\r\n", encoding="utf-8")
     out = tmp_path / "out.txt"
     jk.main([str(src), str(out)])
-    # the divine-pronoun stage also runs in legacy mode: "him" here is the Son
+    # the divine-pronoun stage also runs in legacy mode. In this cut-down verse the only antecedent is GOD,
+    # so v1.4.0 writes HIM without [JESUS] (the marker is only for pronouns that refer to JESUS).
     assert out.read_text(encoding="utf-8") == ("JOHN\n3:16: For GOD so loved the world, that whoever believes in "
-                                               "Him[JESUS]\n")
+                                               "HIM\n")
 
 
 def test_general_eth_rule_removed():

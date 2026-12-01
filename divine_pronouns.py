@@ -1,4 +1,9 @@
-"""Divine pronouns: capitalize he/him that refer to God or Jesus and mark them He[JESUS] / Him[JESUS].
+"""Divine pronouns: write he/him that refer to God, JESUS or the Holy Spirit as HE / HIM, and add the
+[JESUS] marker only where the pronoun refers to JESUS (HE[JESUS] / HIM[JESUS]).
+
+CHANGED v1.4.0: was "He[JESUS]" for every divine pronoun, so Gen 1:5 read "the darkness He[JESUS] called
+Night" although the antecedent is GOD. Now: uppercase (matching GOD / LORD / JESUS), and the marker follows
+the referent the resolver already found. mark="all" restores a marker on every divine pronoun.
 
 Runs on the PROCESSED verse text (after swaps, LORD/GOD, JESUS and the [JESUS] title markers), one book
 at a time, so a pronoun can look back to an antecedent in the same verse or the previous verses.
@@ -18,19 +23,27 @@ How a pronoun is resolved (heuristic, tuned for precision):
   * "he that ..." / "him that ..." are generic people and stay lowercase, except "he/him that sent me".
   * Confidence: high = divine name in the same verse; medium = previous verse, or a pronoun chain one verse
     back; low = two verses back. Only high and medium are applied; low and ambiguous go to the review list.
-  * divine_pronouns.tsv (ref, word, occurrence, action[, note]) overrides any decision: include / exclude.
+  * divine_pronouns.tsv (ref, word, occurrence, action[, note]) overrides any decision:
+      include = HE[JESUS] (a pronoun of JESUS, e.g. a Messianic prophecy)
+      divine  = HE, no marker (GOD the Father or the Holy Spirit)          CHANGED v1.4.0: new action
+      exclude = he (not divine)
+  * Which resolved referents carry [JESUS]: JESUS_REFERENTS (mark="jesus", default) or all (mark="all").
 
-Version: 1.3.0
+Version: 1.4.0
 """
 import csv
 import io
 import re
 from pathlib import Path
 
-__version__ = "1.3.0"
+__version__ = "1.4.0"
 
 JESUS_MARK = "[JESUS]"
-ACTIONS = ("include", "exclude")
+ACTIONS = ("include", "divine", "exclude")   # CHANGED v1.4.0: + divine (HE without [JESUS])
+MARK_MODES = ("jesus", "all")
+# Referents that get [JESUS] in mark="jesus" mode. "LORD (NT)" is "the Lord" in the New Testament, which is
+# JESUS far more often than the Father; fix the exceptions with a `divine` override.
+JESUS_REFERENTS = {"Jesus", "LORD (NT)"}
 GOSPELS = {"Mt", "Mr", "Lu", "Joh"}
 
 
@@ -179,7 +192,10 @@ def _min_conf(a, b):
 class Resolver:
     """Resolve he/him across the verses of one book. Call reset() at each book, then verse() in order."""
 
-    def __init__(self, common_words, overrides_by_key=None, lookback=2):
+    def __init__(self, common_words, overrides_by_key=None, lookback=2, mark="jesus"):
+        if mark not in MARK_MODES:   # CHANGED v1.4.0
+            raise ValueError(f"mark must be one of {MARK_MODES}, got {mark!r}")
+        self.mark = mark
         self.common = common_words
         self.overrides = overrides_by_key or {}
         self.used_overrides = set()
@@ -419,36 +435,53 @@ class Resolver:
                             and self.vno - self.focus[2] <= 6):
                         mm.kind, mm.cat, mm.conf = "divine", "Jesus", "medium"
                         reason = "Gospel narrative: JESUS is the current subject"
+                    # NEW v1.4.0: "And he said ..." in Gospel narrative whose nearest antecedent is GOD in the
+                    # previous verse's speech is JESUS (the narrative subject), not GOD. Before v1.4.0 every
+                    # divine pronoun got [JESUS], so this mattered only now that the marker follows the referent.
+                    if (mm.kind == "divine" and mm.cat == "God" and abbr in GOSPELS and mm.quote is None
+                            and not mm.generic and "verse(s) back" in reason
+                            and self.focus and self.focus[0] == "divine" and self.focus[1] in ("Jesus", "LORD (NT)")
+                            and self.vno - self.focus[2] <= 6):
+                        mm.cat = "Jesus"
+                        reason += "; Gospel narrative: JESUS is the current subject"
                 else:
                     reason = "already marked [JESUS]"
                 if mm.pron in ("he", "him"):
                     counts[mm.pron] = counts.get(mm.pron, 0) + 1
                     occ = counts[mm.pron]
                     status = "include" if (mm.kind == "divine" and CONF_ORDER.get(mm.conf, 0) >= 2) else "skip"
+                    already = text.startswith(JESUS_MARK, mm.end)
+                    # CHANGED v1.4.0: the marker follows the referent instead of every divine pronoun.
+                    marked = already or self.mark == "all" or mm.cat in JESUS_REFERENTS
                     ov = self.overrides.get((ref, mm.pron, occ))
                     if ov:
                         self.used_overrides.add((ref, mm.pron, occ))
                         status = ov["action"]
                         reason = "override" + (f": {ov['note']}" if ov["note"] else "")
-                        if status == "include":
+                        if status in ("include", "divine"):
                             if mm.kind != "divine":
                                 mm.cat = "override"
                             mm.kind, mm.conf = "divine", "high"
+                            # include = explicitly JESUS; divine = explicitly not (unless jesus_types.tsv
+                            # already put a marker on this word, which is kept)
+                            marked = status == "include" or already or self.mark == "all"
+                            status = "include"
                         else:
                             mm.kind, mm.cat, mm.conf = "human", "override", "high"
+                            marked = False
                     decisions.append({"ref": ref, "word": mm.word, "occurrence": occ, "start": mm.start,
                                       "end": mm.end, "kind": mm.kind, "referent": mm.cat, "confidence": mm.conf,
                                       "reason": reason, "status": status,
-                                      "already": text.startswith(JESUS_MARK, mm.end)})
+                                      "already": already, "marked": status == "include" and marked})
             earlier.append(mm)
             if mm.subject and mm.quote is None and not mm.generic and mm.kind in ("human", "divine"):
                 self.focus = (mm.kind, mm.cat, self.vno)
         new = text
         for d in sorted(decisions, key=lambda d: -d["start"]):
             if d["status"] == "include":
-                w = d["word"]
-                cap = w if w.isupper() else w[0].upper() + w[1:]
-                new = new[:d["start"]] + cap + ("" if d["already"] else JESUS_MARK) + new[d["end"]:]
+                # CHANGED v1.4.0: HE / HIM (was He / Him); [JESUS] only when marked
+                tag = JESUS_MARK if d["marked"] and not d["already"] else ""
+                new = new[:d["start"]] + d["word"].upper() + tag + new[d["end"]:]
         if self._ends_in_quote:
             self._quote_verses.add(self.vno)
         self.history = [x for x in earlier if self.vno - x.verse < self.lookback]
@@ -513,14 +546,16 @@ def write_review(decisions, prefix, book_order, samples=None):
 
     buf = io.StringIO()
     w = csv.writer(buf, lineterminator="\n")   # CHANGED v1.1.0: stdlib csv (CR/quote-safe)
-    w.writerow(["ref", "word", "occurrence", "status", "referent", "confidence", "reason", "before", "after"])
+    w.writerow(["ref", "word", "occurrence", "status", "referent", "confidence", "jesus_marker", "reason",
+                "before", "after"])   # CHANGED v1.4.0: + jesus_marker
     for d in decisions:
         i = id(d)
         if i in changed_ids or i in already_ids or i in ambiguous_ids or i in override_ids:
             status = ("changed" if i in changed_ids else "already marked" if i in already_ids
                       else "excluded by override" if d["status"] == "exclude" else "ambiguous (unchanged)")
             w.writerow([_csv_safe(x) for x in (d["ref"], d["word"], d["occurrence"], status, d["referent"],
-                                               d["confidence"], d["reason"], d["before"], d["after"])])
+                                               d["confidence"], "yes" if d.get("marked") else "no",
+                                               d["reason"], d["before"], d["after"])])
     csv_path.write_text(buf.getvalue(), encoding="utf-8")
 
     def count(ds, key):
@@ -530,6 +565,8 @@ def write_review(decisions, prefix, book_order, samples=None):
         return out
 
     by_ref_cat = count(changed, lambda d: d["referent"] or "?")
+    marked_cat = count([d for d in changed if d.get("marked")], lambda d: d["referent"] or "?")
+    n_marked = sum(marked_cat.values())
     by_conf = count(changed, lambda d: d["confidence"])
     by_word = count(changed, lambda d: d["word"].lower())
     by_book = count(changed, lambda d: d["ref"].split()[0])
@@ -539,12 +576,13 @@ def write_review(decisions, prefix, book_order, samples=None):
         "# Divine pronouns review",
         "",
         "`he` / `him` that refer to GOD (the LORD, GOD, the Father), JESUS or the Holy Spirit are written",
-        "`He[JESUS]` / `Him[JESUS]`. `his` and `himself` are left as they are. Detection is a heuristic tuned for",
-        "precision: unclear cases are left unchanged and listed as ambiguous. Fix any verse with a row in",
-        "`divine_pronouns.tsv` (`ref`, `word`, `occurrence`, `include`/`exclude`).",
+        "`HE` / `HIM`; those that refer to JESUS also get the marker: `HE[JESUS]` / `HIM[JESUS]`. `his` and",
+        "`himself` are left as they are. Detection is a heuristic tuned for precision: unclear cases are left",
+        "unchanged and listed as ambiguous. Fix any verse with a row in `divine_pronouns.tsv` (`ref`, `word`,",
+        "`occurrence`, `include` = HE[JESUS] / `divine` = HE / `exclude` = he).",
         "",
         f"- he/him in the text: **{total}**",
-        f"- changed to He[JESUS] / Him[JESUS]: **{len(changed)}** "
+        f"- changed to HE / HIM: **{len(changed)}**, of which **{n_marked}** carry [JESUS] "
         f"(he {by_word.get('he', 0)}, him {by_word.get('him', 0)}; confidence high {by_conf.get('high', 0)}, "
         f"medium {by_conf.get('medium', 0)})",
         f"- already carried [JESUS] from jesus_types.tsv (now capitalized): **{len(already)}**",
@@ -553,11 +591,11 @@ def write_review(decisions, prefix, book_order, samples=None):
         "",
         "## By referent",
         "",
-        "| Referent | Changed |",
-        "|----------|---------|",
+        "| Referent | Changed | With [JESUS] |",
+        "|----------|---------|--------------|",
     ]
     for k, v in sorted(by_ref_cat.items(), key=lambda kv: -kv[1]):
-        lines.append(f"| {k} | {v} |")
+        lines.append(f"| {k} | {v} | {marked_cat.get(k, 0)} |")
     lines += ["", "`LORD (NT)` = \"the Lord\" in the New Testament (JESUS or the Father); `override` = forced by",
               "divine_pronouns.tsv.", "", "## By book", "", "| Book | Changed | Ambiguous |", "|------|---------|-----------|"]
     for b in book_order:
