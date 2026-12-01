@@ -68,7 +68,7 @@ Tests: `python3 -m pytest -q tests`
 Viewer tests (headless Chromium; CI runs them in the `viewer` job and uploads screenshots of failures):
 
 ```bash
-python3 -m pip install 'pytest>=8,<10' 'playwright>=1.45,<2'
+python3 -m pip install -r requirements-dev.txt
 python3 -m playwright install --with-deps chromium
 python3 -m pytest -q tests_browser
 ```

@@ -64,6 +64,7 @@ jobs:
         with:
           python-version: '3.12'   # CHANGED v1.1.0: pinned minor version for reproducible runs
           cache: pip
+          cache-dependency-path: requirements-dev.txt   # CHANGED v1.2.0: cache needs a requirements file
 
       - name: Regenerate REPLACEMENTS.md
         run: python3 jesus_centric_kjv_processor.py --write-replacements-md
@@ -122,10 +123,11 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+          cache-dependency-path: requirements-dev.txt
 
       - name: Install Playwright + Chromium
         run: |
-          python3 -m pip install --quiet 'pytest>=8,<10' 'playwright>=1.45,<2'
+          python3 -m pip install --quiet -r requirements-dev.txt
           python3 -m playwright install --with-deps chromium
 
       - name: Browser tests
