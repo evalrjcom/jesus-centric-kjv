@@ -1,4 +1,4 @@
-"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 1.5.1
+"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 1.6.0
 
 Kept out of tests/ because it needs Playwright and Chromium:
   python3 -m pip install 'playwright>=1.45,<2' pytest && python3 -m playwright install --with-deps chromium
@@ -274,3 +274,11 @@ def test_viewer_works_without_red_letter_file(page):
     open_at(page, "#John/3/3")
     assert 'class="jw"' not in page.inner_html('.verse[data-ref="3:3"]')
     assert page.is_hidden("#wordsToggle")
+
+
+def test_his_and_himself_are_highlighted():
+    """v1.6.0: the viewer's highlight regex covers HIS and HIMSELF as well as HE / HIM."""
+    import re
+    html = open(__import__("pathlib").Path(__file__).resolve().parent.parent / "docs" / "index.html", encoding="utf-8").read()
+    m = re.search(r"const DIVINE_RE = /(.*)/g;", html)
+    assert m and "HIS" in m.group(1) and "HIMSELF" in m.group(1)

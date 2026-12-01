@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build red_letter.tsv (words of JESUS) from the eBible.org KJV in OSIS format.
 
-Version: 1.5.1
+Version: 1.6.0
 
 Source: eng-kjv.osis.xml (public domain), e.g. https://github.com/seven1m/open-bibles. Its
 <q who="Jesus" sID=.../> ... <q eID=.../> milestones mark the words of JESUS (eBible.org's \\wj markup).
@@ -26,7 +26,7 @@ sys.path.insert(0, str(ROOT))
 import jesus_centric_kjv_processor as jk  # noqa: E402
 import red_letter as rl  # noqa: E402
 
-__version__ = "1.5.1"
+__version__ = "1.6.0"
 MAX_OSIS_BYTES = 64 * 1024 * 1024
 
 # OSIS book ids -> this project's abbreviations (only books with words of JESUS need to be right, but
