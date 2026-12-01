@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.4.0"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.4.1"""
 import sys
 from pathlib import Path
 

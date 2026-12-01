@@ -1,4 +1,4 @@
-"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 1.4.0
+"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 1.4.1
 
 Kept out of tests/ because it needs Playwright and Chromium:
   python3 -m pip install 'playwright>=1.45,<2' pytest && python3 -m playwright install --with-deps chromium
@@ -218,3 +218,20 @@ def test_divine_pronouns_highlighted(page):
     open_at(page, "#Ps/119/33")
     html = page.inner_html('.verse[data-ref="119:33"]')
     assert '<span class="divine">HE</span>' not in html and "HE." in html
+
+
+def test_share_sends_the_link_once(page):
+    # NEW v1.4.1: the share sheet showed two link previews because the URL was in both `text` and `url`.
+    page.add_init_script("""
+        window.__shared = [];
+        navigator.share = (d) => { window.__shared.push(d); return Promise.resolve(); };
+    """)
+    open_at(page, "#Gen/1/1")
+    page.evaluate("""() => {
+        const v = document.querySelector('.verse[data-ref="1:1"]');
+        v.querySelector('.verse-act[data-act="share"]').click();
+    }""")
+    d = page.evaluate("window.__shared[0]")
+    assert "Gen" in d["url"]
+    assert d["url"] not in d["text"] and "http" not in d["text"]
+    assert d["text"].startswith("\u201CIn the beginning GOD created")
