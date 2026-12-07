@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.0.0"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.1.0"""
 import sys
 from pathlib import Path
 
@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 import divine_pronouns as dp  # noqa: E402
 import jesus_centric_kjv_processor as jk  # noqa: E402
 
-BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo", "Le", "Nu", "Zep", "1Co", "Ro", "Mr", "Re", "1Pe", "2Pe", "Col", "Php", "2Ti", "Jer", "De", "Eze", "Pr", "Job")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
+BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo", "Le", "Nu", "Zep", "1Co", "Ro", "Mr", "Re", "1Pe", "2Pe", "Col", "Php", "2Ti", "Jer", "De", "Eze", "Pr", "Job", "Mic", "Mal", "Da", "Zec")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
 
 
 @pytest.fixture(scope="module")
@@ -343,3 +343,15 @@ def test_psalms_and_job_keep_poetic_chains(run):
     assert "HE restores my soul: HE leads me in the paths of righteousness for HIS name’s sake" in t["Ps 23:3"]
     assert "HE weakened my strength in the way; HE shortened my days" in t["Ps 102:23"]
     assert "his own soul" in t["Ps 22:29"] and "HIS own soul" not in t["Ps 22:29"]
+
+
+# ---- v2.1.0: Messianic and prophetic passages ---------------------------------------------------------
+def test_messianic_passages(run):
+    t, _ = run
+    assert "HE[JESUS] trusted on the LORD that HE would deliver HIM[JESUS]" in t["Ps 22:8"]     # the LORD vs the Sufferer
+    assert "HE[JESUS] shall judge among the heathen, HE[JESUS] shall fill the places" in t["Ps 110:6"]
+    assert "HE[JESUS] shall stand and feed in the strength of the LORD" in t["Mic 5:4"]
+    assert "who may abide the day of HIS[JESUS] coming" in t["Mal 3:2"]
+    assert "given HIM[JESUS] dominion" in t["Da 7:14"]
+    assert "HE[JESUS]" not in t["Eze 37:3"] and "HE said" in t["Eze 37:3"]                      # the LORD speaks to Ezekiel
+    assert "HE has laid siege against us" in t["Mic 5:1"]
