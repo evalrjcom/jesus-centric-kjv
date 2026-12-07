@@ -721,7 +721,7 @@ GENESIS
 26:27: And Isaac said to them, Therefore come you to me, seeing you hate me, and have sent me away from you?
 26:28: And they said, We saw certainly that the LORD was with you: and we said, Let there be now an oath between us, even between us and you, and let us make a covenant with you;
 26:29: That you will do us no hurt, as we have not touched you, and as we have done to you nothing but good, and have sent you away in peace: you are now the blessed of the LORD.
-26:30: And HE made them a feast, and they did eat and drink.
+26:30: And he made them a feast, and they did eat and drink.
 26:31: And they rose up betimes in the morning, and swore one to another: and Isaac sent them away, and they departed from him in peace.
 26:32: And it happened the same day, that Isaac’s servants came, and told him concerning the well which they had digged, and said to him, We have found water.
 26:33: And he called it Shebah: therefore the name of the city is Beersheba to this day.
@@ -860,7 +860,7 @@ GENESIS
 30:28: And he said, Appoint me your wages, and I will give it.
 30:29: And he said to him, You know how I have served you, and how your cattle was with me.
 30:30: For it was little which you hadst before I came, and it is now increased to a multitude; and the LORD has blessed you since my coming: and now when shall I provide for mine own house also?
-30:31: And HE said, What shall I give you? And Jacob said, You shall not give me any thing: if you will do this thing for me, I will again feed and keep your flock:
+30:31: And he said, What shall I give you? And Jacob said, You shall not give me any thing: if you will do this thing for me, I will again feed and keep your flock:
 30:32: I will pass through all your flock to day, removing from there all the speckled and spotted cattle, and all the brown cattle among the sheep, and the spotted and speckled among the goats: and of such shall be my hire.
 30:33: So shall my righteousness answer for me in time to come, when it shall come for my hire before your face: every one that is not speckled and spotted among the goats, and brown among the sheep, that shall be counted stolen with me.
 30:34: And Laban said, Look, I would it might be according to your WORD[JESUS].
@@ -1526,7 +1526,7 @@ GENESIS
 50:18: And his brethren also went and fell down before his face; and they said, Look, we be your servants.
 50:19: And Joseph said to them, Fear not: for am I in the place of GOD?
 50:20: But as for you, you thought evil against me; but GOD meant it to good, to bring to pass, as it is this day, to save much people alive.
-50:21: Now therefore fear you not: I will nourish you, and your little ones. And HE comforted them, and spoke kindly to them.
+50:21: Now therefore fear you not: I will nourish you, and your little ones. And he comforted them, and spoke kindly to them.
 50:22: And Joseph lived in Egypt, he, and his father’s house: and Joseph lived an hundred and ten years.
 50:23: And Joseph saw Ephraim’s children of the third generation: the children also of Machir the son of Manasseh were brought up upon Joseph’s knees.
 50:24: And Joseph said to his brethren, I die: and GOD will surely visit you, and bring you out of this land to the land which HE swore to Abraham, to Isaac, and to Jacob.
@@ -1795,7 +1795,7 @@ EXODUS
 10:15: For they covered the face of the whole earth, so that the land was darkened; and they did eat every herb of the land, and all the fruit of the trees which the hail had left: and there remained not any green thing in the trees, or in the herbs of the field, through all the land of Egypt.
 10:16: Then Pharaoh called for Moses and Aaron in haste; and he said, I have sinned against the LORD your GOD, and against you.
 10:17: Now therefore forgive, I pray you, my sin only this once, and intreat the LORD your GOD, that HE may take away from me this death only.
-10:18: And HE went out from Pharaoh, and intreated the LORD.
+10:18: And he went out from Pharaoh, and intreated the LORD.
 10:19: And the LORD turned a mighty strong west wind, which took away the locusts, and cast them into the Red sea; there remained not one locust in all the coasts of Egypt.
 10:20: But the LORD hardened Pharaoh’s heart, so that he would not let the children of Israel go.
 10:21: And the LORD said to Moses, Stretch out yours hand toward heaven, that there may be darkness over the land of Egypt, even darkness which may be felt.
@@ -1889,7 +1889,7 @@ EXODUS
 13:19: And Moses took the bones of Joseph with him: for he had straitly sworn the children of Israel, saying, GOD will surely visit you; and you shall carry up my bones away hence with you.
 13:20: And they took their journey from Succoth, and encamped in Etham, in the edge of the wilderness.
 13:21: And the LORD went before them by day in a pillar of a cloud, to lead them the way; and by night in a pillar of fire, to give them light; to go by day and night:
-13:22: HE took not away the pillar of the cloud by day, nor the pillar of fire by night, from before the people.
+13:22: He took not away the pillar of the cloud by day, nor the pillar of fire by night, from before the people.
 14:1: And the LORD spoke to Moses, saying,
 14:2: Speak to the children of Israel, that they turn and encamp before Pihahiroth, between Migdol and the sea, over against Baalzephon: before it shall you encamp by the sea.
 14:3: For Pharaoh will say of the children of Israel, They are entangled in the land, the wilderness has shut them in.
@@ -2403,7 +2403,7 @@ EXODUS
 30:18: You shall also make a laver of brass, and his foot also of brass, to wash withal: and you shall put it between the tabernacle of the congregation and the altar, and you shall put water therein.
 30:19: For Aaron and his sons shall wash their hands and their feet thereat:
 30:20: When they go into the tabernacle of the congregation, they shall wash with water, that they die not; or when they come near to the altar to minister, to burn offering made by fire to the LORD:
-30:21: So they shall wash their hands and their feet, that they die not: and it shall be a statute for ever to them, even to HIM and to HIS seed throughout their generations.
+30:21: So they shall wash their hands and their feet, that they die not: and it shall be a statute for ever to them, even to him and to his seed throughout their generations.
 30:22: Moreover the LORD spoke to Moses, saying,
 30:23: Take you also to you principal spices, of pure myrrh five hundred shekels, and of sweet cinnamon half so much, even two hundred and fifty shekels, and of sweet calamus two hundred and fifty shekels,
 30:24: And of cassia five hundred shekels, after the shekel of the sanctuary, and of oil olive an hin:
@@ -2542,7 +2542,7 @@ EXODUS
 35:8: And oil for the light, and spices for anointing oil, and for the sweet incense,
 35:9: And onyx stones, and stones to be set for the ephod, and for the breastplate.
 35:10: And every wise hearted among you shall come, and make all that the LORD has commanded;
-35:11: The tabernacle, HIS tent, and HIS covering, HIS taches, and HIS boards, HIS bars, HIS pillars, and HIS sockets,
+35:11: The tabernacle, his tent, and his covering, his taches, and his boards, his bars, his pillars, and his sockets,
 35:12: The ark, and the staves of it, with the mercy seat, and the vail of the covering,
 35:13: The table, and his staves, and all his vessels, and the shewbread,
 35:14: The candlestick also for the light, and his furniture, and his lamps, with the oil for the light,
@@ -2765,7 +2765,7 @@ LEVITICUS
 1:16: And he shall pluck away his crop with his feathers, and cast it beside the altar on the east part, by the place of the ashes:
 1:17: And he shall cleave it with the wings of it, but shall not divide it asunder: and the priest shall burn it upon the altar, upon the wood that is upon the fire: it is a burnt sacrifice, an offering made by fire, of a sweet savour to the LORD.
 2:1: And when any will offer a meat offering to the LORD, HIS offering shall be of fine flour; and HE shall pour oil upon it, and put frankincense on it:
-2:2: And HE shall bring it to Aaron’s sons the priests: and he shall take thereout his handful of the flour of it, and of the oil of it, with all the frankincense of it; and the priest shall burn the memorial of it upon the altar, to be an offering made by fire, of a sweet savour to the LORD:
+2:2: And he shall bring it to Aaron’s sons the priests: and he shall take thereout his handful of the flour of it, and of the oil of it, with all the frankincense of it; and the priest shall burn the memorial of it upon the altar, to be an offering made by fire, of a sweet savour to the LORD:
 2:3: And the remnant of the meat offering shall be Aaron’s and his sons’: it is a thing most holy of the offerings of the LORD made by fire.
 2:4: And if you bring an oblation of a meat offering baken in the oven, it shall be unleavened cakes of fine flour mingled with oil, or unleavened wafers anointed with oil.
 2:5: And if your oblation be a meat offering baken in a pan, it shall be of fine flour unleavened, mingled with oil.
@@ -3432,7 +3432,7 @@ LEVITICUS
 23:26: And the LORD spoke to Moses, saying,
 23:27: Also on the tenth day of this seventh month there shall be a day of atonement: it shall be an holy convocation to you; and you shall afflict your souls, and offer an offering made by fire to the LORD.
 23:28: And you shall do no work in that same day: for it is a day of atonement, to make an atonement for you before the LORD your GOD.
-23:29: For whatsoever soul it be that shall not be afflicted in that same day, HE shall be cut off from among HIS people.
+23:29: For whatsoever soul it be that shall not be afflicted in that same day, he shall be cut off from among his people.
 23:30: And whatsoever soul it be that does any work in that same day, the same soul will I destroy from among his people.
 23:31: You shall do no manner of work: it shall be a statute for ever throughout your generations in all your dwellings.
 23:32: It shall be to you a sabbath of rest, and you shall afflict your souls: in the ninth day of the month at even, from even to even, shall you celebrate your sabbath.
@@ -3455,7 +3455,7 @@ LEVITICUS
 24:5: And you shall take fine flour, and bake twelve cakes of it: two tenth deals shall be in one cake.
 24:6: And you shall set them in two rows, six on a row, upon the pure table before the LORD.
 24:7: And you shall put pure frankincense upon each row, that it may be on the bread for a memorial, even an offering made by fire to the LORD.
-24:8: Every sabbath HE shall set it in order before the LORD continually, being taken from the children of Israel by an everlasting covenant.
+24:8: Every sabbath he shall set it in order before the LORD continually, being taken from the children of Israel by an everlasting covenant.
 24:9: And it shall be Aaron’s and his sons’; and they shall eat it in the holy place: for it is most holy to him of the offerings of the LORD made by fire by a perpetual statute.
 24:10: And the son of an Israelitish woman, whose father was an Egyptian, went out among the children of Israel: and this son of the Israelitish woman and a man of Israel strove together in the camp;
 24:11: And the Israelitish woman’s son blasphemed the name of the LORD, and cursed. And they brought him to Moses: (and his mother’s name was Shelomith, the daughter of Dibri, of the tribe of Dan:)
@@ -3604,7 +3604,7 @@ LEVITICUS
 27:30: And all the tithe of the land, whether of the seed of the land, or of the fruit of the tree, is the LORD’s: it is holy to the LORD.
 27:31: And if a man will at all redeem ought of his tithes, he shall add thereto the fifth part of it.
 27:32: And concerning the tithe of the herd, or of the flock, even of whatsoever passes under the rod, the tenth shall be holy to the LORD.
-27:33: HE shall not search whether it be good or bad, neither shall HE change it: and if HE change it at all, then both it and the change of it shall be holy; it shall not be redeemed.
+27:33: He shall not search whether it be good or bad, neither shall he change it: and if he change it at all, then both it and the change of it shall be holy; it shall not be redeemed.
 27:34: These are the commandments, which the LORD commanded Moses for the children of Israel in mount Sinai.
 NUMBERS
 1:1: And the LORD spoke to Moses in the wilderness of Sinai, in the tabernacle of the congregation, on the first day of the second month, in the second year after they were come out of the land of Egypt, saying,
@@ -4060,7 +4060,7 @@ NUMBERS
 11:31: And there went forth a wind from the LORD, and brought quails from the sea, and let them fall by the camp, as it were a day’s journey on this side, and as it were a day’s journey on the other side, round about the camp, and as it were two cubits high upon the face of the earth.
 11:32: And the people stood up all that day, and all that night, and all the next day, and they gathered the quails: he that gathered least gathered ten homers: and they spread them all abroad for themselves round about the camp.
 11:33: And while the flesh was yet between their teeth, before it was chewed, the wrath of the LORD was kindled against the people, and the LORD struck the people with a very great plague.
-11:34: And HE called the name of that place Kibrothhattaavah: because there they buried the people that lusted.
+11:34: And he called the name of that place Kibrothhattaavah: because there they buried the people that lusted.
 11:35: And the people journeyed from Kibrothhattaavah to Hazeroth; and abode at Hazeroth.
 12:1: And Miriam and Aaron spoke against Moses because of the Ethiopian woman whom he had married: for he had married an Ethiopian woman.
 12:2: And they said, Has the LORD indeed spoken only by Moses? has he not spoken also by us? And the LORD heard it.
@@ -4227,7 +4227,7 @@ NUMBERS
 16:28: And Moses said, Hereby you shall know that the LORD has sent me to do all these works; for I have not done them of mine own mind.
 16:29: If these men die the common death of all men, or if they be visited after the visitation of all men; then the LORD has not sent me.
 16:30: But if the LORD make a new thing, and the earth open her mouth, and swallow them up, with all that appertain to them, and they go down quick into the pit; then you shall understand that these men have provoked the LORD.
-16:31: And it happened, as HE had made an end of speaking all these words, that the ground clung asunder that was under them:
+16:31: And it happened, as he had made an end of speaking all these words, that the ground clung asunder that was under them:
 16:32: And the earth opened her mouth, and swallowed them up, and their houses, and all the men that appertained to Korah, and all their goods.
 16:33: They, and all that appertained to them, went down alive into the pit, and the earth closed upon them: and they perished from among the congregation.
 16:34: And all Israel that were round about them fled at the cry of them: for they said, Lest the earth swallow us up also.
@@ -4427,7 +4427,7 @@ NUMBERS
 23:6: And he returned to him, and, look, he stood by his burnt sacrifice, he, and all the princes of Moab.
 23:7: And he took up his parable, and said, Balak the king of Moab has brought me from Aram, out of the mountains of the east, saying, Come, curse me Jacob, and come, defy Israel.
 23:8: How shall I curse, whom GOD has not cursed? or how shall I defy, whom the LORD has not defied?
-23:9: For from the top of the rocks I see HIM, and from the hills I look HIM: look, the people shall dwell alone, and shall not be reckoned among the nations.
+23:9: For from the top of the rocks I see him, and from the hills I look him: look, the people shall dwell alone, and shall not be reckoned among the nations.
 23:10: Who can count the dust of Jacob, and the number of the fourth part of Israel? Let me die the death of the righteous, and let my last end be like his!
 23:11: And Balak said to Balaam, What have you done to me? I took you to curse mine enemies, and, look, you have blessed them altogether.
 23:12: And he answered and said, Must I not take heed to speak that which the LORD has put in my mouth?
@@ -5020,7 +5020,7 @@ DEUTERONOMY
 4:10: Specially the day that you stood before the LORD your GOD in Horeb, when the LORD said to me, Gather me the people together, and I will make them hear my words, that they may learn to fear me all the days that they shall live upon the earth, and that they may teach their children.
 4:11: And you came near and stood under the mountain; and the mountain burned with fire to the midst of heaven, with darkness, clouds, and thick darkness.
 4:12: And the LORD spoke to you out of the midst of the fire: you heard the voice of the words, but saw no similitude; only you heard a voice.
-4:13: And HE declared to you HIS covenant, which HE commanded you to perform, even ten commandments; and HE wrote them upon two tables of stone.
+4:13: And he declared to you his covenant, which he commanded you to perform, even ten commandments; and he wrote them upon two tables of stone.
 4:14: And the LORD commanded me at that time to teach you statutes and judgments, that you might do them in the land where you go over to possess it.
 4:15: Take you therefore good heed to yourselves; for you saw no manner of similitude on the day that the LORD spoke to you in Horeb out of the midst of the fire:
 4:16: Lest you corrupt yourselves, and make you a graven image, the similitude of any figure, the likeness of male or female,
@@ -5047,7 +5047,7 @@ DEUTERONOMY
 4:37: And because he loved your fathers, therefore he chose their seed after them, and brought you out in his sight with his mighty power out of Egypt;
 4:38: To drive out nations from before you greater and mightier than you are, to bring you in, to give you their land for an inheritance, as it is this day.
 4:39: Know therefore this day, and consider it in yours heart, that the LORD HE is GOD in heaven above, and upon the earth beneath: there is none else.
-4:40: You shall keep therefore HIS statutes, and HIS commandments, which I command you this day, that it may go well with you, and with your children after you, and that you may prolong your days upon the earth, which the LORD your GOD gives you, for ever.
+4:40: You shall keep therefore his statutes, and his commandments, which I command you this day, that it may go well with you, and with your children after you, and that you may prolong your days upon the earth, which the LORD your GOD gives you, for ever.
 4:41: Then Moses severed three cities on this side Jordan toward the sunrising;
 4:42: That the slayer might flee there, which should kill his neighbour unawares, and hated him not in times past; and that fleeing to one of these cities he might live:
 4:43: Namely, Bezer in the wilderness, in the plain country, of the Reubenites; and Ramoth in Gilead, of the Gadites; and Golan in Bashan, of the Manassites.
@@ -5117,7 +5117,7 @@ DEUTERONOMY
 6:25: And it shall be our righteousness, if we observe to do all these commandments before the LORD our GOD, as HE has commanded us.
 7:1: When the LORD your GOD shall bring you into the land where you go to possess it, and has cast out many nations before you, the Hittites, and the Girgashites, and the Amorites, and the Canaanites, and the Perizzites, and the Hivites, and the Jebusites, seven nations greater and mightier than you;
 7:2: And when the LORD your GOD shall deliver them before you; you shall smite them, and utterly destroy them; you shall make no covenant with them, nor shew mercy to them:
-7:3: Neither shall you make marriages with them; your daughter you shall not give to HIS son, nor his daughter shall you take to your son.
+7:3: Neither shall you make marriages with them; your daughter you shall not give to his son, nor his daughter shall you take to your son.
 7:4: For they will turn away your son from following me, that they may serve other gods: so will the anger of the LORD be kindled against you, and destroy you suddenly.
 7:5: But thus shall you deal with them; you shall destroy their altars, and break down their images, and cut down their groves, and burn their graven images with fire.
 7:6: For you are an holy people to the LORD your GOD: the LORD your GOD has chosen you to be a special people to HIMSELF, above all people that are upon the face of the earth.
@@ -5127,7 +5127,7 @@ DEUTERONOMY
 7:10: And repays them that hate him to their face, to destroy them: he will not be slack to him that hates him, he will repay him to his face.
 7:11: You shall therefore keep the commandments, and the statutes, and the judgments, which I command you this day, to do them.
 7:12: Therefore it shall come to pass, if you listen to these judgments, and keep, and do them, that the LORD your GOD shall keep to you the covenant and the mercy which HE swore to your fathers:
-7:13: And HE will love you, and bless you, and multiply you: HE will also bless the fruit of your womb, and the fruit of your land, your corn, and your wine, and yours oil, the increase of your kine, and the flocks of your sheep, in the land which HE swore to your fathers to give you.
+7:13: And he will love you, and bless you, and multiply you: he will also bless the fruit of your womb, and the fruit of your land, your corn, and your wine, and yours oil, the increase of your kine, and the flocks of your sheep, in the land which he swore to your fathers to give you.
 7:14: You shall be blessed above all people: there shall not be male or female barren among you, or among your cattle.
 7:15: And the LORD will take away from you all sickness, and will put none of the evil diseases of Egypt, which you know, upon you; but will lay them upon all them that hate you.
 7:16: And you shall consume all the people which the LORD your GOD shall deliver you; yours eye shall have no pity upon them: neither shall you serve their gods; for that will be a snare to you.
@@ -5138,7 +5138,7 @@ DEUTERONOMY
 7:21: You shall not be affrighted at them: for the LORD your GOD is among you, a mighty GOD and terrible.
 7:22: And the LORD your GOD will put out those nations before you by little and little: you may not consume them at once, lest the beasts of the field increase upon you.
 7:23: But the LORD your GOD shall deliver them to you, and shall destroy them with a mighty destruction, until they be destroyed.
-7:24: And HE shall deliver their kings into yours hand, and you shall destroy their name from under heaven: there shall no man be able to stand before you, until you have destroyed them.
+7:24: And he shall deliver their kings into yours hand, and you shall destroy their name from under heaven: there shall no man be able to stand before you, until you have destroyed them.
 7:25: The graven images of their gods shall you burn with fire: you shall not desire the silver or gold that is on them, nor take it to you, lest you be snared therein: for it is an abomination to the LORD your GOD.
 7:26: Neither shall you bring an abomination into yours house, lest you be a cursed thing like it: but you shall utterly detest it, and you shall utterly abhor it; for it is a cursed thing.
 8:1: All the commandments which I command you this day shall you observe to do, that you may live, and multiply, and go in and possess the land which the LORD swore to your fathers.
@@ -5207,7 +5207,7 @@ DEUTERONOMY
 10:15: Only the LORD had a delight in your fathers to love them, and HE chose their seed after them, even you above all people, as it is this day.
 10:16: Circumcise therefore the foreskin of your heart, and be no more stiffnecked.
 10:17: For the LORD your GOD is GOD of gods, and LORD of lords, a great GOD, a mighty, and a terrible, which regards not persons, nor takes reward:
-10:18: HE does execute the judgment of the fatherless and widow, and loves the stranger, in giving him food and clothing.
+10:18: He does execute the judgment of the fatherless and widow, and loves the stranger, in giving him food and clothing.
 10:19: Love you therefore the stranger: for you were strangers in the land of Egypt.
 10:20: You shall fear the LORD your GOD; HIM shall you serve, and to HIM shall you cleave, and swear by HIS name.
 10:21: He is your praise, and he is your GOD, that has done for you these great and terrible things, which yours eyes have seen.
@@ -5225,7 +5225,7 @@ DEUTERONOMY
 11:11: But the land, where you go to possess it, is a land of hills and valleys, and drinks water of the rain of heaven:
 11:12: A land which the LORD your GOD cares for: the eyes of the LORD your GOD are always upon it, from the beginning of the year even to the end of the year.
 11:13: And it shall come to pass, if you shall listen diligently to my commandments which I command you this day, to love the LORD your GOD, and to serve HIM with all your heart and with all your soul,
-11:14: That I will give you the rain of your land in HIS due season, the first rain and the latter rain, that you may gather in your corn, and your wine, and yours oil.
+11:14: That I will give you the rain of your land in his due season, the first rain and the latter rain, that you may gather in your corn, and your wine, and yours oil.
 11:15: And I will send grass in your fields for your cattle, that you may eat and be full.
 11:16: Take heed to yourselves, that your heart be not deceived, and you turn aside, and serve other gods, and worship them;
 11:17: And then the LORD’s wrath be kindled against you, and HE shut up the heaven, that there be no rain, and that the land yield not her fruit; and lest you perish quickly from off the good land which the LORD gives you.
@@ -5413,7 +5413,7 @@ DEUTERONOMY
 19:1: When the LORD your GOD has cut off the nations, whose land the LORD your GOD gives you, and you succeed them, and dwell in their cities, and in their houses;
 19:2: You shall separate three cities for you in the midst of your land, which the LORD your GOD gives you to possess it.
 19:3: You shall prepare you a way, and divide the coasts of your land, which the LORD your GOD gives you to inherit, into three parts, that every slayer may flee there.
-19:4: And this is the case of the slayer, which shall flee there, that HE may live: Whoever kills his neighbour ignorantly, whom he hated not in time past;
+19:4: And this is the case of the slayer, which shall flee there, that he may live: Whoever kills his neighbour ignorantly, whom he hated not in time past;
 19:5: As when a man goes into the wood with his neighbour to hew wood, and his hand fetches a stroke with the axe to cut down the tree, and the head slips from the helve, and lights upon his neighbour, that he die; he shall flee to one of those cities, and live:
 19:6: Lest the avenger of the blood pursue the slayer, while his heart is hot, and overtake him, because the way is long, and slay him; whereas he was not worthy of death, inasmuch as he hated him not in time past.
 19:7: Therefore I command you, saying, You shall separate three cities for you.
@@ -5427,7 +5427,7 @@ DEUTERONOMY
 19:15: One witness shall not rise up against a man for any iniquity, or for any sin, in any sin that he sins: at the mouth of two witnesses, or at the mouth of three witnesses, shall the matter be established.
 19:16: If a false witness rise up against any man to testify against him that which is wrong;
 19:17: Then both the men, between whom the controversy is, shall stand before the LORD, before the priests and the judges, which shall be in those days;
-19:18: And the judges shall make diligent inquisition: and, look, if the witness be a false witness, and has testified falsely against HIS brother;
+19:18: And the judges shall make diligent inquisition: and, look, if the witness be a false witness, and has testified falsely against his brother;
 19:19: Then shall you do to him, as he had thought to have done to his brother: so shall you put the evil away from among you.
 19:20: And those which remain shall hear, and fear, and shall henceforth commit no more any such evil among you.
 19:21: And yours eye shall not pity; but life shall go for life, eye for eye, tooth for tooth, hand for hand, foot for foot.
@@ -5518,7 +5518,7 @@ DEUTERONOMY
 23:12: You shall have a place also without the camp, where you shall go forth abroad:
 23:13: And you shall have a paddle upon your weapon; and it shall be, when you will ease yourself abroad, you shall dig therewith, and shall turn back and cover that which comes from you:
 23:14: For the LORD your GOD walks in the midst of your camp, to deliver you, and to give up yours enemies before you; therefore shall your camp be holy: that HE see no unclean thing in you, and turn away from you.
-23:15: You shall not deliver to HIS master the servant which is escaped from his master to you:
+23:15: You shall not deliver to his master the servant which is escaped from his master to you:
 23:16: He shall dwell with you, even among you, in that place which he shall choose in one of your gates, where it likes him best: you shall not oppress him.
 23:17: There shall be no whore of the daughters of Israel, nor a sodomite of the sons of Israel.
 23:18: You shall not bring the hire of a whore, or the price of a dog, into the house of the LORD your GOD for any vow: for even both these are abomination to the LORD your GOD.
@@ -5674,7 +5674,7 @@ DEUTERONOMY
 28:57: And toward her young one that comes out from between her feet, and toward her children which she shall bear: for she shall eat them for want of all things secretly in the siege and straitness, with which yours enemy shall distress you in your gates.
 28:58: If you will not observe to do all the words of this law that are written in this book, that you may fear this glorious and fearful name, THE LORD YOUR GOD;
 28:59: Then the LORD will make your plagues wonderful, and the plagues of your seed, even great plagues, and of long continuance, and sore sicknesses, and of long continuance.
-28:60: Moreover HE will bring upon you all the diseases of Egypt, which you were afraid of; and they shall cleave to you.
+28:60: Moreover he will bring upon you all the diseases of Egypt, which you were afraid of; and they shall cleave to you.
 28:61: Also every sickness, and every plague, which is not written in the book of this law, them will the LORD bring upon you, until you be destroyed.
 28:62: And you shall be left few in number, whereas you were as the stars of heaven for multitude; because you would not obey the voice of the LORD your GOD.
 28:63: And it shall come to pass, that as the LORD rejoiced over you to do you good, and to multiply you; so the LORD will rejoice over you to destroy you, and to bring you to nought; and you shall be plucked from off the land where you go to possess it.
@@ -5695,7 +5695,7 @@ DEUTERONOMY
 29:10: You stand this day all of you before the LORD your GOD; your captains of your tribes, your elders, and your officers, with all the men of Israel,
 29:11: Your little ones, your wives, and your stranger that is in your camp, from the hewer of your wood to the drawer of your water:
 29:12: That you should enter into covenant with the LORD your GOD, and into HIS oath, which the LORD your GOD makes with you this day:
-29:13: That HE may establish you to day for a people to HIMSELF, and that HE may be to you a GOD, as HE has said to you, and as he has sworn to your fathers, to Abraham, to Isaac, and to Jacob.
+29:13: That he may establish you to day for a people to himself, and that he may be to you a GOD, as he has said to you, and as he has sworn to your fathers, to Abraham, to Isaac, and to Jacob.
 29:14: Neither with you only do I make this covenant and this oath;
 29:15: But with him that stands here with us this day before the LORD our GOD, and also with him that is not here with us this day:
 29:16: (For you know how we have lived in the land of Egypt; and how we came through the nations which you passed by;
@@ -7347,7 +7347,7 @@ FIRST SAMUEL
 6:6: Therefore then do you harden your hearts, as the Egyptians and Pharaoh hardened their hearts? when he had worked wonderfully among them, did they not let the people go, and they departed?
 6:7: Now therefore make a new cart, and take two milch kine, on which there has come no yoke, and tie the kine to the cart, and bring their calves home from them:
 6:8: And take the ark of the LORD, and lay it upon the cart; and put the jewels of gold, which you return HIM for a trespass offering, in a coffer by the side of it; and send it away, that it may go.
-6:9: And see, if it goes up by the way of HIS own coast to Bethshemesh, then he has done us this great evil: but if not, then we shall know that it is not his hand that struck us; it was a chance that happened to us.
+6:9: And see, if it goes up by the way of his own coast to Bethshemesh, then he has done us this great evil: but if not, then we shall know that it is not his hand that struck us; it was a chance that happened to us.
 6:10: And the men did so; and took two milch kine, and tied them to the cart, and shut up their calves at home:
 6:11: And they laid the ark of the LORD upon the cart, and the coffer with the mice of gold and the images of their emerods.
 6:12: And the kine took the straight way to the way of Bethshemesh, and went along the highway, lowing as they went, and turned not aside to the right hand or to the left; and the lords of the Philistines went after them to the border of Bethshemesh.
@@ -8633,7 +8633,7 @@ SECOND SAMUEL
 22:20: HE brought me forth also into a large place: HE delivered me, because HE delighted in me.
 22:21: The LORD rewarded me according to my righteousness: according to the cleanness of my hands has HE recompensed me.
 22:22: For I have kept the ways of the LORD, and have not wickedly departed from my GOD.
-22:23: For all HIS judgments were before me: and as for HIS statutes, I did not depart from them.
+22:23: For all his judgments were before me: and as for his statutes, I did not depart from them.
 22:24: I was also upright before him, and have kept myself from mine iniquity.
 22:25: Therefore the LORD has recompensed me according to my righteousness; according to my cleanness in HIS eye sight.
 22:26: With the merciful you will shew yourself merciful, and with the upright man you will shew yourself upright.
@@ -8644,8 +8644,8 @@ SECOND SAMUEL
 22:31: As for GOD, HIS way is perfect; the WORD[JESUS] of the LORD is tried: HE is a buckler to all them that trust in him.
 22:32: For who is GOD, save the LORD? and who is a rock, save our GOD?
 22:33: GOD is my strength and power: and HE makes my way perfect.
-22:34: HE makes my feet like hinds’ feet: and sets me upon my high places.
-22:35: HE teaches my hands to war; so that a bow of steel is broken by mine arms.
+22:34: He makes my feet like hinds’ feet: and sets me upon my high places.
+22:35: He teaches my hands to war; so that a bow of steel is broken by mine arms.
 22:36: You have also given me the shield of your salvation: and your gentleness has made me great.
 22:37: You have enlarged my steps under me; so that my feet did not slip.
 22:38: I have pursued mine enemies, and destroyed them; and turned not again until I had consumed them.
@@ -9052,7 +9052,7 @@ SECOND SAMUEL
 8:55: And he stood, and blessed all the congregation of Israel with a loud voice, saying,
 8:56: Blessed be the LORD, that has given rest to HIS people Israel, according to all that he promised: there has not failed one WORD[JESUS] of all his good promise, which he promised by the hand of Moses his servant.
 8:57: The LORD our GOD be with us, as HE was with our fathers: let HIM not leave us, nor forsake us:
-8:58: That HE may incline our hearts to him, to walk in all HIS ways, and to keep HIS commandments, and HIS statutes, and HIS judgments, which HE commanded our fathers.
+8:58: That he may incline our hearts to him, to walk in all his ways, and to keep his commandments, and his statutes, and his judgments, which he commanded our fathers.
 8:59: And let these my words, with which I have made supplication before the LORD, be near to the LORD our GOD day and night, that HE maintain the cause of HIS servant, and the cause of his people Israel at all times, as the matter shall require:
 8:60: That all the people of the earth may know that the LORD is GOD, and that there is none else.
 8:61: Let your heart therefore be perfect with the LORD our GOD, to walk in HIS statutes, and to keep HIS commandments, as at this day.
@@ -9211,12 +9211,12 @@ SECOND SAMUEL
 13:15: Then he said to him, Come home with me, and eat bread.
 13:16: And he said, I may not return with you, nor go in with you: neither will I eat bread nor drink water with you in this place:
 13:17: For it was said to me by the WORD[JESUS] of the LORD, You shall eat no bread nor drink water there, nor turn again to go by the way that you camest.
-13:18: HE said to him, I am a prophet also as you are; and an angel spoke to me by the WORD[JESUS] of the LORD, saying, Bring him back with you into yours house, that he may eat bread and drink water. But he lied to him.
+13:18: He said to him, I am a prophet also as you are; and an angel spoke to me by the WORD[JESUS] of the LORD, saying, Bring him back with you into yours house, that he may eat bread and drink water. But he lied to him.
 13:19: So he went back with him, and did eat bread in his house, and drank water.
 13:20: And it happened, as they sat at the table, that the WORD[JESUS] of the LORD came to the prophet that brought him back:
 13:21: And he cried to the man of GOD that came from Judah, saying, Thus says the LORD, Since as you have disobeyed the mouth of the LORD, and have not kept the commandment which the LORD your GOD commanded you,
 13:22: But camest back, and have eaten bread and drunk water in the place, of the which the LORD did say to you, Eat no bread, and drink no water; your carcase shall not come to the sepulchre of your fathers.
-13:23: And it happened, after HE had eaten bread, and after HE had drunk, that HE saddled for him the ass, to wit, for the prophet whom he had brought back.
+13:23: And it happened, after he had eaten bread, and after he had drunk, that he saddled for him the ass, to wit, for the prophet whom he had brought back.
 13:24: And when he was gone, a lion met him by the way, and slew him: and his carcase was cast in the way, and the ass stood by it, the lion also stood by the carcase.
 13:25: And, look, men passed by, and saw the carcase cast in the way, and the lion standing by the carcase: and they came and told it in the city where the old prophet lived.
 13:26: And when the prophet that brought him back from the way heard of it, he said, It is the man of GOD, who was disobedient to the WORD[JESUS] of the LORD: therefore the LORD has delivered him to the lion, which has torn him, and slain him, according to the WORD[JESUS] of the LORD, which HE spoke to him.
@@ -10008,7 +10008,7 @@ SECOND SAMUEL
 17:12: For they served idols, of which the LORD had said to them, You shall not do this thing.
 17:13: Yet the LORD testified against Israel, and against Judah, by all the prophets, and by all the seers, saying, Turn you from your evil ways, and keep my commandments and my statutes, according to all the law which I commanded your fathers, and which I sent to you by my servants the prophets.
 17:14: Notwithstanding they would not hear, but hardened their necks, like to the neck of their fathers, that did not believe in the LORD their GOD.
-17:15: And they rejected HIS statutes, and HIS covenant that HE made with their fathers, and HIS testimonies which HE testified against them; and they followed vanity, and became vain, and went after the heathen that were round about them, concerning whom the LORD had charged them, that they should not do like them.
+17:15: And they rejected his statutes, and his covenant that he made with their fathers, and his testimonies which he testified against them; and they followed vanity, and became vain, and went after the heathen that were round about them, concerning whom the LORD had charged them, that they should not do like them.
 17:16: And they left all the commandments of the LORD their GOD, and made them molten images, even two calves, and made a grove, and worshipped all the host of heaven, and served Baal.
 17:17: And they caused their sons and their daughters to pass through the fire, and used divination and enchantments, and sold themselves to do evil in the sight of the LORD, to provoke HIM to anger.
 17:18: Therefore the LORD was very angry with Israel, and removed them out of his sight: there was none left but the tribe of Judah only.
@@ -10858,10 +10858,10 @@ SECOND SAMUEL
 16:24: Declare his glory among the heathen; his marvellous works among all nations.
 16:25: For great is the LORD, and greatly to be praised: HE also is to be feared above all gods.
 16:26: For all the gods of the people are idols: but the LORD made the heavens.
-16:27: Glory and honour are in HIS presence; strength and gladness are in HIS place.
+16:27: Glory and honour are in his presence; strength and gladness are in his place.
 16:28: Give to the LORD, you kindreds of the people, give to the LORD glory and strength.
 16:29: Give to the LORD the glory due to HIS name: bring an offering, and come before HIM: worship the LORD in the beauty of holiness.
-16:30: Fear before HIM, all the earth: the world also shall be stable, that it be not moved.
+16:30: Fear before him, all the earth: the world also shall be stable, that it be not moved.
 16:31: Let the heavens be glad, and let the earth rejoice: and let men say among the nations, The LORD reigns.
 16:32: Let the sea roar, and the fulness of it: let the fields rejoice, and all that is therein.
 16:33: Then shall the trees of the wood sing out at the presence of the LORD, because HE comes to judge the earth.
@@ -13233,7 +13233,7 @@ JOB
 15:11: Are the consolations of GOD small with you? is there any secret thing with you?
 15:12: Why does yours heart carry you away? and what do your eyes wink at,
 15:13: That you turnest your spirit against GOD, and lettest such words go out of your mouth?
-15:14: What is man, that HE should be clean? and he which is born of a woman, that he should be righteous?
+15:14: What is man, that he should be clean? and he which is born of a woman, that he should be righteous?
 15:15: Look, he puts no trust in his saints; yes, the heavens are not clean in his sight.
 15:16: How much more abominable and filthy is man, which drinks iniquity like water?
 15:17: I will shew you, hear me; and that which I have seen I will declare;
@@ -13391,8 +13391,8 @@ JOB
 21:17: How oft is the candle of the wicked put out! and how oft comes their destruction upon them! GOD distributes sorrows in HIS anger.
 21:18: They are as stubble before the wind, and as chaff that the storm carries away.
 21:19: GOD lays up HIS iniquity for HIS children: HE rewards him, and HE shall know it.
-21:20: HIS eyes shall see HIS destruction, and HE shall drink of the wrath of the Almighty.
-21:21: For what pleasure has HE in HIS house after him, when the number of HIS months is cut off in the midst?
+21:20: His eyes shall see his destruction, and he shall drink of the wrath of the Almighty.
+21:21: For what pleasure has he in his house after him, when the number of his months is cut off in the midst?
 21:22: Shall any teach GOD knowledge? seeing HE judges those that are high.
 21:23: One dies in his full strength, being wholly at ease and quiet.
 21:24: His breasts are full of milk, and his bones are moistened with marrow.
@@ -14250,7 +14250,7 @@ PSALMS
 22:26: The meek shall eat and be satisfied: they shall praise the LORD that seek HIM: your heart shall live for ever.
 22:27: All the ends of the world shall remember and turn to the LORD: and all the kindreds of the nations shall worship before you.
 22:28: For the kingdom is the LORD’s: and HE is the governor among the nations.
-22:29: All they that be fat upon earth shall eat and worship: all they that go down to the dust shall bow before HIM: and none can keep alive HIS own soul.
+22:29: All they that be fat upon earth shall eat and worship: all they that go down to the dust shall bow before HIM: and none can keep alive his own soul.
 22:30: A seed shall serve him; it shall be accounted to the LORD for a generation.
 22:31: They shall come, and shall declare his righteousness to a people that shall be born, that he has done this.
 23:1: The LORD is my shepherd[JESUS]; I shall not want.
@@ -16479,7 +16479,7 @@ PROVERBS
 3:3: Let not mercy and truth forsake you: bind them about your neck; write them upon the table of yours heart:
 3:4: So shall you find favour and good understanding in the sight of GOD and man.
 3:5: Trust in the LORD with all yours heart; and lean not to yours own understanding.
-3:6: In all your ways acknowledge HIM, and HE shall direct your paths.
+3:6: In all your ways acknowledge him, and he shall direct your paths.
 3:7: Be not wise in yours own eyes: fear the LORD, and depart from evil.
 3:8: It shall be health to your navel, and marrow to your bones.
 3:9: Honour the LORD with your substance, and with the firstfruits of all yours increase:
@@ -16493,7 +16493,7 @@ PROVERBS
 3:17: Her ways are ways of pleasantness, and all her paths are peace.
 3:18: She is a tree of life to them that lay hold upon her: and happy is every one that retains her.
 3:19: The LORD by wisdom has founded the earth; by understanding has HE established the heavens.
-3:20: By HIS knowledge the depths are broken up, and the clouds drop down the dew.
+3:20: By his knowledge the depths are broken up, and the clouds drop down the dew.
 3:21: My son, let not them depart from yours eyes: keep sound wisdom and discretion:
 3:22: So shall they be life to your soul, and grace to your neck.
 3:23: Then shall you walk in your way safely, and your foot shall not stumble.
@@ -17220,7 +17220,7 @@ PROVERBS
 28:3: A poor man that oppresses the poor is like a sweeping rain which leaves no food.
 28:4: They that forsake the law praise the wicked: but such as keep the law contend with them.
 28:5: Evil men understand not judgment: but they that seek the LORD understand all things.
-28:6: Better is the poor that walks in HIS uprightness, than he that is perverse in his ways, though he be rich.
+28:6: Better is the poor that walks in his uprightness, than he that is perverse in his ways, though he be rich.
 28:7: Whoever keeps the law is a wise son: but he that is a companion of riotous men shames his father.
 28:8: He that by usury and unjust gain increases his substance, he shall gather it for him that will pity the poor.
 28:9: He that turns away his ear from hearing the law, even his prayer shall be abomination.
@@ -17275,7 +17275,7 @@ PROVERBS
 30:3: I neither learned wisdom, nor have the knowledge of the holy.
 30:4: Who has ascended up into heaven, or descended? who has gathered the wind in his fists? who has bound the waters in a garment? who has established all the ends of the earth? what is his name, and what is his son’s name, if you can tell?
 30:5: Every WORD[JESUS] of GOD is pure: HE is a shield to them that put their trust in him.
-30:6: Add you not to HIS words, lest HE reprove you, and you be found a liar.
+30:6: Add you not to his words, lest he reprove you, and you be found a liar.
 30:7: Two things have I required of you; deny me them not before I die:
 30:8: Remove far from me vanity and lies: give me neither poverty nor riches; feed me with food convenient for me:
 30:9: Lest I be full, and deny you, and say, Who is the LORD? or lest I be poor, and steal, and take the name of my GOD in vain.
@@ -17937,7 +17937,7 @@ ISAIAH
 13:7: Therefore shall all hands be faint, and every man’s heart shall melt:
 13:8: And they shall be afraid: pangs and sorrows shall take hold of them; they shall be in pain as a woman that travails: they shall be amazed one at another; their faces shall be as flames.
 13:9: Look, the day of the LORD comes, cruel both with wrath and fierce anger, to lay the land desolate: and HE shall destroy the sinners of it out of it.
-13:10: For the stars of heaven and the constellations of it shall not give their light: the sun shall be darkened in HIS going forth, and the moon shall not cause her light to shine.
+13:10: For the stars of heaven and the constellations of it shall not give their light: the sun shall be darkened in his going forth, and the moon shall not cause her light to shine.
 13:11: And I will punish the world for their evil, and the wicked for their iniquity; and I will cause the arrogancy of the proud to cease, and will lay low the haughtiness of the terrible.
 13:12: I will make a man more precious than fine gold; even a man than the golden wedge of Ophir.
 13:13: Therefore I will shake the heavens, and the earth shall remove out of her place, in the wrath of the LORD of hosts, and in the day of HIS fierce anger.
@@ -18018,7 +18018,7 @@ ISAIAH
 17:11: In the day shall you make your plant to grow, and in the morning shall you make your seed to flourish: but the harvest shall be a heap in the day of grief and of desperate sorrow.
 17:12: Woe to the multitude of many people, which make a noise like the noise of the seas; and to the rushing of nations, that make a rushing like the rushing of mighty waters!
 17:13: The nations shall rush like the rushing of many waters: but GOD shall rebuke them, and they shall flee far off, and shall be chased as the chaff of the mountains before the wind, and like a rolling thing before the whirlwind.
-17:14: And look at eveningtide trouble; and before the morning HE is not. This is the portion of them that spoil us, and the lot of them that rob us.
+17:14: And look at eveningtide trouble; and before the morning he is not. This is the portion of them that spoil us, and the lot of them that rob us.
 18:1: Woe to the land shadowing with wings, which is beyond the rivers of Ethiopia:
 18:2: That sends ambassadors by the sea, even in vessels of bulrushes upon the waters, saying, Go, you swift messengers, to a nation scattered and peeled, to a people terrible from their beginning hitherto; a nation meted out and trodden down, whose land the rivers have spoiled!
 18:3: All you inhabitants of the world, and dwellers on the earth, see you, when he lifts up an ensign on the mountains; and when he blows a trumpet, hear you.
@@ -18147,7 +18147,7 @@ ISAIAH
 25:5: You shall bring down the noise of strangers, as the heat in a dry place; even the heat with the shadow of a cloud: the branch of the terrible ones shall be brought low.
 25:6: And in this mountain shall the LORD of hosts make to all people a feast of fat things, a feast of wines on the lees, of fat things full of marrow, of wines on the lees well refined.
 25:7: And HE will destroy in this mountain the face of the covering cast over all people, and the vail that is spread over all nations.
-25:8: HE will swallow up death in victory; and the LORD GOD will wipe away tears from off all faces; and the rebuke of HIS people shall HE take away from off all the earth: for the LORD has spoken it.
+25:8: He will swallow up death in victory; and the LORD GOD will wipe away tears from off all faces; and the rebuke of HIS people shall HE take away from off all the earth: for the LORD has spoken it.
 25:9: And it shall be said in that day, Look, this is our GOD; we have waited for HIM, and HE will save us: this is the LORD; we have waited for HIM, we will be glad and rejoice in HIS salvation.
 25:10: For in this mountain shall the hand of the LORD rest, and Moab shall be trodden down under him, even as straw is trodden down for the dunghill.
 25:11: And he shall spread forth his hands in the midst of them, as he that swims spreads forth his hands to swim: and he shall bring down their pride together with the spoils of their hands.
@@ -18452,11 +18452,11 @@ ISAIAH
 40:8: The grass withers, the flower fades: but the WORD[JESUS] of our GOD shall stand for ever.
 40:9: O Zion, that bringest good tidings, get you up into the high mountain; O Jerusalem, that bringest good tidings, lift up your voice with strength; lift it up, be not afraid; say to the cities of Judah, Look your GOD!
 40:10: Look, the LORD GOD will come with strong hand, and HIS arm shall rule for HIM: look, HIS reward is with HIM, and HIS work before HIM.
-40:11: HE shall feed HIS flock like a shepherd: he shall gather the lambs with his arm, and carry them in his bosom, and shall gently lead those that are with young.
+40:11: He shall feed his flock like a shepherd: he shall gather the lambs with his arm, and carry them in his bosom, and shall gently lead those that are with young.
 40:12: Who has measured the waters in the hollow of his hand, and meted out heaven with the span, and comprehended the dust of the earth in a measure, and weighed the mountains in scales, and the hills in a balance?
 40:13: Who has directed the Spirit of the LORD, or being HIS counseller has taught HIM?
-40:14: With whom took HE counsel, and who instructed HIM, and taught HIM in the path of judgment, and taught HIM knowledge, and shewed to HIM the way of understanding?
-40:15: Look, the nations are as a drop of a bucket, and are counted as the small dust of the balance: look, HE takes up the isles as a very little thing.
+40:14: With whom took he counsel, and who instructed him, and taught him in the path of judgment, and taught him knowledge, and shewed to him the way of understanding?
+40:15: Look, the nations are as a drop of a bucket, and are counted as the small dust of the balance: look, he takes up the isles as a very little thing.
 40:16: And Lebanon is not sufficient to burn, nor the beasts of it sufficient for a burnt offering.
 40:17: All nations before him are as nothing; and they are counted to him less than nothing, and vanity.
 40:18: To whom then will you liken GOD? or what likeness will you compare to HIM?
@@ -18467,7 +18467,7 @@ ISAIAH
 40:23: That brings the princes to nothing; he makes the judges of the earth as vanity.
 40:24: Yes, they shall not be planted; yes, they shall not be sown: yes, their stock shall not take root in the earth: and he shall also blow upon them, and they shall wither, and the whirlwind shall take them away as stubble.
 40:25: To whom then will you liken me, or shall I be equal? says the Holy One.
-40:26: Lift up your eyes on high, and look who has created these things, that brings out their host by number: HE calls them all by names by the greatness of HIS might, for that HE is strong in power; not one fails.
+40:26: Lift up your eyes on high, and look who has created these things, that brings out their host by number: he calls them all by names by the greatness of his might, for that he is strong in power; not one fails.
 40:27: Why say you, O Jacob, and speak, O Israel, My way is hid from the LORD, and my judgment is passed over from my GOD?
 40:28: Have you not known? have you not heard, that the everlasting GOD, the LORD, the Creator of the ends of the earth, faints not, neither is weary? there is no searching of HIS understanding.
 40:29: He gives power to the faint; and to them that have no might he increases strength.
@@ -18659,7 +18659,7 @@ ISAIAH
 48:21: And they thirsted not when he led them through the deserts: he caused the waters to flow out of the rock for them: he clung the rock also, and the waters gushed out.
 48:22: There is no peace, says the LORD, to the wicked.
 49:1: Listen, O isles, to me; and listen, you people, from far; The LORD has called me from the womb; from the bowels of my mother has HE made mention of my name.
-49:2: And HE has made my mouth like a sharp sword; in the shadow of HIS hand has HE hid me, and made me a polished shaft; in HIS quiver has HE hid me;
+49:2: And he has made my mouth like a sharp sword; in the shadow of his hand has he hid me, and made me a polished shaft; in his quiver has he hid me;
 49:3: And said to me, You are my servant, O Israel, in whom I will be glorified.
 49:4: Then I said, I have laboured in vain, I have spent my strength for nought, and in vain: yet surely my judgment is with the LORD, and my work with my GOD.
 49:5: And now, says the LORD that formed me from the womb to be HIS servant, to bring Jacob again to him, Though Israel be not gathered, yet shall I be glorious in the eyes of the LORD, and my GOD shall be my strength.
@@ -18691,7 +18691,7 @@ ISAIAH
 50:5: The LORD GOD has opened mine ear, and I was not rebellious, neither turned away back.
 50:6: I gave my back to the smiters, and my cheeks to them that plucked off the hair: I hid not my face from shame and spitting.
 50:7: For the LORD GOD will help me; therefore shall I not be confounded: therefore have I set my face like a flint, and I know that I shall not be ashamed.
-50:8: HE is near that justifies me; who will contend with me? let us stand together: who is mine adversary? let him come near to me.
+50:8: He is near that justifies me; who will contend with me? let us stand together: who is mine adversary? let him come near to me.
 50:9: Look, the LORD GOD will help me; who is he that shall condemn me? look, they all shall wax old as a garment; the moth shall eat them up.
 50:10: Who is among you that fears the LORD, that obeys the voice of HIS servant, that walks in darkness, and has no light? let him trust in the name of the LORD, and stay upon his GOD.
 50:11: Look, all you that kindle a fire, that compass yourselves about with sparks: walk in the light of your fire, and in the sparks that you have kindled. This shall you have of mine hand; you shall lie down in sorrow.
@@ -19387,7 +19387,7 @@ JEREMIAH
 17:5: Thus says the LORD; Cursed be the man that trusts in man, and makes flesh his arm, and whose heart departs from the LORD.
 17:6: For he shall be like the heath in the desert, and shall not see when good comes; but shall inhabit the parched places in the wilderness, in a salt land and not inhabited.
 17:7: Blessed is the man that trusts in the LORD, and whose hope the LORD is.
-17:8: For HE shall be as a tree planted by the waters, and that spreads out her roots by the river, and shall not see when heat comes, but her leaf shall be green; and shall not be careful in the year of drought, neither shall cease from yielding fruit.
+17:8: For he shall be as a tree planted by the waters, and that spreads out her roots by the river, and shall not see when heat comes, but her leaf shall be green; and shall not be careful in the year of drought, neither shall cease from yielding fruit.
 17:9: The heart is deceitful above all things, and desperately wicked: who can know it?
 17:10: I the LORD search the heart, I try the reins, even to give every man according to his ways, and according to the fruit of his doings.
 17:11: As the partridge sits on eggs, and hatches them not; so he that gets riches, and not by right, shall leave them in the midst of his days, and at his end shall be a fool.
@@ -19486,7 +19486,7 @@ JEREMIAH
 22:7: And I will prepare destroyers against you, every one with his weapons: and they shall cut down your choice cedars, and cast them into the fire.
 22:8: And many nations shall pass by this city, and they shall say every man to his neighbour, Therefore has the LORD done thus to this great city?
 22:9: Then they shall answer, Because they have forsaken the covenant of the LORD their GOD, and worshipped other gods, and served them.
-22:10: Weep you not for the dead, neither bemoan HIM: but weep sore for him that goes away: for he shall return no more, nor see his native country.
+22:10: Weep you not for the dead, neither bemoan him: but weep sore for him that goes away: for he shall return no more, nor see his native country.
 22:11: For thus says the LORD touching Shallum the son of Josiah king of Judah, which reigned instead of Josiah his father, which went forth out of this place; He shall not return there any more:
 22:12: But he shall die in the place where they have led him captive, and shall see this land no more.
 22:13: Woe to him that builds his house by unrighteousness, and his chambers by wrong; that uses his neighbour’s service without wages, and gives him not for his work;
@@ -19594,7 +19594,7 @@ JEREMIAH
 25:35: And the shepherds shall have no way to flee, nor the principal of the flock to escape.
 25:36: A voice of the cry of the shepherds, and an howling of the principal of the flock, shall be heard: for the LORD has spoiled their pasture.
 25:37: And the peaceable habitations are cut down because of the fierce anger of the LORD.
-25:38: HE has forsaken HIS covert, as the lion: for their land is desolate because of the fierceness of the oppressor, and because of his fierce anger.
+25:38: He has forsaken his covert, as the lion: for their land is desolate because of the fierceness of the oppressor, and because of his fierce anger.
 26:1: In the beginning of the reign of Jehoiakim the son of Josiah king of Judah came this WORD[JESUS] from the LORD, saying,
 26:2: Thus says the LORD; Stand in the court of the LORD’s house, and speak to all the cities of Judah, which come to worship in the LORD’s house, all the words that I command you to speak to them; diminish not a WORD[JESUS]:
 26:3: If so be they will listen, and turn every man from his evil way, that I may repent me of the evil, which I purpose to do to them because of the evil of their doings.
@@ -20083,7 +20083,7 @@ JEREMIAH
 46:13: The WORD[JESUS] that the LORD spoke to Jeremiah the prophet, how Nebuchadrezzar king of Babylon should come and smite the land of Egypt.
 46:14: Declare you in Egypt, and publish in Migdol, and publish in Noph and in Tahpanhes: say you, Stand fast, and prepare you; for the sword shall devour round about you.
 46:15: Why are your valiant men swept away? they stood not, because the LORD did drive them.
-46:16: HE made many to fall, yes, one fell upon another: and they said, Arise, and let us go again to our own people, and to the land of our nativity, from the oppressing sword.
+46:16: He made many to fall, yes, one fell upon another: and they said, Arise, and let us go again to our own people, and to the land of our nativity, from the oppressing sword.
 46:17: They did cry there, Pharaoh king of Egypt is but a noise; he has passed the time appointed.
 46:18: As I live, says the King, whose name is the LORD of hosts, Surely as Tabor is among the mountains, and as Carmel by the sea, so shall he come.
 46:19: O you daughter dwelling in Egypt, furnish yourself to go into captivity: for Noph shall be waste and desolate without an inhabitant.
@@ -20274,7 +20274,7 @@ JEREMIAH
 51:37: And Babylon shall become heaps, a dwellingplace for dragons, an astonishment, and an hissing, without an inhabitant.
 51:38: They shall roar together like lions: they shall yell as lions’ whelps.
 51:39: In their heat I will make their feasts, and I will make them drunken, that they may rejoice, and sleep a perpetual sleep, and not wake, says the LORD.
-51:40: I will bring them down like lambs to the slaughter, like rams with HE goats.
+51:40: I will bring them down like lambs to the slaughter, like rams with he goats.
 51:41: How is Sheshach taken! and how is the praise of the whole earth surprised! how is Babylon become an astonishment among the nations!
 51:42: The sea is come up upon Babylon: she is covered with the multitude of the waves of it.
 51:43: Her cities are a desolation, a dry land, and a wilderness, a land in which no man dwells, neither does any SON OF MAN[JESUS] pass thereby.
@@ -20621,7 +20621,7 @@ EZEKIEL
 7:17: All hands shall be feeble, and all knees shall be weak as water.
 7:18: They shall also gird themselves with sackcloth, and horror shall cover them; and shame shall be upon all faces, and baldness upon all their heads.
 7:19: They shall cast their silver in the streets, and their gold shall be removed: their silver and their gold shall not be able to deliver them in the day of the wrath of the LORD: they shall not satisfy their souls, neither fill their bowels: because it is the stumblingblock of their iniquity.
-7:20: As for the beauty of HIS ornament, HE set it in majesty: but they made the images of their abominations and of their detestable things therein: therefore have I set it far from them.
+7:20: As for the beauty of his ornament, he set it in majesty: but they made the images of their abominations and of their detestable things therein: therefore have I set it far from them.
 7:21: And I will give it into the hands of the strangers for a prey, and to the wicked of the earth for a spoil; and they shall pollute it.
 7:22: My face will I turn also from them, and they shall pollute my secret place: for the robbers shall enter into it, and defile it.
 7:23: Make a chain: for the land is full of bloody crimes, and the city is full of violence.
@@ -21428,7 +21428,7 @@ EZEKIEL
 37:4: Again he said to me, Prophesy upon these bones, and say to them, O you dry bones, hear the WORD[JESUS] of the LORD.
 37:5: Thus says the LORD GOD to these bones; Look, I will cause breath to enter into you, and you shall live:
 37:6: And I will lay sinews upon you, and will bring up flesh upon you, and cover you with skin, and put breath in you, and you shall live; and you shall know that I am the LORD.
-37:7: So I prophesied as I was commanded: and as I prophesied, there was a noise, and look a shaking, and the bones came together, bone to HIS bone.
+37:7: So I prophesied as I was commanded: and as I prophesied, there was a noise, and look a shaking, and the bones came together, bone to his bone.
 37:8: And when I beheld, look, the sinews and the flesh came up upon them, and the skin covered them above: but there was no breath in them.
 37:9: Then said he to me, Prophesy to the wind, prophesy, SON OF MAN[JESUS], and say to the wind, Thus says the LORD GOD; Come from the four winds, O breath, and breathe upon these slain, that they may live.
 37:10: So I prophesied as he commanded me, and the breath came into them, and they lived, and stood up upon their feet, an exceeding great army.
@@ -21923,7 +21923,7 @@ DANIEL
 5:21: And he was driven from the sons of men; and his heart was made like the beasts, and his dwelling was with the wild asses: they fed him with grass like oxen, and his body was wet with the dew of heaven; till he knew that the most high GOD ruled in the kingdom of men, and that he appoints over it whomsoever he will.
 5:22: And you his son, O Belshazzar, have not humbled yours heart, though you knewest all this;
 5:23: But have lifted up yourself against the LORD of heaven; and they have brought the vessels of HIS house before you, and you, and your lords, your wives, and your concubines, have drunk wine in them; and you have praised the gods of silver, and gold, of brass, iron, wood, and stone, which see not, nor hear, nor know: and the GOD in whose hand your breath is, and whose are all your ways, have you not glorified:
-5:24: Then was the part of the hand sent from HIM; and this writing was written.
+5:24: Then was the part of the hand sent from him; and this writing was written.
 5:25: And this is the writing that was written, MENE, MENE, TEKEL, UPHARSIN.
 5:26: This is the interpretation of the thing: MENE; GOD has numbered your kingdom, and finished it.
 5:27: TEKEL; You are weighed in the balances, and are found wanting.
@@ -22195,7 +22195,7 @@ HOSEA
 5:14: For I will be to Ephraim as a lion, and as a young lion to the house of Judah: I, even I, will tear and go away; I will take away, and none shall rescue him.
 5:15: I will go and return to my place, till they acknowledge their offence, and seek my face: in their affliction they will seek me early.
 6:1: Come, and let us return to the LORD: for HE has torn, and HE will heal us; HE has struck, and HE will bind us up.
-6:2: After two days will HE revive us: in the third day HE will raise us up, and we shall live in HIS sight.
+6:2: After two days will he revive us: in the third day he will raise us up, and we shall live in his sight.
 6:3: Then shall we know, if we follow on to know the LORD: his going forth is prepared as the morning; and he shall come to us as the rain, as the latter and former rain to the earth.
 6:4: O Ephraim, what shall I do to you? O Judah, what shall I do to you? for your goodness is as a morning cloud, and as the early dew it goes away.
 6:5: Therefore have I hewed them by the prophets; I have slain them by the words of my mouth: and your judgments are as the light that goes forth.
@@ -22285,7 +22285,7 @@ HOSEA
 12:4: Yes, he had power over the angel, and prevailed: he wept, and made supplication to him: he found him in Bethel, and there he spoke with us;
 12:5: Even the LORD GOD of hosts; the LORD is HIS memorial.
 12:6: Therefore turn you to your GOD: keep mercy and judgment, and wait on your GOD continually.
-12:7: HE is a merchant, the balances of deceit are in HIS hand: HE loves to oppress.
+12:7: He is a merchant, the balances of deceit are in his hand: he loves to oppress.
 12:8: And Ephraim said, Yet I am become rich, I have found me out substance: in all my labours they shall find none iniquity in me that were sin.
 12:9: And I that am the LORD your GOD from the land of Egypt will yet make you to dwell in tabernacles, as in the days of the solemn feast.
 12:10: I have also spoken by the prophets, and I have multiplied visions, and used similitudes, by the ministry of the prophets.
@@ -22352,7 +22352,7 @@ JOEL
 2:11: And the LORD shall utter HIS voice before HIS army: for HIS camp is very great: for HE is strong that executes HIS WORD[JESUS]: for the day of the LORD is great and very terrible; and who can abide it?
 2:12: Therefore also now, says the LORD, turn you even to me with all your heart, and with fasting, and with weeping, and with mourning:
 2:13: And rend your heart, and not your garments, and turn to the LORD your GOD: for HE is gracious and merciful, slow to anger, and of great kindness, and repents him of the evil.
-2:14: Who knows if HE will return and repent, and leave a blessing behind him; even a meat offering and a drink offering to the LORD your GOD?
+2:14: Who knows if he will return and repent, and leave a blessing behind him; even a meat offering and a drink offering to the LORD your GOD?
 2:15: Blow the trumpet in Zion, sanctify a fast, call a solemn assembly:
 2:16: Gather the people, sanctify the congregation, assemble the elders, gather the children, and those that suck the breasts: let the bridegroom go forth of his chamber, and the bride out of her closet.
 2:17: Let the priests, the ministers of the LORD, weep between the porch and the altar, and let them say, Spare your people, O LORD, and give not yours heritage to reproach, that the heathen should rule over them: therefore should they say among the people, Where is their GOD?
@@ -22499,7 +22499,7 @@ AMOS
 7:4: Thus has the LORD GOD shewed to me: and, look, the LORD GOD called to contend by fire, and it devoured the great deep, and did eat up a part.
 7:5: Then said I, O LORD GOD, cease, I beseech you: by whom shall Jacob arise? for he is small.
 7:6: The LORD repented for this: This also shall not be, says the LORD GOD.
-7:7: Thus HE shewed me: and, look, the LORD stood upon a wall made by a plumbline, with a plumbline in HIS hand.
+7:7: Thus he shewed me: and, look, the LORD stood upon a wall made by a plumbline, with a plumbline in his hand.
 7:8: And the LORD said to me, Amos, what see you? And I said, A plumbline. Then said the LORD, Look, I will set a plumbline in the midst of my people Israel: I will not again pass by them any more:
 7:9: And the high places of Isaac shall be desolate, and the sanctuaries of Israel shall be laid waste; and I will rise against the house of Jeroboam with the sword.
 7:10: Then Amaziah the priest of Bethel sent to Jeroboam king of Israel, saying, Amos has conspired against you in the midst of the house of Israel: the land is not able to bear all his words.
@@ -22714,7 +22714,7 @@ MICAH
 7:16: The nations shall see and be confounded at all their might: they shall lay their hand upon their mouth, their ears shall be deaf.
 7:17: They shall lick the dust like a serpent, they shall move out of their holes like worms of the earth: they shall be afraid of the LORD our GOD, and shall fear because of you.
 7:18: Who is a GOD like to you, that pardons iniquity, and passes by the transgression of the remnant of HIS heritage? HE retains not HIS anger for ever, because HE delights in mercy.
-7:19: HE will turn again, HE will have compassion upon us; HE will subdue our iniquities; and you will cast all their sins into the depths of the sea.
+7:19: He will turn again, he will have compassion upon us; he will subdue our iniquities; and you will cast all their sins into the depths of the sea.
 7:20: You will perform the truth to Jacob, and the mercy to Abraham, which you have sworn to our fathers from the days of old.
 NAHUM
 1:1: The burden of Nineveh. The book of the vision of Nahum the Elkoshite.
@@ -22724,7 +22724,7 @@ NAHUM
 1:5: The mountains quake at him, and the hills melt, and the earth is burned at his presence, yes, the world, and all that dwell therein.
 1:6: Who can stand before his indignation? and who can abide in the fierceness of his anger? his fury is poured out like fire, and the rocks are thrown down by him.
 1:7: The LORD is good, a strong hold in the day of trouble; and HE knows them that trust in him.
-1:8: But with an overrunning flood HE will make an utter end of the place of it, and darkness shall pursue HIS enemies.
+1:8: But with an overrunning flood he will make an utter end of the place of it, and darkness shall pursue his enemies.
 1:9: What do you imagine against the LORD? HE will make an utter end: affliction shall not rise up the second time.
 1:10: For while they be folden together as thorns, and while they are drunken as drunkards, they shall be devoured as stubble fully dry.
 1:11: There is one come out of you, that imagines evil against the LORD, a wicked counseller.
@@ -23011,7 +23011,7 @@ ZECHARIAH
 7:10: And oppress not the widow, nor the fatherless, the stranger, nor the poor; and let none of you imagine evil against his brother in your heart.
 7:11: But they refused to listen, and pulled away the shoulder, and stopped their ears, that they should not hear.
 7:12: Yes, they made their hearts as an adamant stone, lest they should hear the law, and the words which the LORD of hosts has sent in HIS spirit by the former prophets: therefore came a great wrath from the LORD of hosts.
-7:13: Therefore it is come to pass, that as HE cried, and they would not hear; so they cried, and I would not hear, says the LORD of hosts:
+7:13: Therefore it is come to pass, that as he cried, and they would not hear; so they cried, and I would not hear, says the LORD of hosts:
 7:14: But I scattered them with a whirlwind among all the nations whom they knew not. Thus the land was desolate after them, that no man passed through nor returned: for they laid the pleasant land desolate.
 8:1: Again the WORD[JESUS] of the LORD of hosts came to me, saying,
 8:2: Thus says the LORD of hosts; I was jealous for Zion with great jealousy, and I was jealous for her with great fury.
