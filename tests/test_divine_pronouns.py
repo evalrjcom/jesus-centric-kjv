@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.9.0"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.0.0"""
 import sys
 from pathlib import Path
 
@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 import divine_pronouns as dp  # noqa: E402
 import jesus_centric_kjv_processor as jk  # noqa: E402
 
-BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo", "Le", "Nu", "Zep", "1Co", "Ro", "Mr", "Re", "1Pe", "2Pe", "Col", "Php", "2Ti")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
+BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo", "Le", "Nu", "Zep", "1Co", "Ro", "Mr", "Re", "1Pe", "2Pe", "Col", "Php", "2Ti", "Jer", "De", "Eze", "Pr", "Job")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
 
 
 @pytest.fixture(scope="module")
@@ -314,3 +314,32 @@ def test_epistles_and_revelation_review(run):
     assert "HIS[JESUS] mouth went a sharp twoedged sword" in t["Re 1:16"]
     assert "HIS[JESUS] divine power" in t["2Pe 1:3"]
     assert "who has made both one" in t["Eph 2:14"]
+
+
+# ---- v2.0.0: Old Testament precision -----------------------------------------------------------------
+def test_he_goats_are_not_a_pronoun(run):
+    t, _ = run
+    assert "like rams with he goats" in t["Jer 51:40"]
+    r = dp.Resolver(set())
+    new, _ = r.verse("Ge 32:14", "Ge", "Two hundred she goats, and twenty he goats, two hundred ewes", False)
+    assert "he goats" in new and "HE" not in new
+
+
+def test_he_bear_long_is_still_a_pronoun_in_luke(run):
+    t, _ = run
+    assert "though HE bear long with them" in t["Lu 18:7"]   # 'bear' must not be read as an animal
+
+
+def test_ot_divine_name_one_verse_back_does_not_decide_alone(run):
+    t, _ = run
+    assert "HE" not in t["Le 23:29"].replace("THE", "")                  # a soul cut off from his people
+    assert "after he had eaten bread" in t["1Ki 13:23"]                   # the old prophet saddled the ass
+    assert "bone to his bone" in t["Eze 37:7"]
+    assert "HE[JESUS]" not in t["Nu 11:34"] and "HE called the name" not in t["Nu 11:34"]
+
+
+def test_psalms_and_job_keep_poetic_chains(run):
+    t, _ = run
+    assert "HE restores my soul: HE leads me in the paths of righteousness for HIS name’s sake" in t["Ps 23:3"]
+    assert "HE weakened my strength in the way; HE shortened my days" in t["Ps 102:23"]
+    assert "his own soul" in t["Ps 22:29"] and "HIS own soul" not in t["Ps 22:29"]
