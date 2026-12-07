@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.4.0"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.5.0"""
 import sys
 from pathlib import Path
 
@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 import divine_pronouns as dp  # noqa: E402
 import jesus_centric_kjv_processor as jk  # noqa: E402
 
-BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo", "Le", "Nu", "Zep", "1Co", "Ro", "Mr", "Re", "1Pe", "2Pe", "Col", "Php", "2Ti", "Jer", "De", "Eze", "Pr", "Job", "Mic", "Mal", "Da", "Zec")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
+BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo", "Le", "Nu", "Zep", "1Co", "Ro", "Mr", "Re", "1Pe", "2Pe", "Col", "Php", "2Ti", "Jer", "De", "Eze", "Pr", "Job", "Mic", "Mal", "Da", "Zec", "Jos", "1Sa", "2Sa", "1Ch", "2Ch")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
 
 
 @pytest.fixture(scope="module")
@@ -385,3 +385,13 @@ def test_pentateuch_review(run):
     assert "HE[JESUS]" not in t["De 32:4"]
     assert "as he is able" in t["De 16:17"] and "which HE has given you" in t["De 16:17"]
 
+
+
+# ---- v2.5.0: historical books review (precision first: most "he" here is a man) -----------------------
+def test_historical_books_review(run):
+    t, _ = run
+    assert "HE is an holy GOD; HE is a jealous GOD" in t["Jos 24:19"]
+    assert "HE raises up the poor" in t["1Sa 2:8"] or "He raises up the poor" in t["1Sa 2:8"]
+    assert "HIS way is perfect" in t["2Sa 22:31"]
+    assert "when he humbled himself" in t["2Ch 12:12"] and "that HE would not destroy" in t["2Ch 12:12"]  # Rehoboam humbles himself
+    assert "For he clung to the LORD" in t["2Ki 18:6"] and "following HIM" in t["2Ki 18:6"]               # Hezekiah clung
