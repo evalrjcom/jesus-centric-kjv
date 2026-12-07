@@ -29,14 +29,14 @@ How a pronoun is resolved (heuristic, tuned for precision):
       exclude = he (not divine)
   * Which resolved referents carry [JESUS]: JESUS_REFERENTS (mark="jesus", default) or all (mark="all").
 
-Version: 1.6.1
+Version: 1.7.0
 """
 import csv
 import io
 import re
 from pathlib import Path
 
-__version__ = "1.6.1"
+__version__ = "1.7.0"
 
 JESUS_MARK = "[JESUS]"
 ACTIONS = ("include", "divine", "exclude")   # CHANGED v1.4.0: + divine (HE without [JESUS])
@@ -138,6 +138,15 @@ immediately straightway forthwith afterward afterwards likewise suddenly present
 DETERMINERS = {"the", "our", "my", "your", "his", "their", "thy", "this", "a", "an", "every", "any", "no",
                "o", "o,"}
 GENITIVE_HEADS = HUMAN_NOUNS | {"men", "children", "sons", "servants", "prophets", "people"}
+
+# NEW v1.7.0: place names are not people. Treated as human mentions they cut the pronoun chain in the
+# Gospels ("all Galilee ... from Jordan. And seeing the multitudes, he went up", Mt 4:23-5:1).
+PLACE_NAMES = set("""Galilee Syria Jordan Decapolis Jerusalem Judaea Judea Samaria Capernaum Nazareth Bethlehem
+Bethany Bethphage Bethsaida Jericho Egypt Tyre Sidon Gennesaret Gadarenes Gergesenes Cana Nain Emmaus Sychar
+Tiberias Idumaea Dalmanutha Caesarea Philippi Cyrene Antioch Damascus Joppa Lydda Troas Philippi Ephesus
+Corinth Galatia Asia Macedonia Achaia Rome Italy Cyprus Crete Zion Olivet Gethsemane Golgotha Calvary
+Praetorium Siloam Bethabara Aenon Salim Ephraim Arimathaea Bethesda Capernaum Magdala Decapolis Mizpeh
+Hebron Bethel Sodom Gomorrah Babylon Assyria Nineveh Canaan Moab Edom Sinai Horeb Carmel Lebanon Tarshish""".split())
 
 TOKEN = re.compile(
     r"(?P<pron>\b(?:he|He|HE|him|Him|HIM|his|His|HIS|himself|Himself|HIMSELF)\b)(?P<pmark>\[JESUS\])?"
@@ -342,7 +351,8 @@ class Resolver:
             possessive = base != lw
             predicate = bool(pw) and pw[-1] in PREDICATE_VERBS   # "The LORD is my shepherd"
             if not predicate and (base in HUMAN_NOUNS or (w[0].isupper() and base not in self.common
-                                                          and len(base) > 1 and w not in ("I", "O"))):
+                                                          and len(base) > 1 and w not in ("I", "O")
+                                                          and not (nt and w in PLACE_NAMES))):   # CHANGED v1.7.0: NT only (OT diff regressed Gen 19:26, 2Ki 2:4)
                 add("human", "human", m, w, subj=subj and not possessive)
             prev_words.append(lw)
         self._ends_in_quote = quote_start is not None
@@ -495,8 +505,12 @@ class Resolver:
                         status = ov["action"]
                         reason = "override" + (f": {ov['note']}" if ov["note"] else "")
                         if status in ("include", "divine"):
-                            if mm.kind != "divine":
-                                mm.cat = "override"
+                            # CHANGED v1.7.0: the override also fixes the referent, so the pronouns that
+                            # follow it inherit JESUS (before, Mt 21:17 "HE[JESUS] left ... and HE lodged")
+                            if status == "include":
+                                mm.cat = "Jesus"
+                            elif mm.kind != "divine" or mm.cat in JESUS_REFERENTS:
+                                mm.cat = "God"
                             mm.kind, mm.conf = "divine", "high"
                             # include = explicitly JESUS; divine = explicitly not (unless jesus_types.tsv
                             # already put a marker on this word, which is kept)
