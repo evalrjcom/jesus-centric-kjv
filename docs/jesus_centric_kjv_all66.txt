@@ -210,7 +210,7 @@ GENESIS
 9:3: Every moving thing that lives shall be meat for you; even as the green herb have I given you all things.
 9:4: But flesh with the life of it, which is the blood of it, shall you not eat.
 9:5: And surely your blood of your lives will I require; at the hand of every beast will I require it, and at the hand of man; at the hand of every man’s brother will I require the life of man.
-9:6: Whoever sheds man’s blood, by man shall his blood be shed: for in the image of GOD made he man.
+9:6: Whoever sheds man’s blood, by man shall his blood be shed: for in the image of GOD made HE man.
 9:7: And you, be you fruitful, and multiply; bring forth abundantly in the earth, and multiply therein.
 9:8: And GOD spoke to Noah, and to his sons with him, saying,
 9:9: And I, look, I establish my covenant with you, and with your seed after you;
@@ -1222,7 +1222,7 @@ GENESIS
 41:25: And Joseph said to Pharaoh, The dream of Pharaoh is one: GOD has shewed Pharaoh what he is about to do.
 41:26: The seven good kine are seven years; and the seven good ears are seven years: the dream is one.
 41:27: And the seven thin and ill favoured kine that came up after them are seven years; and the seven empty ears blasted with the east wind shall be seven years of famine.
-41:28: This is the thing which I have spoken to Pharaoh: What GOD is about to do he shows to Pharaoh.
+41:28: This is the thing which I have spoken to Pharaoh: What GOD is about to do HE shows to Pharaoh.
 41:29: Look, there come seven years of great plenty throughout all the land of Egypt:
 41:30: And there shall arise after them seven years of famine; and all the plenty shall be forgotten in the land of Egypt; and the famine shall consume the land;
 41:31: And the plenty shall not be known in the land by reason of that famine following; for it shall be very grievous.
@@ -1902,7 +1902,7 @@ EXODUS
 14:10: And when Pharaoh drew near, the children of Israel lifted up their eyes, and, look, the Egyptians marched after them; and they were sore afraid: and the children of Israel cried out to the LORD.
 14:11: And they said to Moses, Because there were no graves in Egypt, have you taken us away to die in the wilderness? therefore have you dealt thus with us, to carry us forth out of Egypt?
 14:12: Is not this the WORD[JESUS] that we did tell you in Egypt, saying, Let us alone, that we may serve the Egyptians? For it had been better for us to serve the Egyptians, than that we should die in the wilderness.
-14:13: And Moses said to the people, Fear you not, stand still, and see the salvation of the LORD, which he will shew to you to day: for the Egyptians whom you have seen to day, you shall see them again no more for ever.
+14:13: And Moses said to the people, Fear you not, stand still, and see the salvation of the LORD, which HE will shew to you to day: for the Egyptians whom you have seen to day, you shall see them again no more for ever.
 14:14: The LORD shall fight for you, and you shall hold your peace.
 14:15: And the LORD said to Moses, Therefore criest you to me? speak to the children of Israel, that they go forward:
 14:16: But lift you up your rod, and stretch out yours hand over the sea, and divide it: and the children of Israel shall go on dry ground through the midst of the sea.
@@ -2010,7 +2010,7 @@ EXODUS
 18:8: And Moses told his father in law all that the LORD had done to Pharaoh and to the Egyptians for Israel’s sake, and all the travail that had come upon them by the way, and how the LORD delivered them.
 18:9: And Jethro rejoiced for all the goodness which the LORD had done to Israel, whom he had delivered out of the hand of the Egyptians.
 18:10: And Jethro said, Blessed be the LORD, who has delivered you out of the hand of the Egyptians, and out of the hand of Pharaoh, who has delivered the people from under the hand of the Egyptians.
-18:11: Now I know that the LORD is greater than all gods: for in the thing in which they dealt proudly he was above them.
+18:11: Now I know that the LORD is greater than all gods: for in the thing in which they dealt proudly HE was above them.
 18:12: And Jethro, Moses’ father in law, took a burnt offering and sacrifices for GOD: and Aaron came, and all the elders of Israel, to eat bread with Moses’ father in law before GOD.
 18:13: And it happened on the morrow, that Moses sat to judge the people: and the people stood by Moses from the morning to the evening.
 18:14: And when Moses’ father in law saw all that he did to the people, he said, What is this thing that you do to the people? why sittest you yourself alone, and all the people stand by you from morning to even?
@@ -4126,7 +4126,7 @@ NUMBERS
 14:13: And Moses said to the LORD, Then the Egyptians shall hear it, (for you brought up this people in your might from among them;)
 14:14: And they will tell it to the inhabitants of this land: for they have heard that you LORD are among this people, that you LORD are seen face to face, and that your cloud stands over them, and that you go before them, by day time in a pillar of a cloud, and in a pillar of fire[JESUS] by night.
 14:15: Now if you shall kill all this people as one man, then the nations which have heard the fame of you will speak, saying,
-14:16: Because the LORD was not able to bring this people into the land which HE swore to them, therefore he has slain them in the wilderness.
+14:16: Because the LORD was not able to bring this people into the land which HE swore to them, therefore HE has slain them in the wilderness.
 14:17: And now, I beseech you, let the power of my LORD be great, according as you have spoken, saying,
 14:18: The LORD is longsuffering, and of great mercy, forgiving iniquity and transgression, and by no means clearing the guilty, visiting the iniquity of the fathers upon the children to the third and fourth generation.
 14:19: Pardon, I beseech you, the iniquity of this people according to the greatness of your mercy, and as you have forgiven this people, from Egypt even until now.
@@ -4329,7 +4329,7 @@ NUMBERS
 20:13: This is the water of Meribah; because the children of Israel strove with the LORD, and he was sanctified in them.
 20:14: And Moses sent messengers from Kadesh to the king of Edom, Thus says your brother Israel, You know all the travail that has befallen us:
 20:15: How our fathers went down into Egypt, and we have lived in Egypt a long time; and the Egyptians vexed us, and our fathers:
-20:16: And when we cried to the LORD, he heard our voice, and sent an angel, and has brought us forth out of Egypt: and, look, we are in Kadesh, a city in the uttermost of your border:
+20:16: And when we cried to the LORD, HE heard our voice, and sent an angel, and has brought us forth out of Egypt: and, look, we are in Kadesh, a city in the uttermost of your border:
 20:17: Let us pass, I pray you, through your country: we will not pass through the fields, or through the vineyards, neither will we drink of the water of the wells: we will go by the king’s high way, we will not turn to the right hand nor to the left, until we have passed your borders.
 20:18: And Edom said to him, You shall not pass by me, lest I come out against you with the sword.
 20:19: And the children of Israel said to him, We will go by the high way: and if I and my cattle drink of your water, then I will pay for it: I will only, without doing any thing else, go through on my feet.
@@ -5143,7 +5143,7 @@ DEUTERONOMY
 7:26: Neither shall you bring an abomination into yours house, lest you be a cursed thing like it: but you shall utterly detest it, and you shall utterly abhor it; for it is a cursed thing.
 8:1: All the commandments which I command you this day shall you observe to do, that you may live, and multiply, and go in and possess the land which the LORD swore to your fathers.
 8:2: And you shall remember all the way which the LORD your GOD led you these forty years in the wilderness, to humble you, and to prove you, to know what was in yours heart, whether you would keep HIS commandments, or no.
-8:3: And he humbled you, and suffered you to hunger, and fed you with manna, which you knewest not, neither did your fathers know; that he might make you know that man does not live by bread only, but by every WORD[JESUS] that proceeds out of the mouth of the LORD does man live.
+8:3: And HE humbled you, and suffered you to hunger, and fed you with manna, which you knewest not, neither did your fathers know; that HE might make you know that man does not live by bread only, but by every WORD[JESUS] that proceeds out of the mouth of the LORD does man live.
 8:4: Your clothing waxed not old upon you, neither did your foot swell, these forty years.
 8:5: You shall also consider in yours heart, that, as a man chastens his son, so the LORD your GOD chastens you.
 8:6: Therefore you shall keep the commandments of the LORD your GOD, to walk in HIS ways, and to fear HIM.
@@ -5210,7 +5210,7 @@ DEUTERONOMY
 10:18: He does execute the judgment of the fatherless and widow, and loves the stranger, in giving him food and clothing.
 10:19: Love you therefore the stranger: for you were strangers in the land of Egypt.
 10:20: You shall fear the LORD your GOD; HIM shall you serve, and to HIM shall you cleave, and swear by HIS name.
-10:21: He is your praise, and he is your GOD, that has done for you these great and terrible things, which yours eyes have seen.
+10:21: HE is your praise, and HE is your GOD, that has done for you these great and terrible things, which yours eyes have seen.
 10:22: Your fathers went down into Egypt with threescore and ten persons; and now the LORD your GOD has made you as the stars of heaven for multitude.
 11:1: Therefore you shall love the LORD your GOD, and keep HIS charge, and HIS statutes, and HIS judgments, and HIS commandments, alway.
 11:2: And know you this day: for I speak not with your children which have not known, and which have not seen the chastisement of the LORD your GOD, HIS greatness, HIS mighty hand, and HIS stretched out arm,
@@ -5362,7 +5362,7 @@ DEUTERONOMY
 16:14: And you shall rejoice in your feast, you, and your son, and your daughter, and your manservant, and your maidservant, and the Levite, the stranger, and the fatherless, and the widow, that are within your gates.
 16:15: Seven days shall you keep a solemn feast to the LORD your GOD in the place which the LORD shall choose: because the LORD your GOD shall bless you in all yours increase, and in all the works of yours hands, therefore you shall surely rejoice.
 16:16: Three times in a year shall all your males appear before the LORD your GOD in the place which HE shall choose; in the feast of unleavened bread, and in the feast of weeks, and in the feast of tabernacles: and they shall not appear before the LORD empty:
-16:17: Every man shall give as he is able, according to the blessing of the LORD your GOD which he has given you.
+16:17: Every man shall give as he is able, according to the blessing of the LORD your GOD which HE has given you.
 16:18: Judges and officers shall you make you in all your gates, which the LORD your GOD gives you, throughout your tribes: and they shall judge the people with just judgment.
 16:19: You shall not wrest judgment; you shall not respect persons, neither take a gift: for a gift does blind the eyes of the wise, and pervert the words of the righteous.
 16:20: That which is altogether just shall you follow, that you may live, and inherit the land which the LORD your GOD gives you.
@@ -5588,7 +5588,7 @@ DEUTERONOMY
 26:16: This day the LORD your GOD has commanded you to do these statutes and judgments: you shall therefore keep and do them with all yours heart, and with all your soul.
 26:17: You have avouched the LORD this day to be your GOD, and to walk in HIS ways, and to keep HIS statutes, and HIS commandments, and HIS judgments, and to listen to HIS voice:
 26:18: And the LORD has avouched you this day to be HIS peculiar people, as HE has promised you, and that you should keep all HIS commandments;
-26:19: And to make you high above all nations which he has made, in praise, and in name, and in honour; and that you may be an holy people to the LORD your GOD, as he has spoken.
+26:19: And to make you high above all nations which HE has made, in praise, and in name, and in honour; and that you may be an holy people to the LORD your GOD, as HE has spoken.
 27:1: And Moses with the elders of Israel commanded the people, saying, Keep all the commandments which I command you this day.
 27:2: And it shall be on the day when you shall pass over Jordan to the land which the LORD your GOD gives you, that you shall set you up great stones, and plaister them with plaister:
 27:3: And you shall write upon them all the words of this law, when you are passed over, that you may go in to the land which the LORD your GOD gives you, a land that flows with milk and honey; as the LORD GOD of your fathers has promised you.
@@ -5695,7 +5695,7 @@ DEUTERONOMY
 29:10: You stand this day all of you before the LORD your GOD; your captains of your tribes, your elders, and your officers, with all the men of Israel,
 29:11: Your little ones, your wives, and your stranger that is in your camp, from the hewer of your wood to the drawer of your water:
 29:12: That you should enter into covenant with the LORD your GOD, and into HIS oath, which the LORD your GOD makes with you this day:
-29:13: That he may establish you to day for a people to himself, and that he may be to you a GOD, as he has said to you, and as he has sworn to your fathers, to Abraham, to Isaac, and to Jacob.
+29:13: That HE may establish you to day for a people to HIMSELF, and that HE may be to you a GOD, as HE has said to you, and as HE has sworn to your fathers, to Abraham, to Isaac, and to Jacob.
 29:14: Neither with you only do I make this covenant and this oath;
 29:15: But with him that stands here with us this day before the LORD our GOD, and also with him that is not here with us this day:
 29:16: (For you know how we have lived in the land of Egypt; and how we came through the nations which you passed by;
@@ -5765,7 +5765,7 @@ DEUTERONOMY
 32:1: Give ear, O you heavens, and I will speak; and hear, O earth, the words of my mouth.
 32:2: My doctrine shall drop as the rain, my speech shall distil as the dew, as the small rain upon the tender herb, and as the showers upon the grass:
 32:3: Because I will publish the name of the LORD: ascribe you greatness to our GOD.
-32:4: He is the Rock, his work is perfect: for all his ways are judgment: a GOD of truth and without iniquity, just and right is HE.
+32:4: HE is the Rock, HIS work is perfect: for all HIS ways are judgment: a GOD of truth and without iniquity, just and right is HE.
 32:5: They have corrupted themselves, their spot is not the spot of his children: they are a perverse and crooked generation.
 32:6: Do you thus requite the LORD, O foolish people and unwise? is not HE your father that has bought you? has he not made you, and established you?
 32:7: Remember the days of old, consider the years of many generations: ask your father, and he will shew you; your elders, and they will tell you.
