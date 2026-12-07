@@ -7,7 +7,7 @@ uppercases JESUS, and adds [JESUS] markers.
 Canonical source text: the Pure Cambridge Edition (PCE) of the KJV from https://www.bibleprotector.com,
 stored in this repo as docs/TEXT-PCE.txt (one verse per line: "Abbrev C:V text").
 
-Version: 2.2.0 (see __version__; bump together with the docs/README version line)
+Version: 2.3.0 (see __version__; bump together with the docs/README version line)
 """
 import argparse, hashlib, json, os, re, sys, tempfile
 import urllib.error, urllib.request
@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import divine_pronouns as dp  # noqa: E402
 import red_letter as rl  # noqa: E402   NEW v1.5.0: words of JESUS
 
-__version__ = "2.2.0"
+__version__ = "2.3.0"
 # CHANGED v1.1.0: hard cap on a downloaded/loaded source (the real PCE file is ~4.5 MB).
 MAX_SOURCE_BYTES = 32 * 1024 * 1024
 
@@ -782,7 +782,7 @@ def main(argv=None):
                    help="skip the stage that writes HE / HIM (and HE[JESUS] / HIM[JESUS]) for divine pronouns")
     p.add_argument("--pronoun-forms", default=",".join(dp.DEFAULT_FORMS), metavar="LIST",
                    help="which divine pronouns are capitalized, comma separated (default he,him,his,himself; "
-                        "he,him is the pre-2.2.0 behaviour)")
+                        "he,him is the pre-2.3.0 behaviour)")
     p.add_argument("--pronoun-mark", choices=dp.MARK_MODES, default="jesus",
                    help="which divine he/him get [JESUS]: jesus = only those that refer to JESUS (default), "
                         "all = every divine pronoun (the pre-1.4.0 behaviour)")
