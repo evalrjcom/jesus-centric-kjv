@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.1.0"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.2.0"""
 import sys
 from pathlib import Path
 
@@ -355,3 +355,12 @@ def test_messianic_passages(run):
     assert "given HIM[JESUS] dominion" in t["Da 7:14"]
     assert "HE[JESUS]" not in t["Eze 37:3"] and "HE said" in t["Eze 37:3"]                      # the LORD speaks to Ezekiel
     assert "HE has laid siege against us" in t["Mic 5:1"]
+
+
+# ---- v2.2.0: Psalms review ----------------------------------------------------------------------------
+def test_psalms_review(run):
+    t, _ = run
+    assert "HE bowed the heavens also" in t["Ps 18:9"]
+    assert "HE[JESUS]" not in t["Ps 18:9"]
+    assert "Praise HIM upon the loud cymbals" in t["Ps 150:5"]
+    assert "the sun knows his going down" in t["Ps 104:19"]          # the sun's, not the LORD's

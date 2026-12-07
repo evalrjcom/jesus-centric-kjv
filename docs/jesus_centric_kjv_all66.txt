@@ -14046,7 +14046,7 @@ PSALMS
 9:5: You have rebuked the heathen, you have destroyed the wicked, you have put out their name for ever and ever.
 9:6: O you enemy, destructions are come to a perpetual end: and you have destroyed cities; their memorial is perished with them.
 9:7: But the LORD shall endure for ever: HE has prepared HIS throne for judgment.
-9:8: And he shall judge the world in righteousness, he shall minister judgment to the people in uprightness.
+9:8: And HE shall judge the world in righteousness, he shall minister judgment to the people in uprightness.
 9:9: The LORD also will be a refuge for the oppressed, a refuge in times of trouble.
 9:10: And they that know your name will put their trust in you: for you, LORD, have not forsaken them that seek you.
 9:11: Sing praises to the LORD, which dwells in Zion: declare among the people his doings.
@@ -14083,7 +14083,7 @@ PSALMS
 11:4: The LORD is in HIS holy temple, the LORD’s throne is in heaven: HIS eyes look, HIS eyelids try, the children of men.
 11:5: The LORD tries the righteous: but the wicked and him that loves violence his soul hates.
 11:6: Upon the wicked he shall rain snares, fire and brimstone, and an horrible tempest: this shall be the portion of their cup.
-11:7: For the righteous LORD loves righteousness; his countenance does look the upright.
+11:7: For the righteous LORD loves righteousness; HIS countenance does look the upright.
 12:1: Help, LORD; for the godly man ceases; for the faithful fail from among the children of men.
 12:2: They speak vanity every one with his neighbour: with flattering lips and with a double heart do they speak.
 12:3: The LORD shall cut off all flattering lips, and the tongue that speaks proud things:
@@ -14141,18 +14141,18 @@ PSALMS
 18:3: I will call upon the LORD, who is worthy to be praised: so shall I be saved from mine enemies.
 18:4: The sorrows of death compassed me, and the floods of ungodly men made me afraid.
 18:5: The sorrows of hell compassed me about: the snares of death prevented me.
-18:6: In my distress I called upon the LORD, and cried to my GOD: he heard my voice out of his temple, and my cry came before him, even into his ears.
-18:7: Then the earth shook and trembled; the foundations also of the hills moved and were shaken, because he was wroth.
-18:8: There went up a smoke out of his nostrils, and fire out of his mouth devoured: coals were kindled by it.
-18:9: He bowed the heavens also, and came down: and darkness was under his feet.
-18:10: And he rode upon a cherub, and did fly: yes, he did fly upon the wings of the wind.
-18:11: He made darkness his secret place; his pavilion round about him were dark waters and thick clouds of the skies.
-18:12: At the brightness that was before him his thick clouds passed, hail stones and coals of fire.
+18:6: In my distress I called upon the LORD, and cried to my GOD: HE heard my voice out of HIS temple, and my cry came before HIM, even into HIS ears.
+18:7: Then the earth shook and trembled; the foundations also of the hills moved and were shaken, because HE was wroth.
+18:8: There went up a smoke out of HIS nostrils, and fire out of HIS mouth devoured: coals were kindled by it.
+18:9: HE bowed the heavens also, and came down: and darkness was under HIS feet.
+18:10: And HE rode upon a cherub, and did fly: yes, HE did fly upon the wings of the wind.
+18:11: HE made darkness HIS secret place; HIS pavilion round about HIM were dark waters and thick clouds of the skies.
+18:12: At the brightness that was before HIM HIS thick clouds passed, hail stones and coals of fire.
 18:13: The LORD also thundered in the heavens, and the Highest gave HIS voice; hail stones and coals of fire.
-18:14: Yes, he sent out his arrows, and scattered them; and he shot out lightnings, and discomfited them.
+18:14: Yes, HE sent out HIS arrows, and scattered them; and HE shot out lightnings, and discomfited them.
 18:15: Then the channels of waters were seen, and the foundations of the world were discovered at your rebuke, O LORD, at the blast of the breath of your nostrils.
-18:16: He sent from above, he took me, he drew me out of many waters.
-18:17: He delivered me from my strong enemy, and from them which hated me: for they were too strong for me.
+18:16: HE sent from above, HE took me, HE drew me out of many waters.
+18:17: HE delivered me from my strong enemy, and from them which hated me: for they were too strong for me.
 18:18: They prevented me in the day of my calamity: but the LORD was my stay.
 18:19: HE brought me forth also into a large place; HE delivered me, because HE delighted in me.
 18:20: The LORD rewarded me according to my righteousness; according to the cleanness of my hands has HE recompensed me.
@@ -14165,7 +14165,7 @@ PSALMS
 18:27: For you will save the afflicted people; but will bring down high looks.
 18:28: For you will light my candle: the LORD my GOD will enlighten my darkness.
 18:29: For by you I have run through a troop; and by my GOD have I leaped over a wall.
-18:30: As for GOD, HIS way is perfect: the WORD[JESUS] of the LORD is tried: HE is a buckler to all those that trust in him.
+18:30: As for GOD, HIS way is perfect: the WORD[JESUS] of the LORD is tried: HE is a buckler to all those that trust in HIM.
 18:31: For who is GOD save the LORD? or who is a rock save our GOD?
 18:32: It is GOD that girds me with strength, and makes my way perfect.
 18:33: HE makes my feet like hinds’ feet, and sets me upon my high places.
@@ -14189,7 +14189,7 @@ PSALMS
 19:1: The heavens declare the glory of GOD; and the firmament shows HIS handywork.
 19:2: Day to day utters speech, and night to night shows knowledge.
 19:3: There is no speech nor language, where their voice is not heard.
-19:4: Their line is gone out through all the earth, and their words to the end of the world. In them has he set a tabernacle for the sun,
+19:4: Their line is gone out through all the earth, and their words to the end of the world. In them has HE set a tabernacle for the sun,
 19:5: Which is as a bridegroom coming out of his chamber, and rejoices as a strong man to run a race.
 19:6: His going forth is from the end of the heaven, and his circuit to the ends of it: and there is nothing hid from the heat of it.
 19:7: The law of the LORD is perfect, converting the soul: the testimony of the LORD is sure, making wise the simple.
@@ -14264,7 +14264,7 @@ PSALMS
 24:3: Who shall ascend into the hill of the LORD? or who shall stand in HIS holy place?
 24:4: He that has clean hands, and a pure heart; who has not lifted up his soul to vanity, nor sworn deceitfully.
 24:5: He shall receive the blessing from the LORD, and righteousness from the GOD of his salvation.
-24:6: This is the generation of them that seek him, that seek your face, O Jacob. Selah.
+24:6: This is the generation of them that seek HIM, that seek your face, O Jacob. Selah.
 24:7: Lift up your heads, O you gates; and be you lift up, you everlasting doors; and the King of glory shall come in.
 24:8: Who is this King of glory? The LORD strong and mighty, the LORD mighty in battle.
 24:9: Lift up your heads, O you gates; even lift them up, you everlasting doors; and the King of glory shall come in.
@@ -14276,13 +14276,13 @@ PSALMS
 25:5: Lead me in your truth, and teach me: for you are the GOD of my salvation; on you do I wait all the day.
 25:6: Remember, O LORD, your tender mercies and your lovingkindnesses; for they have been ever of old.
 25:7: Remember not the sins of my youth, nor my transgressions: according to your mercy remember you me for your goodness’ sake, O LORD.
-25:8: Good and upright is the LORD: therefore will he teach sinners in the way.
-25:9: The meek will he guide in judgment: and the meek will he teach his way.
+25:8: Good and upright is the LORD: therefore will HE teach sinners in the way.
+25:9: The meek will HE guide in judgment: and the meek will HE teach HIS way.
 25:10: All the paths of the LORD are mercy and truth to such as keep HIS covenant and HIS testimonies.
 25:11: For your name’s sake, O LORD, pardon mine iniquity; for it is great.
 25:12: What man is he that fears the LORD? him shall he teach in the way that he shall choose.
 25:13: His soul shall dwell at ease; and his seed shall inherit the earth.
-25:14: The secret of the LORD is with them that fear him; and he will shew them his covenant.
+25:14: The secret of the LORD is with them that fear HIM; and HE will shew them HIS covenant.
 25:15: Mine eyes are ever toward the LORD; for HE shall pluck my feet out of the net.
 25:16: Turn you to me, and have mercy upon me; for I am desolate and afflicted.
 25:17: The troubles of my heart are enlarged: O bring you me out of my distresses.
@@ -14307,8 +14307,8 @@ PSALMS
 27:2: When the wicked, even mine enemies and my foes, came upon me to eat up my flesh, they stumbled and fell.
 27:3: Though an host should encamp against me, my heart shall not fear: though war should rise against me, in this will I be confident.
 27:4: One thing have I desired of the LORD, that will I seek after; that I may dwell in the house of the LORD all the days of my life, to look the beauty of the LORD, and to inquire in his temple.
-27:5: For in the time of trouble he shall hide me in his pavilion: in the secret of his tabernacle shall he hide me; he shall set me up upon a rock.
-27:6: And now shall mine head be lifted up above mine enemies round about me: therefore will I offer in his tabernacle sacrifices of joy; I will sing, yes, I will sing praises to the LORD.
+27:5: For in the time of trouble HE shall hide me in HIS pavilion: in the secret of HIS tabernacle shall HE hide me; HE shall set me up upon a rock.
+27:6: And now shall mine head be lifted up above mine enemies round about me: therefore will I offer in HIS tabernacle sacrifices of joy; I will sing, yes, I will sing praises to the LORD.
 27:7: Hear, O LORD, when I cry with my voice: have mercy also upon me, and answer me.
 27:8: When you saidst, Seek you my face; my heart said to you, Your face, LORD, will I seek.
 27:9: Hide not your face far from me; put not your servant away in anger: you have been my help; leave me not, neither forsake me, O GOD of my salvation.
@@ -14341,7 +14341,7 @@ PSALMS
 30:2: O LORD my GOD, I cried to you, and you have healed me.
 30:3: O LORD, you have brought up my soul from the grave: you have kept me alive, that I should not go down to the pit.
 30:4: Sing to the LORD, O you saints of HIS, and give thanks at the remembrance of HIS holiness.
-30:5: For his anger endures but a moment; in his favour is life: weeping may endure for a night, but joy comes in the morning.
+30:5: For HIS anger endures but a moment; in HIS favour is life: weeping may endure for a night, but joy comes in the morning.
 30:6: And in my prosperity I said, I shall never be moved.
 30:7: LORD, by your favour you have made my mountain to stand strong: you did hide your face, and I was troubled.
 30:8: I cried to you, O LORD; and to the LORD I made supplication.
@@ -14388,9 +14388,9 @@ PSALMS
 33:2: Praise the LORD with harp: sing to HIM with the psaltery and an instrument of ten strings.
 33:3: Sing to HIM a new song; play skilfully with a loud noise.
 33:4: For the WORD[JESUS] of the LORD is right; and all HIS works are done in truth.
-33:5: He loves righteousness and judgment: the earth is full of the goodness of the LORD.
+33:5: HE loves righteousness and judgment: the earth is full of the goodness of the LORD.
 33:6: By the WORD[JESUS] of the LORD were the heavens made; and all the host of them by the breath of HIS mouth.
-33:7: He gathers the waters of the sea together as an heap: he lays up the depth in storehouses.
+33:7: HE gathers the waters of the sea together as an heap: HE lays up the depth in storehouses.
 33:8: Let all the earth fear the LORD: let all the inhabitants of the world stand in awe of HIM.
 33:9: For HE spoke, and it was done; HE commanded, and it stood fast.
 33:10: The LORD brings the counsel of the heathen to nought: HE makes the devices of the people of none effect.
@@ -14454,7 +14454,7 @@ PSALMS
 35:24: Judge me, O LORD my GOD, according to your righteousness; and let them not rejoice over me.
 35:25: Let them not say in their hearts, Ah, so would we have it: let them not say, We have swallowed him up.
 35:26: Let them be ashamed and brought to confusion together that rejoice at mine hurt: let them be clothed with shame and dishonour that magnify themselves against me.
-35:27: Let them shout for joy, and be glad, that favour my righteous cause: yes, let them say continually, Let the LORD be magnified, which has pleasure in the prosperity of his servant.
+35:27: Let them shout for joy, and be glad, that favour my righteous cause: yes, let them say continually, Let the LORD be magnified, which has pleasure in the prosperity of HIS servant.
 35:28: And my tongue shall speak of your righteousness and of your praise all the day long.
 36:1: The transgression of the wicked says within my heart, that there is no fear of GOD before his eyes.
 36:2: For he flatters himself in his own eyes, until his iniquity be found to be hateful.
@@ -14506,7 +14506,7 @@ PSALMS
 37:36: Yet he passed away, and, look, he was not: yes, I sought him, but he could not be found.
 37:37: Mark the perfect man, and look the upright: for the end of that man is peace.
 37:38: But the transgressors shall be destroyed together: the end of the wicked shall be cut off.
-37:39: But the salvation of the righteous is of the LORD: he is their strength in the time of trouble.
+37:39: But the salvation of the righteous is of the LORD: HE is their strength in the time of trouble.
 37:40: And the LORD shall help them, and deliver them: HE shall deliver them from the wicked, and save them, because they trust in him.
 38:1: O LORD, rebuke me not in your wrath: neither chasten me in your hot displeasure.
 38:2: For yours arrows stick fast in me, and your hand presses me sore.
@@ -14749,7 +14749,7 @@ PSALMS
 54:4: Look, GOD is mine helper: the LORD is with them that uphold my soul.
 54:5: HE shall reward evil to mine enemies: cut them off in your truth.
 54:6: I will freely sacrifice to you: I will praise your name, O LORD; for it is good.
-54:7: For he has delivered me out of all trouble: and mine eye has seen his desire upon mine enemies.
+54:7: For HE has delivered me out of all trouble: and mine eye has seen HIS desire upon mine enemies.
 55:1: Give ear to my prayer, O GOD; and hide not yourself from my supplication.
 55:2: Attend to me, and hear me: I mourn in my complaint, and make a noise;
 55:3: Because of the voice of the enemy, because of the oppression of the wicked: for they cast iniquity upon me, and in wrath they hate me.
@@ -14816,7 +14816,7 @@ PSALMS
 59:6: They return at evening: they make a noise like a dog, and go round about the city.
 59:7: Look, they belch out with their mouth: swords are in their lips: for who, say they, does hear?
 59:8: But you, O LORD, shall laugh at them; you shall have all the heathen in derision.
-59:9: Because of his strength will I wait upon you: for GOD is my defence.
+59:9: Because of HIS strength will I wait upon you: for GOD is my defence.
 59:10: The GOD of my mercy shall prevent me: GOD shall let me see my desire upon mine enemies.
 59:11: Slay them not, lest my people forget: scatter them by your power; and bring them down, O LORD our shield.
 59:12: For the sin of their mouth and the words of their lips let them even be taken in their pride: and for cursing and lying which they speak.
@@ -14852,7 +14852,7 @@ PSALMS
 62:5: My soul, wait you only upon GOD; for my expectation is from HIM.
 62:6: HE only is my rock and my salvation: HE is my defence; I shall not be moved.
 62:7: In GOD is my salvation and my glory: the rock of my strength, and my refuge, is in GOD.
-62:8: Trust in him at all times; you people, pour out your heart before him: GOD is a refuge for us. Selah.
+62:8: Trust in HIM at all times; you people, pour out your heart before HIM: GOD is a refuge for us. Selah.
 62:9: Surely men of low degree are vanity, and men of high degree are a lie: to be laid in the balance, they are altogether lighter than vanity.
 62:10: Trust not in oppression, and become not vain in robbery: if riches increase, set not your heart upon them.
 62:11: GOD has spoken once; twice have I heard this; that power belongs to GOD.
@@ -14867,7 +14867,7 @@ PSALMS
 63:8: My soul follows hard after you: your right hand upholds me.
 63:9: But those that seek my soul, to destroy it, shall go into the lower parts of the earth.
 63:10: They shall fall by the sword: they shall be a portion for foxes.
-63:11: But the king shall rejoice in GOD; every one that swears by him shall glory: but the mouth of them that speak lies shall be stopped.
+63:11: But the king shall rejoice in GOD; every one that swears by HIM shall glory: but the mouth of them that speak lies shall be stopped.
 64:1: Hear my voice, O GOD, in my prayer: preserve my life from fear of the enemy.
 64:2: Hide me from the secret counsel of the wicked; from the insurrection of the workers of iniquity:
 64:3: Who whet their tongue like a sword, and bend their bows to shoot their arrows, even bitter words:
@@ -14877,13 +14877,13 @@ PSALMS
 64:7: But GOD shall shoot at them with an arrow; suddenly shall they be wounded.
 64:8: So they shall make their own tongue to fall upon themselves: all that see them shall flee away.
 64:9: And all men shall fear, and shall declare the work of GOD; for they shall wisely consider of HIS doing.
-64:10: The righteous shall be glad in the LORD, and shall trust in him; and all the upright in heart shall glory.
+64:10: The righteous shall be glad in the LORD, and shall trust in HIM; and all the upright in heart shall glory.
 65:1: Praise waits for you, O GOD, in Sion: and to you shall the vow be performed.
 65:2: O you that hear prayer, to you shall all flesh come.
 65:3: Iniquities prevail against me: as for our transgressions, you shall purge them away.
 65:4: Blessed is the man whom you choosest, and causest to approach to you, that he may dwell in your courts: we shall be satisfied with the goodness of your house, even of your holy temple.
 65:5: By terrible things in righteousness will you answer us, O GOD of our salvation; who are the confidence of all the ends of the earth, and of them that are afar off upon the sea:
-65:6: Which by his strength sets fast the mountains; being girded with power:
+65:6: Which by HIS strength sets fast the mountains; being girded with power:
 65:7: Which stills the noise of the seas, the noise of their waves, and the tumult of the people.
 65:8: They also that dwell in the uttermost parts are afraid at your tokens: you make the outgoings of the morning and evening to rejoice.
 65:9: You visitest the earth, and waterest it: you greatly enrichest it with the river of GOD, which is full of water: you preparest them corn, when you have so provided for it.
@@ -14896,8 +14896,8 @@ PSALMS
 66:3: Say to GOD, How terrible are you in your works! through the greatness of your power shall yours enemies submit themselves to you.
 66:4: All the earth shall worship you, and shall sing to you; they shall sing to your name. Selah.
 66:5: Come and see the works of GOD: HE is terrible in HIS doing toward the children of men.
-66:6: He turned the sea into dry land: they went through the flood on foot: there did we rejoice in him.
-66:7: He rules by his power for ever; his eyes look the nations: let not the rebellious exalt themselves. Selah.
+66:6: HE turned the sea into dry land: they went through the flood on foot: there did we rejoice in HIM.
+66:7: HE rules by HIS power for ever; HIS eyes look the nations: let not the rebellious exalt themselves. Selah.
 66:8: O bless our GOD, you people, and make the voice of HIS praise to be heard:
 66:9: Which holds our soul in life, and suffers not our feet to be moved.
 66:10: For you, O GOD, have proved us: you have tried us, as silver is tried.
@@ -14907,7 +14907,7 @@ PSALMS
 66:14: Which my lips have uttered, and my mouth has spoken, when I was in trouble.
 66:15: I will offer to you burnt sacrifices of fatlings, with the incense of rams; I will offer bullocks with goats. Selah.
 66:16: Come and hear, all you that fear GOD, and I will declare what HE has done for my soul.
-66:17: I cried to HIM with my mouth, and he was extolled with my tongue.
+66:17: I cried to HIM with my mouth, and HE was extolled with my tongue.
 66:18: If I regard iniquity in my heart, the LORD will not hear me:
 66:19: But truly GOD has heard me; HE has attended to the voice of my prayer.
 66:20: Blessed be GOD, which has not turned away my prayer, nor HIS mercy from me.
@@ -14917,12 +14917,12 @@ PSALMS
 67:4: O let the nations be glad and sing for joy: for you shall judge the people righteously, and govern the nations upon earth. Selah.
 67:5: Let the people praise you, O GOD; let all the people praise you.
 67:6: Then shall the earth yield her increase; and GOD, even our own GOD, shall bless us.
-67:7: GOD shall bless us; and all the ends of the earth shall fear him.
+67:7: GOD shall bless us; and all the ends of the earth shall fear HIM.
 68:1: Let GOD arise, let HIS enemies be scattered: let them also that hate HIM flee before HIM.
 68:2: As smoke is driven away, so drive them away: as wax melts before the fire, so let the wicked perish at the presence of GOD.
 68:3: But let the righteous be glad; let them rejoice before GOD: yes, let them exceedingly rejoice.
 68:4: Sing to GOD, sing praises to HIS name: extol him that rides upon the heavens by his name JAH, and rejoice before him.
-68:5: A father of the fatherless, and a judge of the widows, is GOD in his holy habitation.
+68:5: A father of the fatherless, and a judge of the widows, is GOD in HIS holy habitation.
 68:6: GOD sets the solitary in families: HE brings out those which are bound with chains: but the rebellious dwell in a dry land.
 68:7: O GOD, when you wentest forth before your people, when you did march through the wilderness; Selah:
 68:8: The earth shook, the heavens also dropped at the presence of GOD: even Sinai itself was moved at the presence of GOD, the GOD of Israel.
@@ -15099,7 +15099,7 @@ PSALMS
 75:8: For in the hand of the LORD there is a cup, and the wine is red; it is full of mixture; and HE pours out of the same: but the dregs of it, all the wicked of the earth shall wring them out, and drink them.
 75:9: But I will declare for ever; I will sing praises to the GOD of Jacob.
 75:10: All the horns of the wicked also will I cut off; but the horns of the righteous shall be exalted.
-76:1: In Judah is GOD known: his name is great in Israel.
+76:1: In Judah is GOD known: HIS name is great in Israel.
 76:2: In Salem also is his tabernacle, and his dwelling place in Zion.
 76:3: There broke he the arrows of the bow, the shield, and the sword, and the battle. Selah.
 76:4: You are more glorious and excellent than the mountains of prey.
@@ -15141,8 +15141,8 @@ PSALMS
 78:8: And might not be as their fathers, a stubborn and rebellious generation; a generation that set not their heart aright, and whose spirit was not stedfast with GOD.
 78:9: The children of Ephraim, being armed, and carrying bows, turned back in the day of battle.
 78:10: They kept not the covenant of GOD, and refused to walk in HIS law;
-78:11: And forgat his works, and his wonders that he had shewed them.
-78:12: Marvellous things did he in the sight of their fathers, in the land of Egypt, in the field of Zoan.
+78:11: And forgat HIS works, and HIS wonders that HE had shewed them.
+78:12: Marvellous things did HE in the sight of their fathers, in the land of Egypt, in the field of Zoan.
 78:13: He divided the sea, and caused them to pass through; and he made the waters to stand as an heap.
 78:14: In the daytime also he led them with a cloud, and all the night with a light of fire.
 78:15: He clung the rocks in the wilderness, and gave them drink as out of the great depths.
@@ -15150,10 +15150,10 @@ PSALMS
 78:17: And they sinned yet more against him by provoking the most High in the wilderness.
 78:18: And they tempted GOD in their heart by asking meat for their lust.
 78:19: Yes, they spoke against GOD; they said, Can GOD furnish a table in the wilderness?
-78:20: Look, he struck the rock, that the waters gushed out, and the streams overflowed; can he give bread also? can he provide flesh for his people?
+78:20: Look, HE struck the rock, that the waters gushed out, and the streams overflowed; can HE give bread also? can HE provide flesh for HIS people?
 78:21: Therefore the LORD heard this, and was wroth: so a fire was kindled against Jacob, and anger also came up against Israel;
 78:22: Because they believed not in GOD, and trusted not in HIS salvation:
-78:23: Though he had commanded the clouds from above, and opened the doors of heaven,
+78:23: Though HE had commanded the clouds from above, and opened the doors of heaven,
 78:24: And had rained down manna upon them to eat, and had given them of the corn of heaven.
 78:25: Man did eat angels’ food: he sent them meat to the full.
 78:26: He caused an east wind to blow in the heaven: and by his power he brought in the south wind.
@@ -15168,9 +15168,9 @@ PSALMS
 78:35: And they remembered that GOD was their rock, and the high GOD their redeemer.
 78:36: Nevertheless they did flatter HIM with their mouth, and they lied to HIM with their tongues.
 78:37: For their heart was not right with HIM, neither were they stedfast in HIS covenant.
-78:38: But he, being full of compassion, forgave their iniquity, and destroyed them not: yes, many a time turned he his anger away, and did not stir up all his wrath.
-78:39: For he remembered that they were but flesh; a wind that passes away, and comes not again.
-78:40: How oft did they provoke him in the wilderness, and grieve him in the desert!
+78:38: But HE, being full of compassion, forgave their iniquity, and destroyed them not: yes, many a time turned HE HIS anger away, and did not stir up all HIS wrath.
+78:39: For HE remembered that they were but flesh; a wind that passes away, and comes not again.
+78:40: How oft did they provoke HIM in the wilderness, and grieve HIM in the desert!
 78:41: Yes, they turned back and tempted GOD, and limited the Holy One of Israel.
 78:42: They remembered not his hand, nor the day when he delivered them from the enemy.
 78:43: How he had worked his signs in Egypt, and his wonders in the field of Zoan:
@@ -15188,7 +15188,7 @@ PSALMS
 78:55: He cast out the heathen also before them, and divided them an inheritance by line, and made the tribes of Israel to dwell in their tents.
 78:56: Yet they tempted and provoked the most high GOD, and kept not HIS testimonies:
 78:57: But turned back, and dealt unfaithfully like their fathers: they were turned aside like a deceitful bow.
-78:58: For they provoked him to anger with their high places, and moved him to jealousy with their graven images.
+78:58: For they provoked HIM to anger with their high places, and moved HIM to jealousy with their graven images.
 78:59: When GOD heard this, HE was wroth, and greatly abhorred Israel:
 78:60: So that he forsook the tabernacle of Shiloh, the tent which he placed among men;
 78:61: And delivered his strength into captivity, and his glory into the enemy’s hand.
@@ -15296,8 +15296,8 @@ PSALMS
 85:5: Will you be angry with us for ever? will you draw out yours anger to all generations?
 85:6: Will you not revive us again: that your people may rejoice in you?
 85:7: Shew us your mercy, O LORD, and grant us your salvation.
-85:8: I will hear what GOD the LORD will speak: for he will speak peace to his people, and to his saints: but let them not turn again to folly.
-85:9: Surely his salvation is near them that fear him; that glory may dwell in our land.
+85:8: I will hear what GOD the LORD will speak: for HE will speak peace to HIS people, and to HIS saints: but let them not turn again to folly.
+85:9: Surely HIS salvation is near them that fear HIM; that glory may dwell in our land.
 85:10: Mercy and truth are met together; righteousness and peace have kissed each other.
 85:11: Truth shall spring out of the earth; and righteousness shall look down from heaven.
 85:12: Yes, the LORD shall give that which is good; and our land shall yield her increase.
@@ -15319,7 +15319,7 @@ PSALMS
 86:15: But you, O LORD, are a GOD full of compassion, and gracious, longsuffering, and plenteous in mercy and truth.
 86:16: O turn to me, and have mercy upon me; give your strength to your servant, and save the son of yours handmaid.
 86:17: Shew me a token for good; that they which hate me may see it, and be ashamed: because you, LORD, have helped me, and comforted me.
-87:1: His foundation is in the holy mountains.
+87:1: HIS foundation is in the holy mountains.
 87:2: The LORD loves the gates of Zion more than all the dwellings of Jacob.
 87:3: Glorious things are spoken of you, O city of GOD. Selah.
 87:4: I will make mention of Rahab and Babylon to them that know me: look Philistia, and Tyre, with Ethiopia; this man was born there.
@@ -15350,7 +15350,7 @@ PSALMS
 89:4: Your seed will I establish for ever, and build up your throne to all generations. Selah.
 89:5: And the heavens shall praise your wonders, O LORD: your faithfulness also in the congregation of the saints.
 89:6: For who in the heaven can be compared to the LORD? who among the sons of the mighty can be likened to the LORD?
-89:7: GOD is greatly to be feared in the assembly of the saints, and to be had in reverence of all them that are about him.
+89:7: GOD is greatly to be feared in the assembly of the saints, and to be had in reverence of all them that are about HIM.
 89:8: O LORD GOD of hosts, who is a strong LORD like to you? or to your faithfulness round about you?
 89:9: You rulest the raging of the sea: when the waves of it arise, you stillest them.
 89:10: You have broken Rahab in pieces, as one that is slain; you have scattered yours enemies with your strong arm.
@@ -15423,7 +15423,7 @@ PSALMS
 91:8: Only with yours eyes shall you look and see the reward of the wicked.
 91:9: Because you have made the LORD, which is my refuge, even the most High, your habitation;
 91:10: There shall no evil befall you, neither shall any plague come near your dwelling.
-91:11: For he shall give his angels charge over you, to keep you in all your ways.
+91:11: For HE shall give HIS angels charge over you, to keep you in all your ways.
 91:12: They shall bear you up in their hands, lest you dash your foot against a stone.
 91:13: You shall tread upon the lion and adder: the young lion and the dragon shall you trample under feet.
 91:14: Because he has set his love upon me, therefore will I deliver him: I will set him on high, because he has known my name.
@@ -15443,7 +15443,7 @@ PSALMS
 92:12: The righteous shall flourish like the palm tree: he shall grow like a cedar in Lebanon.
 92:13: Those that be planted in the house of the LORD shall flourish in the courts of our GOD.
 92:14: They shall still bring forth fruit in old age; they shall be fat and flourishing;
-92:15: To shew that the LORD is upright: HE is my rock, and there is no unrighteousness in him.
+92:15: To shew that the LORD is upright: HE is my rock, and there is no unrighteousness in HIM.
 93:1: The LORD reigns, HE is clothed with majesty; the LORD is clothed with strength, with which HE has girded HIMSELF: the world also is stablished, that it cannot be moved.
 93:2: Your throne is established of old: you are from everlasting.
 93:3: The floods have lifted up, O LORD, the floods have lifted up their voice; the floods lift up their waves.
@@ -15471,7 +15471,7 @@ PSALMS
 94:20: Shall the throne of iniquity have fellowship with you, which frames mischief by a law?
 94:21: They gather themselves together against the soul of the righteous, and condemn the innocent blood.
 94:22: But the LORD is my defence; and my GOD is the rock of my refuge.
-94:23: And he shall bring upon them their own iniquity, and shall cut them off in their own wickedness; yes, the LORD our GOD shall cut them off.
+94:23: And HE shall bring upon them their own iniquity, and shall cut them off in their own wickedness; yes, the LORD our GOD shall cut them off.
 95:1: O come, let us sing to the LORD: let us make a joyful noise to the rock of our salvation.
 95:2: Let us come before HIS presence with thanksgiving, and make a joyful noise to HIM with psalms.
 95:3: For the LORD is a great GOD, and a great King above all gods.
@@ -15485,7 +15485,7 @@ PSALMS
 95:11: To whom I swore in my wrath that they should not enter into my rest.
 96:1: O sing to the LORD a new song: sing to the LORD, all the earth.
 96:2: Sing to the LORD, bless HIS name; shew forth HIS salvation from day to day.
-96:3: Declare his glory among the heathen, his wonders among all people.
+96:3: Declare HIS glory among the heathen, HIS wonders among all people.
 96:4: For the LORD is great, and greatly to be praised: HE is to be feared above all gods.
 96:5: For all the gods of the nations are idols: but the LORD made the heavens.
 96:6: Honour and majesty are before HIM: strength and beauty are in HIS sanctuary.
@@ -15498,11 +15498,11 @@ PSALMS
 96:13: Before the LORD: for HE comes, for HE comes to judge the earth: he shall judge the world with righteousness, and the people with his truth.
 97:1: The LORD reigns; let the earth rejoice; let the multitude of isles be glad of it.
 97:2: Clouds and darkness are round about HIM: righteousness and judgment are the habitation of HIS throne.
-97:3: A fire goes before him, and burns up his enemies round about.
-97:4: His lightnings enlightened the world: the earth saw, and trembled.
+97:3: A fire goes before HIM, and burns up HIS enemies round about.
+97:4: HIS lightnings enlightened the world: the earth saw, and trembled.
 97:5: The hills melted like wax at the presence of the LORD, at the presence of the LORD of the whole earth.
 97:6: The heavens declare HIS righteousness, and all the people see HIS glory.
-97:7: Confounded be all they that serve graven images, that boast themselves of idols: worship him, all you gods.
+97:7: Confounded be all they that serve graven images, that boast themselves of idols: worship HIM, all you gods.
 97:8: Zion heard, and was glad; and the daughters of Judah rejoiced because of your judgments, O LORD.
 97:9: For you, LORD, are high above all the earth: you are exalted far above all gods.
 97:10: You that love the LORD, hate evil: HE preserves the souls of HIS saints; HE delivers them out of the hand of the wicked.
@@ -15522,8 +15522,8 @@ PSALMS
 99:3: Let them praise your great and terrible name; for it is holy.
 99:4: The king’s strength also loves judgment; you dost establish equity, you executest judgment and righteousness in Jacob.
 99:5: Exalt you the LORD our GOD, and worship at HIS footstool; for HE is holy.
-99:6: Moses and Aaron among his priests, and Samuel among them that call upon his name; they called upon the LORD, and he answered them.
-99:7: He spoke to them in the cloudy pillar: they kept his testimonies, and the ordinance that he gave them.
+99:6: Moses and Aaron among his priests, and Samuel among them that call upon his name; they called upon the LORD, and HE answered them.
+99:7: HE spoke to them in the cloudy pillar: they kept HIS testimonies, and the ordinance that HE gave them.
 99:8: You answeredst them, O LORD our GOD: you were a GOD that forgave them, though you took vengeance of their inventions.
 99:9: Exalt the LORD our GOD, and worship at HIS holy hill; for the LORD our GOD is holy.
 100:1: Make a joyful noise to the LORD, all you lands.
@@ -15557,7 +15557,7 @@ PSALMS
 102:16: When the LORD shall build up Zion, he shall appear in his glory.
 102:17: He will regard the prayer of the destitute, and not despise their prayer.
 102:18: This shall be written for the generation to come: and the people which shall be created shall praise the LORD.
-102:19: For he has looked down from the height of his sanctuary; from heaven did the LORD look the earth;
+102:19: For HE has looked down from the height of HIS sanctuary; from heaven did the LORD look the earth;
 102:20: To hear the groaning of the prisoner; to loose those that are appointed to death;
 102:21: To declare the name of the LORD in Zion, and his praise in Jerusalem;
 102:22: When the people are gathered together, and the kingdoms, to serve the LORD.
@@ -15576,9 +15576,9 @@ PSALMS
 103:7: HE made known HIS ways to Moses, his acts to the children of Israel.
 103:8: The LORD is merciful and gracious, slow to anger, and plenteous in mercy.
 103:9: HE will not always chide: neither will HE keep HIS anger for ever.
-103:10: He has not dealt with us after our sins; nor rewarded us according to our iniquities.
-103:11: For as the heaven is high above the earth, so great is his mercy toward them that fear him.
-103:12: As far as the east is from the west, so far has he removed our transgressions from us.
+103:10: HE has not dealt with us after our sins; nor rewarded us according to our iniquities.
+103:11: For as the heaven is high above the earth, so great is HIS mercy toward them that fear HIM.
+103:12: As far as the east is from the west, so far has HE removed our transgressions from us.
 103:13: Like as a father pities his children, so the LORD pities them that fear him.
 103:14: For he knows our frame; he remembers that we are dust.
 103:15: As for man, his days are as grass: as a flower of the field, so he flourishes.
@@ -15591,14 +15591,14 @@ PSALMS
 103:22: Bless the LORD, all HIS works in all places of HIS dominion: bless the LORD, O my soul.
 104:1: Bless the LORD, O my soul. O LORD my GOD, you are very great; you are clothed with honour and majesty.
 104:2: Who coverest yourself with light as with a garment: who stretchest out the heavens like a curtain:
-104:3: Who lays the beams of his chambers in the waters: who makes the clouds his chariot: who walks upon the wings of the wind:
-104:4: Who makes his angels spirits; his ministers a flaming fire:
+104:3: Who lays the beams of HIS chambers in the waters: who makes the clouds HIS chariot: who walks upon the wings of the wind:
+104:4: Who makes HIS angels spirits; HIS ministers a flaming fire:
 104:5: Who laid the foundations of the earth, that it should not be removed for ever.
 104:6: You coveredst it with the deep as with a garment: the waters stood above the mountains.
 104:7: At your rebuke they fled; at the voice of your thunder they hasted away.
 104:8: They go up by the mountains; they go down by the valleys to the place which you have founded for them.
 104:9: You have set a bound that they may not pass over; that they turn not again to cover the earth.
-104:10: He sends the springs into the valleys, which run among the hills.
+104:10: HE sends the springs into the valleys, which run among the hills.
 104:11: They give drink to every beast of the field: the wild asses quench their thirst.
 104:12: By them shall the birds of the heaven have their habitation, which sing among the branches.
 104:13: He waters the hills from his chambers: the earth is satisfied with the fruit of your works.
@@ -15620,19 +15620,19 @@ PSALMS
 104:29: You hidest your face, they are troubled: you take away their breath, they die, and return to their dust.
 104:30: You sendest forth your spirit, they are created: and you renewest the face of the earth.
 104:31: The glory of the LORD shall endure for ever: the LORD shall rejoice in HIS works.
-104:32: He looks on the earth, and it trembles: he touches the hills, and they smoke.
+104:32: HE looks on the earth, and it trembles: HE touches the hills, and they smoke.
 104:33: I will sing to the LORD as long as I live: I will sing praise to my GOD while I have my being.
-104:34: My meditation of him shall be sweet: I will be glad in the LORD.
+104:34: My meditation of HIM shall be sweet: I will be glad in the LORD.
 104:35: Let the sinners be consumed out of the earth, and let the wicked be no more. Bless you the LORD, O my soul. Praise you the LORD.
 105:1: O give thanks to the LORD; call upon HIS name: make known HIS deeds among the people.
-105:2: Sing to him, sing psalms to him: talk you of all his wondrous works.
-105:3: Glory you in his holy name: let the heart of them rejoice that seek the LORD.
+105:2: Sing to HIM, sing psalms to HIM: talk you of all HIS wondrous works.
+105:3: Glory you in HIS holy name: let the heart of them rejoice that seek the LORD.
 105:4: Seek the LORD, and HIS strength: seek HIS face evermore.
-105:5: Remember his marvellous works that he has done; his wonders, and the judgments of his mouth;
+105:5: Remember HIS marvellous works that HE has done; HIS wonders, and the judgments of HIS mouth;
 105:6: O you seed of Abraham his servant, you children of Jacob his chosen.
-105:7: He is the LORD our GOD: his judgments are in all the earth.
-105:8: He has remembered his covenant for ever, the WORD[JESUS] which he commanded to a thousand generations.
-105:9: Which covenant he made with Abraham, and his oath to Isaac;
+105:7: He is the LORD our GOD: HIS judgments are in all the earth.
+105:8: HE has remembered HIS covenant for ever, the WORD[JESUS] which HE commanded to a thousand generations.
+105:9: Which covenant HE made with Abraham, and his oath to Isaac;
 105:10: And confirmed the same to Jacob for a law, and to Israel for an everlasting covenant:
 105:11: Saying, To you will I give the land of Canaan, the lot of your inheritance:
 105:12: When they were but a few men in number; yes, very few, and strangers in it.
@@ -15709,12 +15709,12 @@ PSALMS
 106:38: And shed innocent blood, even the blood of their sons and of their daughters, whom they sacrificed to the idols of Canaan: and the land was polluted with blood.
 106:39: Thus were they defiled with their own works, and went a whoring with their own inventions.
 106:40: Therefore was the wrath of the LORD kindled against HIS people, insomuch that HE abhorred HIS own inheritance.
-106:41: And he gave them into the hand of the heathen; and they that hated them ruled over them.
+106:41: And HE gave them into the hand of the heathen; and they that hated them ruled over them.
 106:42: Their enemies also oppressed them, and they were brought into subjection under their hand.
-106:43: Many times did he deliver them; but they provoked him with their counsel, and were brought low for their iniquity.
-106:44: Nevertheless he regarded their affliction, when he heard their cry:
-106:45: And he remembered for them his covenant, and repented according to the multitude of his mercies.
-106:46: He made them also to be pitied of all those that carried them captives.
+106:43: Many times did HE deliver them; but they provoked HIM with their counsel, and were brought low for their iniquity.
+106:44: Nevertheless HE regarded their affliction, when HE heard their cry:
+106:45: And HE remembered for them HIS covenant, and repented according to the multitude of HIS mercies.
+106:46: HE made them also to be pitied of all those that carried them captives.
 106:47: Save us, O LORD our GOD, and gather us from among the heathen, to give thanks to your holy name, and to triumph in your praise.
 106:48: Blessed be the LORD GOD of Israel from everlasting to everlasting: and let all the people say, Amen. Praise you the LORD.
 107:1: O give thanks to the LORD, for HE is good: for HIS mercy endures for ever.
@@ -15725,39 +15725,39 @@ PSALMS
 107:6: Then they cried to the LORD in their trouble, and HE delivered them out of their distresses.
 107:7: And HE led them forth by the right way, that they might go to a city of habitation.
 107:8: Oh that men would praise the LORD for HIS goodness, and for HIS wonderful works to the children of men!
-107:9: For he satisfies the longing soul, and fills the hungry soul with goodness.
+107:9: For HE satisfies the longing soul, and fills the hungry soul with goodness.
 107:10: Such as sit in darkness and in the shadow of death, being bound in affliction and iron;
 107:11: Because they rebelled against the words of GOD, and contemned the counsel of the most High:
 107:12: Therefore HE brought down their heart with labour; they fell down, and there was none to help.
 107:13: Then they cried to the LORD in their trouble, and HE saved them out of their distresses.
 107:14: HE brought them out of darkness and the shadow of death, and broke their bands in sunder.
 107:15: Oh that men would praise the LORD for HIS goodness, and for HIS wonderful works to the children of men!
-107:16: For he has broken the gates of brass, and cut the bars of iron in sunder.
+107:16: For HE has broken the gates of brass, and cut the bars of iron in sunder.
 107:17: Fools because of their transgression, and because of their iniquities, are afflicted.
 107:18: Their soul abhors all manner of meat; and they draw near to the gates of death.
 107:19: Then they cry to the LORD in their trouble, and HE saves them out of their distresses.
 107:20: HE sent HIS WORD[JESUS], and healed them, and delivered them from their destructions.
 107:21: Oh that men would praise the LORD for HIS goodness, and for HIS wonderful works to the children of men!
-107:22: And let them sacrifice the sacrifices of thanksgiving, and declare his works with rejoicing.
+107:22: And let them sacrifice the sacrifices of thanksgiving, and declare HIS works with rejoicing.
 107:23: They that go down to the sea in ships, that do business in great waters;
 107:24: These see the works of the LORD, and HIS wonders in the deep.
-107:25: For he commands, and raises the stormy wind, which lifts up the waves of it.
+107:25: For HE commands, and raises the stormy wind, which lifts up the waves of it.
 107:26: They mount up to the heaven, they go down again to the depths: their soul is melted because of trouble.
 107:27: They reel to and fro, and stagger like a drunken man, and are at their wits’ end.
 107:28: Then they cry to the LORD in their trouble, and HE brings them out of their distresses.
 107:29: HE makes the storm a calm, so that the waves of it are still.
 107:30: Then are they glad because they be quiet; so HE brings them to their desired haven.
 107:31: Oh that men would praise the LORD for HIS goodness, and for HIS wonderful works to the children of men!
-107:32: Let them exalt him also in the congregation of the people, and praise him in the assembly of the elders.
-107:33: He turns rivers into a wilderness, and the watersprings into dry ground;
+107:32: Let them exalt HIM also in the congregation of the people, and praise HIM in the assembly of the elders.
+107:33: HE turns rivers into a wilderness, and the watersprings into dry ground;
 107:34: A fruitful land into barrenness, for the wickedness of them that dwell therein.
-107:35: He turns the wilderness into a standing water, and dry ground into watersprings.
-107:36: And there he makes the hungry to dwell, that they may prepare a city for habitation;
+107:35: HE turns the wilderness into a standing water, and dry ground into watersprings.
+107:36: And there HE makes the hungry to dwell, that they may prepare a city for habitation;
 107:37: And sow the fields, and plant vineyards, which may yield fruits of increase.
-107:38: He blesses them also, so that they are multiplied greatly; and suffers not their cattle to decrease.
+107:38: HE blesses them also, so that they are multiplied greatly; and suffers not their cattle to decrease.
 107:39: Again, they are minished and brought low through oppression, affliction, and sorrow.
-107:40: He pours contempt upon princes, and causes them to wander in the wilderness, where there is no way.
-107:41: Yet sets he the poor on high from affliction, and makes him families like a flock.
+107:40: HE pours contempt upon princes, and causes them to wander in the wilderness, where there is no way.
+107:41: Yet sets HE the poor on high from affliction, and makes him families like a flock.
 107:42: The righteous shall see it, and rejoice: and all iniquity shall stop her mouth.
 107:43: Whoever is wise, and will observe these things, even they shall understand the lovingkindness of the LORD.
 108:1: O GOD, my heart is fixed; I will sing and give praise, even with my glory.
@@ -15814,12 +15814,12 @@ PSALMS
 111:1: Praise you the LORD. I will praise the LORD with my whole heart, in the assembly of the upright, and in the congregation.
 111:2: The works of the LORD are great, sought out of all them that have pleasure therein.
 111:3: HIS work is honourable and glorious: and HIS righteousness endures for ever.
-111:4: He has made his wonderful works to be remembered: the LORD is gracious and full of compassion.
-111:5: He has given meat to them that fear him: he will ever be mindful of his covenant.
-111:6: He has shewed his people the power of his works, that he may give them the heritage of the heathen.
-111:7: The works of his hands are verity and judgment; all his commandments are sure.
+111:4: HE has made HIS wonderful works to be remembered: the LORD is gracious and full of compassion.
+111:5: HE has given meat to them that fear HIM: HE will ever be mindful of HIS covenant.
+111:6: HE has shewed HIS people the power of HIS works, that HE may give them the heritage of the heathen.
+111:7: The works of HIS hands are verity and judgment; all HIS commandments are sure.
 111:8: They stand fast for ever and ever, and are done in truth and uprightness.
-111:9: He sent redemption to his people: he has commanded his covenant for ever: holy and reverend is his name.
+111:9: HE sent redemption to HIS people: HE has commanded HIS covenant for ever: holy and reverend is HIS name.
 111:10: The fear of the LORD is the beginning of wisdom: a good understanding have all they that do HIS commandments: HIS praise endures for ever.
 112:1: Praise you the LORD. Blessed is the man that fears the LORD, that delights greatly in HIS commandments.
 112:2: His seed shall be mighty upon earth: the generation of the upright shall be blessed.
@@ -15837,7 +15837,7 @@ PSALMS
 113:4: The LORD is high above all nations, and HIS glory above the heavens.
 113:5: Who is like to the LORD our GOD, who dwells on high,
 113:6: Who humbles himself to look the things that are in heaven, and in the earth!
-113:7: He raises up the poor out of the dust, and lifts the needy out of the dunghill;
+113:7: HE raises up the poor out of the dust, and lifts the needy out of the dunghill;
 113:8: That he may set him with princes, even with the princes of his people.
 113:9: He makes the barren woman to keep house, and to be a joyful mother of children. Praise you the LORD.
 114:1: When Israel went out of Egypt, the house of Jacob from a people of strange language;
@@ -15850,14 +15850,14 @@ PSALMS
 114:8: Which turned the rock into a standing water, the flint into a fountain of waters.
 115:1: Not to us, O LORD, not to us, but to your name give glory, for your mercy, and for your truth’s sake.
 115:2: Therefore should the heathen say, Where is now their GOD?
-115:3: But our GOD is in the heavens: he has done whatsoever he has pleased.
+115:3: But our GOD is in the heavens: HE has done whatsoever HE has pleased.
 115:4: Their idols are silver and gold, the work of men’s hands.
 115:5: They have mouths, but they speak not: eyes have they, but they see not:
 115:6: They have ears, but they hear not: noses have they, but they smell not:
 115:7: They have hands, but they handle not: feet have they, but they walk not: neither speak they through their throat.
 115:8: They that make them are like to them; so is every one that trusts in them.
-115:9: O Israel, trust you in the LORD: he is their help and their shield.
-115:10: O house of Aaron, trust in the LORD: he is their help and their shield.
+115:9: O Israel, trust you in the LORD: HE is their help and their shield.
+115:10: O house of Aaron, trust in the LORD: HE is their help and their shield.
 115:11: You that fear the LORD, trust in the LORD: HE is their help and their shield.
 115:12: The LORD has been mindful of us: HE will bless us; HE will bless the house of Israel; he will bless the house of Aaron.
 115:13: He will bless them that fear the LORD, both small and great.
@@ -15867,7 +15867,7 @@ PSALMS
 115:17: The dead praise not the LORD, neither any that go down into silence.
 115:18: But we will bless the LORD from this time forth and for evermore. Praise the LORD.
 116:1: I love the LORD, because HE has heard my voice and my supplications.
-116:2: Because HE has inclined HIS ear to me, therefore will I call upon him as long as I live.
+116:2: Because HE has inclined HIS ear to me, therefore will I call upon HIM as long as I live.
 116:3: The sorrows of death compassed me, and the pains of hell got hold upon me: I found trouble and sorrow.
 116:4: Then called I upon the name of the LORD; O LORD, I beseech you, deliver my soul.
 116:5: Gracious is the LORD, and righteous; yes, our GOD is merciful.
@@ -15917,8 +15917,8 @@ PSALMS
 118:28: You are my GOD, and I will praise you: you are my GOD, I will exalt you.
 118:29: O give thanks to the LORD; for HE is good: for HIS mercy endures for ever.
 119:1: ALEPH. Blessed are the undefiled in the way, who walk in the law of the LORD.
-119:2: Blessed are they that keep his testimonies, and that seek him with the whole heart.
-119:3: They also do no iniquity: they walk in his ways.
+119:2: Blessed are they that keep HIS testimonies, and that seek HIM with the whole heart.
+119:3: They also do no iniquity: they walk in HIS ways.
 119:4: You have commanded us to keep your precepts diligently.
 119:5: O that my ways were directed to keep your statutes!
 119:6: Then shall I not be ashamed, when I have respect to all your commandments.
@@ -16092,7 +16092,7 @@ PSALMS
 119:174: I have longed for your salvation, O LORD; and your law is my delight.
 119:175: Let my soul live, and it shall praise you; and let your judgments help me.
 119:176: I have gone astray like a lost sheep; seek your servant; for I do not forget your commandments.
-120:1: In my distress I cried to the LORD, and he heard me.
+120:1: In my distress I cried to the LORD, and HE heard me.
 120:2: Deliver my soul, O LORD, from lying lips, and from a deceitful tongue.
 120:3: What shall be given to you? or what shall be done to you, you false tongue?
 120:4: Sharp arrows of the mighty, with coals of juniper.
@@ -16164,8 +16164,8 @@ PSALMS
 130:4: But there is forgiveness with you, that you may be feared.
 130:5: I wait for the LORD, my soul does wait, and in HIS WORD[JESUS] do I hope.
 130:6: My soul waits for the LORD more than they that watch for the morning: I say, more than they that watch for the morning.
-130:7: Let Israel hope in the LORD: for with the LORD there is mercy, and with him is plenteous redemption.
-130:8: And he shall redeem Israel from all his iniquities.
+130:7: Let Israel hope in the LORD: for with the LORD there is mercy, and with HIM is plenteous redemption.
+130:8: And HE shall redeem Israel from all his iniquities.
 131:1: LORD, my heart is not haughty, nor mine eyes lofty: neither do I exercise myself in great matters, or in things too high for me.
 131:2: Surely I have behaved and quieted myself, as a child that is weaned of his mother: my soul is even as a weaned child.
 131:3: Let Israel hope in the LORD from henceforth and for ever.
@@ -16349,15 +16349,15 @@ PSALMS
 145:9: The LORD is good to all: and HIS tender mercies are over all HIS works.
 145:10: All your works shall praise you, O LORD; and your saints shall bless you.
 145:11: They shall speak of the glory of your kingdom, and talk of your power;
-145:12: To make known to the sons of men his mighty acts, and the glorious majesty of his kingdom.
+145:12: To make known to the sons of men HIS mighty acts, and the glorious majesty of HIS kingdom.
 145:13: Your kingdom is an everlasting kingdom, and your dominion endures throughout all generations.
 145:14: The LORD upholds all that fall, and raises up all those that be bowed down.
 145:15: The eyes of all wait upon you; and you givest them their meat in due season.
 145:16: You openest yours hand, and satisfiest the desire of every living thing.
 145:17: The LORD is righteous in all HIS ways, and holy in all HIS works.
-145:18: The LORD is near to all them that call upon him, to all that call upon him in truth.
-145:19: HE will fulfil the desire of them that fear him: HE also will hear their cry, and will save them.
-145:20: The LORD preserves all them that love him: but all the wicked will he destroy.
+145:18: The LORD is near to all them that call upon HIM, to all that call upon HIM in truth.
+145:19: HE will fulfil the desire of them that fear HIM: HE also will hear their cry, and will save them.
+145:20: The LORD preserves all them that love HIM: but all the wicked will he destroy.
 145:21: My mouth shall speak the praise of the LORD: and let all flesh bless HIS holy name for ever and ever.
 146:1: Praise you the LORD. Praise the LORD, O my soul.
 146:2: While I live will I praise the LORD: I will sing praises to my GOD while I have any being.
@@ -16373,11 +16373,11 @@ PSALMS
 147:2: The LORD does build up Jerusalem: he gathers together the outcasts of Israel.
 147:3: He heals the broken in heart, and binds up their wounds.
 147:4: He tells the number of the stars; he calls them all by their names.
-147:5: Great is our LORD, and of great power: his understanding is infinite.
+147:5: Great is our LORD, and of great power: HIS understanding is infinite.
 147:6: The LORD lifts up the meek: HE casts the wicked down to the ground.
 147:7: Sing to the LORD with thanksgiving; sing praise upon the harp to our GOD:
 147:8: Who covers the heaven with clouds, who prepares rain for the earth, who makes grass to grow upon the mountains.
-147:9: He gives to the beast his food, and to the young ravens which cry.
+147:9: HE gives to the beast his food, and to the young ravens which cry.
 147:10: He delights not in the strength of the horse: he takes not pleasure in the legs of a man.
 147:11: The LORD takes pleasure in them that fear him, in those that hope in his mercy.
 147:12: Praise the LORD, O Jerusalem; praise your GOD, O Zion.
@@ -16391,8 +16391,8 @@ PSALMS
 147:20: He has not dealt so with any nation: and as for his judgments, they have not known them. Praise you the LORD.
 148:1: Praise you the LORD. Praise you the LORD from the heavens: praise HIM in the heights.
 148:2: Praise you HIM, all HIS angels: praise you HIM, all HIS hosts.
-148:3: Praise you him, sun and moon: praise him, all you stars of light.
-148:4: Praise him, you heavens of heavens, and you waters that be above the heavens.
+148:3: Praise you HIM, sun and moon: praise HIM, all you stars of light.
+148:4: Praise HIM, you heavens of heavens, and you waters that be above the heavens.
 148:5: Let them praise the name of the LORD: for HE commanded, and they were created.
 148:6: HE has also stablished them for ever and ever: HE has made a decree which shall not pass.
 148:7: Praise the LORD from the earth, you dragons, and all deeps:
@@ -16402,7 +16402,7 @@ PSALMS
 148:11: Kings of the earth, and all people; princes, and all judges of the earth:
 148:12: Both young men, and maidens; old men, and children:
 148:13: Let them praise the name of the LORD: for HIS name alone is excellent; HIS glory is above the earth and heaven.
-148:14: He also exalts the horn of his people, the praise of all his saints; even of the children of Israel, a people near to him. Praise you the LORD.
+148:14: HE also exalts the horn of HIS people, the praise of all HIS saints; even of the children of Israel, a people near to him. Praise you the LORD.
 149:1: Praise you the LORD. Sing to the LORD a new song, and HIS praise in the congregation of saints.
 149:2: Let Israel rejoice in him that made him: let the children of Zion be joyful in their King.
 149:3: Let them praise his name in the dance: let them sing praises to him with the timbrel and harp.
@@ -16411,12 +16411,12 @@ PSALMS
 149:6: Let the high praises of GOD be in their mouth, and a twoedged sword in their hand;
 149:7: To execute vengeance upon the heathen, and punishments upon the people;
 149:8: To bind their kings with chains, and their nobles with fetters of iron;
-149:9: To execute upon them the judgment written: this honour have all his saints. Praise you the LORD.
+149:9: To execute upon them the judgment written: this honour have all HIS saints. Praise you the LORD.
 150:1: Praise you the LORD. Praise GOD in HIS sanctuary: praise HIM in the firmament of HIS power.
-150:2: Praise him for his mighty acts: praise him according to his excellent greatness.
-150:3: Praise him with the sound of the trumpet: praise him with the psaltery and harp.
-150:4: Praise him with the timbrel and dance: praise him with stringed instruments and organs.
-150:5: Praise him upon the loud cymbals: praise him upon the high sounding cymbals.
+150:2: Praise HIM for HIS mighty acts: praise HIM according to HIS excellent greatness.
+150:3: Praise HIM with the sound of the trumpet: praise HIM with the psaltery and harp.
+150:4: Praise HIM with the timbrel and dance: praise HIM with stringed instruments and organs.
+150:5: Praise HIM upon the loud cymbals: praise HIM upon the high sounding cymbals.
 150:6: Let every thing that has breath praise the LORD. Praise you the LORD.
 PROVERBS
 1:1: The proverbs of Solomon the son of David, king of Israel;
