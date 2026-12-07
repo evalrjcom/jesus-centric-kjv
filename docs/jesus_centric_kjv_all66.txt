@@ -5907,7 +5907,7 @@ JOSHUA
 3:7: And the LORD said to Joshua, This day will I begin to magnify you in the sight of all Israel, that they may know that, as I was with Moses, so I will be with you.
 3:8: And you shall command the priests that bear the ark of the covenant, saying, When you are come to the brink of the water of Jordan, you shall stand still in Jordan.
 3:9: And Joshua said to the children of Israel, Come here, and hear the words of the LORD your GOD.
-3:10: And Joshua said, Hereby you shall know that the living GOD is among you, and that he will without fail drive out from before you the Canaanites, and the Hittites, and the Hivites, and the Perizzites, and the Girgashites, and the Amorites, and the Jebusites.
+3:10: And Joshua said, Hereby you shall know that the living GOD is among you, and that HE will without fail drive out from before you the Canaanites, and the Hittites, and the Hivites, and the Perizzites, and the Girgashites, and the Amorites, and the Jebusites.
 3:11: Look, the ark of the covenant of the LORD of all the earth passes over before you into Jordan.
 3:12: Now therefore take you twelve men out of the tribes of Israel, out of every tribe a man.
 3:13: And it shall come to pass, as soon as the soles of the feet of the priests that bear the ark of the LORD, the LORD of all the earth, shall rest in the waters of Jordan, that the waters of Jordan shall be cut off from the waters that come down from above; and they shall stand upon an heap.
@@ -6487,7 +6487,7 @@ JOSHUA
 24:4: And I gave to Isaac Jacob and Esau: and I gave to Esau mount Seir, to possess it; but Jacob and his children went down into Egypt.
 24:5: I sent Moses also and Aaron, and I plagued Egypt, according to that which I did among them: and afterward I brought you out.
 24:6: And I brought your fathers out of Egypt: and you came to the sea; and the Egyptians pursued after your fathers with chariots and horsemen to the Red sea.
-24:7: And when they cried to the LORD, he put darkness between you and the Egyptians, and brought the sea upon them, and covered them; and your eyes have seen what I have done in Egypt: and you lived in the wilderness a long season.
+24:7: And when they cried to the LORD, HE put darkness between you and the Egyptians, and brought the sea upon them, and covered them; and your eyes have seen what I have done in Egypt: and you lived in the wilderness a long season.
 24:8: And I brought you into the land of the Amorites, which lived on the other side Jordan; and they fought with you: and I gave them into your hand, that you might possess their land; and I destroyed them from before you.
 24:9: Then Balak the son of Zippor, king of Moab, arose and warred against Israel, and sent and called Balaam the son of Beor to curse you:
 24:10: But I would not listen to Balaam; therefore he blessed you still: so I delivered you out of his hand.
@@ -6499,7 +6499,7 @@ JOSHUA
 24:16: And the people answered and said, GOD forbid that we should forsake the LORD, to serve other gods;
 24:17: For the LORD our GOD, HE it is that brought us up and our fathers out of the land of Egypt, from the house of bondage, and which did those great signs in our sight, and preserved us in all the way in which we went, and among all the people through whom we passed:
 24:18: And the LORD drove out from before us all the people, even the Amorites which lived in the land: therefore will we also serve the LORD; for HE is our GOD.
-24:19: And Joshua said to the people, You cannot serve the LORD: for he is an holy GOD; he is a jealous GOD; he will not forgive your transgressions nor your sins.
+24:19: And Joshua said to the people, You cannot serve the LORD: for HE is an holy GOD; HE is a jealous GOD; HE will not forgive your transgressions nor your sins.
 24:20: If you forsake the LORD, and serve strange gods, then HE will turn and do you hurt, and consume you, after that HE has done you good.
 24:21: And the people said to Joshua, Nay; but we will serve the LORD.
 24:22: And Joshua said to the people, You are witnesses against yourselves that you have chosen you the LORD, to serve him. And they said, We are witnesses.
@@ -7250,12 +7250,12 @@ FIRST SAMUEL
 1:28: Therefore also I have lent him to the LORD; as long as he lives he shall be lent to the LORD. And he worshipped the LORD there.
 2:1: And Hannah prayed, and said, My heart rejoices in the LORD, mine horn is exalted in the LORD: my mouth is enlarged over mine enemies; because I rejoice in your salvation.
 2:2: There is none holy as the LORD: for there is none beside you: neither is there any rock like our GOD.
-2:3: Talk no more so exceeding proudly; let not arrogancy come out of your mouth: for the LORD is a GOD of knowledge, and by him actions are weighed.
+2:3: Talk no more so exceeding proudly; let not arrogancy come out of your mouth: for the LORD is a GOD of knowledge, and by HIM actions are weighed.
 2:4: The bows of the mighty men are broken, and they that stumbled are girded with strength.
 2:5: They that were full have hired out themselves for bread; and they that were hungry ceased: so that the barren has born seven; and she that has many children is waxed feeble.
 2:6: The LORD kills, and makes alive: HE brings down to the grave, and brings up.
 2:7: The LORD makes poor, and makes rich: he brings low, and lifts up.
-2:8: He raises up the poor out of the dust, and lifts up the beggar from the dunghill, to set them among princes, and to make them inherit the throne of glory: for the pillars of the earth are the LORD’s, and he has set the world upon them.
+2:8: He raises up the poor out of the dust, and lifts up the beggar from the dunghill, to set them among princes, and to make them inherit the throne of glory: for the pillars of the earth are the LORD’s, and HE has set the world upon them.
 2:9: He will keep the feet of his saints, and the wicked shall be silent in darkness; for by strength shall no man prevail.
 2:10: The adversaries of the LORD shall be broken to pieces; out of heaven shall HE thunder upon them: the LORD shall judge the ends of the earth; and he shall give strength to his king, and exalt the horn of his anointed[JESUS].
 2:11: And Elkanah went to Ramah to his house. And the child did minister to the LORD before Eli the priest.
@@ -7367,7 +7367,7 @@ FIRST SAMUEL
 7:5: And Samuel said, Gather all Israel to Mizpeh, and I will pray for you to the LORD.
 7:6: And they gathered together to Mizpeh, and drew water, and poured it out before the LORD, and fasted on that day, and said there, We have sinned against the LORD. And Samuel judged the children of Israel in Mizpeh.
 7:7: And when the Philistines heard that the children of Israel were gathered together to Mizpeh, the lords of the Philistines went up against Israel. And when the children of Israel heard it, they were afraid of the Philistines.
-7:8: And the children of Israel said to Samuel, Cease not to cry to the LORD our GOD for us, that he will save us out of the hand of the Philistines.
+7:8: And the children of Israel said to Samuel, Cease not to cry to the LORD our GOD for us, that HE will save us out of the hand of the Philistines.
 7:9: And Samuel took a sucking LAMB[JESUS], and offered it for a burnt offering wholly to the LORD: and Samuel cried to the LORD for Israel; and the LORD heard him.
 7:10: And as Samuel was offering up the burnt offering, the Philistines drew near to battle against Israel: but the LORD thundered with a great thunder on that day upon the Philistines, and discomfited them; and they were struck before Israel.
 7:11: And the men of Israel went out of Mizpeh, and pursued the Philistines, and struck them, until they came under Bethcar.
@@ -8617,7 +8617,7 @@ SECOND SAMUEL
 22:4: I will call on the LORD, who is worthy to be praised: so shall I be saved from mine enemies.
 22:5: When the waves of death compassed me, the floods of ungodly men made me afraid;
 22:6: The sorrows of hell compassed me about; the snares of death prevented me;
-22:7: In my distress I called upon the LORD, and cried to my GOD: and he did hear my voice out of his temple, and my cry did enter into his ears.
+22:7: In my distress I called upon the LORD, and cried to my GOD: and HE did hear my voice out of HIS temple, and my cry did enter into HIS ears.
 22:8: Then the earth shook and trembled; the foundations of heaven moved and shook, because he was wroth.
 22:9: There went up a smoke out of his nostrils, and fire out of his mouth devoured: coals were kindled by it.
 22:10: He bowed the heavens also, and came down; and darkness was under his feet.
@@ -8714,7 +8714,7 @@ SECOND SAMUEL
 24:11: For when David was up in the morning, the WORD[JESUS] of the LORD came to the prophet Gad, David’s seer, saying,
 24:12: Go and say to David, Thus says the LORD, I offer you three things; choose you one of them, that I may do it to you.
 24:13: So Gad came to David, and told him, and said to him, Shall seven years of famine come to you in your land? or will you flee three months before yours enemies, while they pursue you? or that there be three days’ pestilence in your land? now advise, and see what answer I shall return to HIM that sent me.
-24:14: And David said to Gad, I am in a great strait: let us fall now into the hand of the LORD; for his mercies are great: and let me not fall into the hand of man.
+24:14: And David said to Gad, I am in a great strait: let us fall now into the hand of the LORD; for HIS mercies are great: and let me not fall into the hand of man.
 24:15: So the LORD sent a pestilence upon Israel from the morning even to the time appointed: and there died of the people from Dan even to Beersheba seventy thousand men.
 24:16: And when the angel stretched out his hand upon Jerusalem to destroy it, the LORD repented him of the evil, and said to the angel that destroyed the people, It is enough: stay now yours hand. And the angel of the LORD was by the threshingplace of Araunah the Jebusite.
 24:17: And David spoke to the LORD when he saw the angel that struck the people, and said, Look, I have sinned, and I have done wickedly: but these sheep, what have they done? let yours hand, I pray you, be against me, and against my father’s house.
@@ -9006,7 +9006,7 @@ SECOND SAMUEL
 8:9: There was nothing in the ark save the two tables of stone, which Moses put there at Horeb, when the LORD made a covenant with the children of Israel, when they came out of the land of Egypt.
 8:10: And it happened, when the priests were come out of the holy place, that the cloud filled the house of the LORD,
 8:11: So that the priests could not stand to minister because of the cloud: for the glory of the LORD had filled the house of the LORD.
-8:12: Then spoke Solomon, The LORD said that he would dwell in the thick darkness.
+8:12: Then spoke Solomon, The LORD said that HE would dwell in the thick darkness.
 8:13: I have surely built you an house to dwell in, a settled place for you to abide in for ever.
 8:14: And the king turned his face about, and blessed all the congregation of Israel: (and all the congregation of Israel stood;)
 8:15: And he said, Blessed be the LORD GOD of Israel, which spoke with his mouth to David my father, and has with his hand fulfilled it, saying,
@@ -10008,7 +10008,7 @@ SECOND SAMUEL
 17:12: For they served idols, of which the LORD had said to them, You shall not do this thing.
 17:13: Yet the LORD testified against Israel, and against Judah, by all the prophets, and by all the seers, saying, Turn you from your evil ways, and keep my commandments and my statutes, according to all the law which I commanded your fathers, and which I sent to you by my servants the prophets.
 17:14: Notwithstanding they would not hear, but hardened their necks, like to the neck of their fathers, that did not believe in the LORD their GOD.
-17:15: And they rejected his statutes, and his covenant that he made with their fathers, and his testimonies which he testified against them; and they followed vanity, and became vain, and went after the heathen that were round about them, concerning whom the LORD had charged them, that they should not do like them.
+17:15: And they rejected HIS statutes, and HIS covenant that HE made with their fathers, and HIS testimonies which HE testified against them; and they followed vanity, and became vain, and went after the heathen that were round about them, concerning whom the LORD had charged them, that they should not do like them.
 17:16: And they left all the commandments of the LORD their GOD, and made them molten images, even two calves, and made a grove, and worshipped all the host of heaven, and served Baal.
 17:17: And they caused their sons and their daughters to pass through the fire, and used divination and enchantments, and sold themselves to do evil in the sight of the LORD, to provoke HIM to anger.
 17:18: Therefore the LORD was very angry with Israel, and removed them out of his sight: there was none left but the tribe of Judah only.
@@ -10040,7 +10040,7 @@ SECOND SAMUEL
 18:3: And he did that which was right in the sight of the LORD, according to all that David his father did.
 18:4: He removed the high places, and broke the images, and cut down the groves, and broke in pieces the brasen serpent that Moses had made: for to those days the children of Israel did burn incense to it: and he called it Nehushtan.
 18:5: He trusted in the LORD GOD of Israel; so that after him was none like him among all the kings of Judah, nor any that were before him.
-18:6: For he clung to the LORD, and departed not from following him, but kept his commandments, which the LORD commanded Moses.
+18:6: For he clung to the LORD, and departed not from following HIM, but kept his commandments, which the LORD commanded Moses.
 18:7: And the LORD was with him; and he prospered whithersoever he went forth: and he rebelled against the king of Assyria, and served him not.
 18:8: He struck the Philistines, even to Gaza, and the borders of it, from the tower of the watchmen to the fenced city.
 18:9: And it happened in the fourth year of king Hezekiah, which was the seventh year of Hoshea son of Elah king of Israel, that Shalmaneser king of Assyria came up against Samaria, and besieged it.
@@ -10841,11 +10841,11 @@ SECOND SAMUEL
 16:7: Then on that day David delivered first this psalm to thank the LORD into the hand of Asaph and his brethren.
 16:8: Give thanks to the LORD, call upon HIS name, make known HIS deeds among the people.
 16:9: Sing to him, sing psalms to him, talk you of all his wondrous works.
-16:10: Glory you in his holy name: let the heart of them rejoice that seek the LORD.
+16:10: Glory you in HIS holy name: let the heart of them rejoice that seek the LORD.
 16:11: Seek the LORD and HIS strength, seek HIS face continually.
 16:12: Remember his marvellous works that he has done, his wonders, and the judgments of his mouth;
 16:13: O you seed of Israel his servant, you children of Jacob, his chosen ones.
-16:14: He is the LORD our GOD; his judgments are in all the earth.
+16:14: He is the LORD our GOD; HIS judgments are in all the earth.
 16:15: Be you mindful always of his covenant; the WORD[JESUS] which he commanded to a thousand generations;
 16:16: Even of the covenant which he made with Abraham, and of his oath to Isaac;
 16:17: And has confirmed the same to Jacob for a law, and to Israel for an everlasting covenant,
@@ -11295,7 +11295,7 @@ SECOND SAMUEL
 5:12: Also the Levites which were the singers, all of them of Asaph, of Heman, of Jeduthun, with their sons and their brethren, being arrayed in white linen, having cymbals and psalteries and harps, stood at the east end of the altar, and with them an hundred and twenty priests sounding with trumpets:)
 5:13: It came even to pass, as the trumpeters and singers were as one, to make one sound to be heard in praising and thanking the LORD; and when they lifted up their voice with the trumpets and cymbals and instruments of musick, and praised the LORD, saying, For he is good; for his mercy endures for ever: that then the house was filled with a cloud, even the house of the LORD;
 5:14: So that the priests could not stand to minister by reason of the cloud: for the glory of the LORD had filled the house of GOD.
-6:1: Then said Solomon, The LORD has said that he would dwell in the thick darkness.
+6:1: Then said Solomon, The LORD has said that HE would dwell in the thick darkness.
 6:2: But I have built an house of habitation for you, and a place for your dwelling for ever.
 6:3: And the king turned his face, and blessed the whole congregation of Israel: and all the congregation of Israel stood.
 6:4: And he said, Blessed be the LORD GOD of Israel, who has with his hands fulfilled that which he spoke with his mouth to my father David, saying,
@@ -11461,7 +11461,7 @@ SECOND SAMUEL
 12:9: So Shishak king of Egypt came up against Jerusalem, and took away the treasures of the house of the LORD, and the treasures of the king’s house; he took all: he carried away also the shields of gold which Solomon had made.
 12:10: Instead of which king Rehoboam made shields of brass, and committed them to the hands of the chief of the guard, that kept the entrance of the king’s house.
 12:11: And when the king entered into the house of the LORD, the guard came and fetched them, and brought them again into the guard chamber.
-12:12: And when he humbled himself, the wrath of the LORD turned from him, that he would not destroy him altogether: and also in Judah things went well.
+12:12: And when he humbled himself, the wrath of the LORD turned from him, that HE would not destroy him altogether: and also in Judah things went well.
 12:13: So king Rehoboam strengthened himself in Jerusalem, and reigned: for Rehoboam was one and forty years old when he began to reign, and he reigned seventeen years in Jerusalem, the city which the LORD had chosen out of all the tribes of Israel, to put his name there. And his mother’s name was Naamah an Ammonitess.
 12:14: And he did evil, because he prepared not his heart to seek the LORD.
 12:15: Now the acts of Rehoboam, first and last, are they not written in the book of Shemaiah the prophet, and of Iddo the seer concerning genealogies? And there were wars between Rehoboam and Jeroboam continually.
@@ -11530,7 +11530,7 @@ SECOND SAMUEL
 16:6: Then Asa the king took all Judah; and they carried away the stones of Ramah, and the timber of it, with which Baasha was building; and he built therewith Geba and Mizpah.
 16:7: And at that time Hanani the seer came to Asa king of Judah, and said to him, Because you have relied on the king of Syria, and not relied on the LORD your GOD, therefore is the host of the king of Syria escaped out of yours hand.
 16:8: Were not the Ethiopians and the Lubims a huge host, with very many chariots and horsemen? yet, because you did rely on the LORD, he delivered them into yours hand.
-16:9: For the eyes of the LORD run to and fro throughout the whole earth, to shew HIMSELF strong in the behalf of them whose heart is perfect toward him. Herein you have done foolishly: therefore from henceforth you shall have wars.
+16:9: For the eyes of the LORD run to and fro throughout the whole earth, to shew HIMSELF strong in the behalf of them whose heart is perfect toward HIM. Herein you have done foolishly: therefore from henceforth you shall have wars.
 16:10: Then Asa was wroth with the seer, and put him in a prison house; for he was in a rage with him because of this thing. And Asa oppressed some of the people the same time.
 16:11: And, look, the acts of Asa, first and last, look, they are written in the book of the kings of Judah and Israel.
 16:12: And Asa in the thirty and ninth year of his reign was diseased in his feet, until his disease was exceeding great: yet in his disease he sought not to the LORD, but to the physicians.
@@ -11736,7 +11736,7 @@ SECOND SAMUEL
 25:17: Then Amaziah king of Judah took advice, and sent to Joash, the son of Jehoahaz, the son of Jehu, king of Israel, saying, Come, let us see one another in the face.
 25:18: And Joash king of Israel sent to Amaziah king of Judah, saying, The thistle that was in Lebanon sent to the cedar that was in Lebanon, saying, Give your daughter to my son to wife: and there passed by a wild beast that was in Lebanon, and trode down the thistle.
 25:19: You say, Look, you have struck the Edomites; and yours heart lifts you up to boast: abide now at home; why should you meddle to yours hurt, that you should fall, even you, and Judah with you?
-25:20: But Amaziah would not hear; for it came of GOD, that he might deliver them into the hand of their enemies, because they sought after the gods of Edom.
+25:20: But Amaziah would not hear; for it came of GOD, that HE might deliver them into the hand of their enemies, because they sought after the gods of Edom.
 25:21: So Joash the king of Israel went up; and they saw one another in the face, both he and Amaziah king of Judah, at Bethshemesh, which belongs to Judah.
 25:22: And Judah was put to the worse before Israel, and they fled every man to his tent.
 25:23: And Joash the king of Israel took Amaziah king of Judah, the son of Joash, the son of Jehoahaz, at Bethshemesh, and brought him to Jerusalem, and broke down the wall of Jerusalem from the gate of Ephraim to the corner gate, four hundred cubits.

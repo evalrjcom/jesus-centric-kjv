@@ -1,4 +1,4 @@
-# rule-suggestion.yml  —  version 2.4.0
+# rule-suggestion.yml  —  version 2.5.0
 # Field LABELS are parsed by tools/suggestion_to_rule.py (FIELDS). Change both together.
 # Field IDs are used by the viewer's Suggest button to pre-fill the form (?ref=...&current_text=...).
 name: Rule suggestion
