@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.8.0"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.9.0"""
 import sys
 from pathlib import Path
 
@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 import divine_pronouns as dp  # noqa: E402
 import jesus_centric_kjv_processor as jk  # noqa: E402
 
-BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo", "Le", "Nu", "Zep", "1Co", "Ro", "Mr")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
+BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo", "Le", "Nu", "Zep", "1Co", "Ro", "Mr", "Re", "1Pe", "2Pe", "Col", "Php", "2Ti")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
 
 
 @pytest.fixture(scope="module")
@@ -301,3 +301,16 @@ def test_acts_review(run):
     assert "HE[JESUS]" not in t["Ac 20:36"]                         # Paul kneeled down
     assert "said to him, You see, brother" in t["Ac 21:20"]         # Paul, not JESUS
     assert "HIS Son JESUS" in t["Ac 3:13"] and "denied HIM[JESUS]" in t["Ac 3:13"]
+
+
+# ---- v1.9.0: Epistles and Revelation review ---------------------------------------------------------
+def test_epistles_and_revelation_review(run):
+    t, _ = run
+    assert "HE has chosen us in HIM[JESUS] before the foundation of the world, that we should be holy and without blame before HIM in love" in t["Eph 1:4"]
+    assert "to HIMSELF, according to the good pleasure of HIS will" in t["Eph 1:5"]          # the Father
+    assert "HE[JESUS] might sanctify the people with HIS[JESUS] own blood" in t["Heb 13:12"]
+    assert "HIS[JESUS]" not in t["Php 2:30"] and "HE[JESUS]" not in t["Php 2:30"]            # Epaphroditus
+    assert "HE[JESUS]" not in t["Re 22:1"]                                                    # the angel
+    assert "HIS[JESUS] mouth went a sharp twoedged sword" in t["Re 1:16"]
+    assert "HIS[JESUS] divine power" in t["2Pe 1:3"]
+    assert "who has made both one" in t["Eph 2:14"]
