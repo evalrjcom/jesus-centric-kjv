@@ -7,7 +7,7 @@ uppercases JESUS, and adds [JESUS] markers.
 Canonical source text: the Pure Cambridge Edition (PCE) of the KJV from https://www.bibleprotector.com,
 stored in this repo as docs/TEXT-PCE.txt (one verse per line: "Abbrev C:V text").
 
-Version: 1.6.0 (see __version__; bump together with the docs/README version line)
+Version: 1.6.1 (see __version__; bump together with the docs/README version line)
 """
 import argparse, hashlib, json, os, re, sys, tempfile
 import urllib.error, urllib.request
@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import divine_pronouns as dp  # noqa: E402
 import red_letter as rl  # noqa: E402   NEW v1.5.0: words of JESUS
 
-__version__ = "1.6.0"
+__version__ = "1.6.1"
 # CHANGED v1.1.0: hard cap on a downloaded/loaded source (the real PCE file is ~4.5 MB).
 MAX_SOURCE_BYTES = 32 * 1024 * 1024
 
@@ -164,6 +164,18 @@ def validate(verses: list) -> None:
             raise PCEError(f"empty verse text at {v['abbr']} {v['chapter']}:{v['verse']}")
 
 
+class _HttpsOnlyRedirect(urllib.request.HTTPRedirectHandler):
+    """NEW v1.6.1: urllib follows redirects to ftp:// and file-like schemes; a download may only
+    redirect to http(s)."""
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not re.match(r"^https?://", newurl, re.I):
+            raise urllib.error.URLError(f"refusing redirect to non-http(s) URL {newurl!r}")
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+_OPENER = urllib.request.build_opener(_HttpsOnlyRedirect)
+
+
 def load_pce(source=None, timeout: float = 30.0, sha256=None):
     """Load and validate the PCE text. Returns (verses, origin).
 
@@ -177,7 +189,7 @@ def load_pce(source=None, timeout: float = 30.0, sha256=None):
         if re.match(r"^https?://", cand, re.I):
             try:
                 req = urllib.request.Request(cand, headers={"User-Agent": f"jesus-centric-kjv/{__version__}"})
-                with urllib.request.urlopen(req, timeout=timeout) as r:
+                with _OPENER.open(req, timeout=timeout) as r:   # CHANGED v1.6.1: scheme-restricted redirects
                     # CHANGED v1.1.0: bounded read; r.read() was unbounded (memory exhaustion on a bad URL).
                     data = r.read(MAX_SOURCE_BYTES + 1)
             except (urllib.error.URLError, TimeoutError, OSError, ValueError) as e:
@@ -770,7 +782,7 @@ def main(argv=None):
                    help="skip the stage that writes HE / HIM (and HE[JESUS] / HIM[JESUS]) for divine pronouns")
     p.add_argument("--pronoun-forms", default=",".join(dp.DEFAULT_FORMS), metavar="LIST",
                    help="which divine pronouns are capitalized, comma separated (default he,him,his,himself; "
-                        "he,him is the pre-1.6.0 behaviour)")
+                        "he,him is the pre-1.6.1 behaviour)")
     p.add_argument("--pronoun-mark", choices=dp.MARK_MODES, default="jesus",
                    help="which divine he/him get [JESUS]: jesus = only those that refer to JESUS (default), "
                         "all = every divine pronoun (the pre-1.4.0 behaviour)")

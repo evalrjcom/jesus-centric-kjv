@@ -29,14 +29,14 @@ How a pronoun is resolved (heuristic, tuned for precision):
       exclude = he (not divine)
   * Which resolved referents carry [JESUS]: JESUS_REFERENTS (mark="jesus", default) or all (mark="all").
 
-Version: 1.6.0
+Version: 1.6.1
 """
 import csv
 import io
 import re
 from pathlib import Path
 
-__version__ = "1.6.0"
+__version__ = "1.6.1"
 
 JESUS_MARK = "[JESUS]"
 ACTIONS = ("include", "divine", "exclude")   # CHANGED v1.4.0: + divine (HE without [JESUS])
@@ -125,6 +125,10 @@ upright simple slothful drunkard stranger sojourner traveller wayfaring builder 
 """.split())
 RELATIVE_WORDS = {"which", "that", "whom", "who", "whose"}   # NEW v1.4.2
 GENERIC_FOLLOW = re.compile(r"^\s+(?:that|which|who|whom|whose)\b")
+# NEW v1.6.1: possessives that belong to a creature or an indefinite person, never to GOD:
+# "after his kind" (Gen 1:21), "to every seed his own body" (1Co 15:38), "whoso ... his".
+KIND_FOLLOW = re.compile(r"^\s+(?:own\s+)?kinds?\b")
+EVERY_X_HIS = re.compile(r"\b(?:to|unto|upon|for)?\s*every\s+\w+\s+(?:upon\s+|in\s+)?$", re.I)   # "to every seed his own", "every thing upon his day"
 SENT_ME = re.compile(r"^\s+(?:that|which|who)\s+(?:sent|has sent|hath sent)\s+me\b")
 # Words before a mention that leave it in subject position ("And JESUS said", "when the LORD saw").
 SUBJECT_PREV = set("""and but then when for that because if so now behold look lo yet until as since lest how
@@ -355,6 +359,11 @@ class Resolver:
             if SENT_ME.match(after):
                 return "divine", "God", "high", "he/him that sent me"
             return "human", "generic", "high", "generic 'he that' / 'him that'"
+        if m.pron in ("his", "himself"):
+            if KIND_FOLLOW.match(after):
+                return "other", "human", "high", "'his kind': a creature's, not GOD's"
+            if EVERY_X_HIS.search(text[:m.start]):
+                return "other", "human", "high", "'every X his': the possessor is X, not GOD"
         ap = APPOSITIVE.match(after)
         if ap and m.pron in ("he", "him"):
             cat = _divine_category(ap.group("d"), self._nt) or MIDSENTENCE_DIVINE.get(ap.group("d"))

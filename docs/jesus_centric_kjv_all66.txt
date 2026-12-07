@@ -19,7 +19,7 @@ GENESIS
 1:18: And to rule over the day and over the night, and to divide the light from the darkness: and GOD saw that it was good.
 1:19: And the evening and the morning were the fourth day.
 1:20: And GOD said, Let the waters bring forth abundantly the moving creature that has life, and fowl that may fly above the earth in the open firmament of heaven.
-1:21: And GOD created great whales, and every living creature that moves, which the waters brought forth abundantly, after their kind, and every winged fowl after HIS kind: and GOD saw that it was good.
+1:21: And GOD created great whales, and every living creature that moves, which the waters brought forth abundantly, after their kind, and every winged fowl after his kind: and GOD saw that it was good.
 1:22: And GOD blessed them, saying, Be fruitful, and multiply, and fill the waters in the seas, and let fowl multiply in the earth.
 1:23: And the evening and the morning were the fifth day.
 1:24: And GOD said, Let the earth bring forth the living creature after his kind, cattle, and creeping thing, and beast of the earth after his kind: and it was so.
@@ -3440,7 +3440,7 @@ LEVITICUS
 23:34: Speak to the children of Israel, saying, The fifteenth day of this seventh month shall be the feast of tabernacles for seven days to the LORD.
 23:35: On the first day shall be an holy convocation: you shall do no servile work therein.
 23:36: Seven days you shall offer an offering made by fire to the LORD: on the eighth day shall be an holy convocation to you; and you shall offer an offering made by fire to the LORD: it is a solemn assembly; and you shall do no servile work therein.
-23:37: These are the feasts of the LORD, which you shall proclaim to be holy convocations, to offer an offering made by fire to the LORD, a burnt offering, and a meat offering, a sacrifice, and drink offerings, every thing upon HIS day:
+23:37: These are the feasts of the LORD, which you shall proclaim to be holy convocations, to offer an offering made by fire to the LORD, a burnt offering, and a meat offering, a sacrifice, and drink offerings, every thing upon his day:
 23:38: Beside the sabbaths of the LORD, and beside your gifts, and beside all your vows, and beside all your freewill offerings, which you give to the LORD.
 23:39: Also in the fifteenth day of the seventh month, when you have gathered in the fruit of the land, you shall keep a feast to the LORD seven days: on the first day shall be a sabbath, and on the eighth day shall be a sabbath.
 23:40: And you shall take you on the first day the boughs of goodly trees, branches of palm trees, and the boughs of thick trees, and willows of the brook; and you shall rejoice before the LORD your GOD seven days.
@@ -4455,7 +4455,7 @@ NUMBERS
 24:4: He has said, which heard the words of GOD, which saw the vision of the Almighty, falling into a trance, but having his eyes open:
 24:5: How goodly are your tents, O Jacob, and your tabernacles, O Israel!
 24:6: As the valleys are they spread forth, as gardens by the river’s side, as the trees of lign aloes which the LORD has planted, and as cedar trees beside the waters.
-24:7: HE shall pour the water out of HIS buckets, and HIS seed shall be in many waters, and HIS king shall be higher than Agag, and his kingdom shall be exalted.
+24:7: He shall pour the water out of his buckets, and his seed shall be in many waters, and his king shall be higher than Agag, and his kingdom shall be exalted.
 24:8: GOD brought him forth out of Egypt; he has as it were the strength of an unicorn: he shall eat up the nations his enemies, and shall break their bones, and pierce them through with his arrows.
 24:9: He couched, he lay down as a lion, and as a great lion: who shall stir him up? Blessed is he that blesses you, and cursed is he that curses you.
 24:10: And Balak’s anger was kindled against Balaam, and he struck his hands together: and Balak said to Balaam, I called you to curse mine enemies, and, look, you have altogether blessed them these three times.
@@ -14734,7 +14734,7 @@ PSALMS
 52:4: You lovest all devouring words, O you deceitful tongue.
 52:5: GOD shall likewise destroy you for ever, HE shall take you away, and pluck you out of your dwelling place, and root you out of the land of the living. Selah.
 52:6: The righteous also shall see, and fear, and shall laugh at him:
-52:7: Look, this is the man that made not GOD HIS strength; but trusted in the abundance of HIS riches, and strengthened HIMSELF in HIS wickedness.
+52:7: Look, this is the man that made not GOD his strength; but trusted in the abundance of his riches, and strengthened himself in his wickedness.
 52:8: But I am like a green olive tree in the house of GOD: I trust in the mercy of GOD for ever and ever.
 52:9: I will praise you for ever, because you have done it: and I will wait on your name; for it is good before your saints.
 53:1: The fool has said in his heart, There is no GOD. Corrupt are they, and have done abominable iniquity: there is none that does good.
@@ -28127,7 +28127,7 @@ ROMANS
 6:13: Neither yield you your members as instruments of unrighteousness to sin: but yield yourselves to GOD, as those that are alive from the dead, and your members as instruments of righteousness to GOD.
 6:14: For sin shall not have dominion over you: for you are not under the law, but under grace.
 6:15: What then? shall we sin, because we are not under the law, but under grace? GOD forbid.
-6:16: Know you not, that to whom you yield yourselves servants to obey, HIS servants you are to whom you obey; whether of sin to death, or of obedience to righteousness?
+6:16: Know you not, that to whom you yield yourselves servants to obey, his servants you are to whom you obey; whether of sin to death, or of obedience to righteousness?
 6:17: But GOD be thanked, that you were the servants of sin, but you have obeyed from the heart that form of doctrine which was delivered you.
 6:18: Being then made free from sin, you became the servants of righteousness.
 6:19: I speak after the manner of men because of the infirmity of your flesh: for as you have yielded your members servants to uncleanness and to iniquity to iniquity; even so now yield your members servants to righteousness to holiness.
@@ -28800,7 +28800,7 @@ ROMANS
 15:35: But some man will say, How are the dead raised up? and with what body do they come?
 15:36: You fool, that which you sowest is not quickened, except it die:
 15:37: And that which you sowest, you sowest not that body that shall be, but bare grain, it may chance of wheat, or of some other grain:
-15:38: But GOD gives it a body as it has pleased HIM, and to every seed HIS own body.
+15:38: But GOD gives it a body as it has pleased HIM, and to every seed his own body.
 15:39: All flesh is not the same flesh: but there is one kind of flesh of men, another flesh of beasts, another of fishes, and another of birds.
 15:40: There are also celestial bodies, and bodies terrestrial: but the glory of the celestial is one, and the glory of the terrestrial is another.
 15:41: There is one glory of the sun, and another glory of the moon, and another glory of the stars: for one star differs from another star in glory.
