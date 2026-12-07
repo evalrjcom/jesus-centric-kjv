@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.7.0"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.8.0"""
 import sys
 from pathlib import Path
 
@@ -289,3 +289,15 @@ def test_override_include_passes_jesus_to_following_pronouns(run):
     t, _ = run
     assert "HE[JESUS] left them, and went out of the city into Bethany; and HE[JESUS] lodged there" in t["Mt 21:17"]
     assert "HE[JESUS] constrained HIS[JESUS] disciples" in t["Mr 6:45"]
+
+
+# ---- v1.8.0: Acts review ---------------------------------------------------------------------------
+def test_acts_review(run):
+    t, _ = run
+    assert "when HE[JESUS] had spoken these things, while they beheld, HE[JESUS] was taken up" in t["Ac 1:9"]
+    assert "HE has appointed a day" in t["Ac 17:31"] and "raised HIM[JESUS] from the dead" in t["Ac 17:31"]
+    assert "as though HE needed any thing" in t["Ac 17:25"]        # GOD the Creator, not JESUS
+    assert "HE[JESUS]" not in t["Ac 9:43"]                          # Peter tarried in Joppa
+    assert "HE[JESUS]" not in t["Ac 20:36"]                         # Paul kneeled down
+    assert "said to him, You see, brother" in t["Ac 21:20"]         # Paul, not JESUS
+    assert "HIS Son JESUS" in t["Ac 3:13"] and "denied HIM[JESUS]" in t["Ac 3:13"]

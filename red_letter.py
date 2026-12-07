@@ -1,6 +1,6 @@
 """Words of JESUS ("red letter"): which words of each verse JESUS speaks.
 
-Version: 1.7.0
+Version: 1.8.0
 
 Data: red_letter.tsv, one row per span, `ref  start  end`, where start/end are 1-based word numbers
 (inclusive) in the PCE verse as printed (italic brackets dropped, words split on spaces). The file is
@@ -26,7 +26,7 @@ import difflib
 import re
 from pathlib import Path
 
-__version__ = "1.7.0"
+__version__ = "1.8.0"
 
 MAX_BYTES = 2_000_000
 _WORD = re.compile(r"\S+")
