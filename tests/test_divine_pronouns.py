@@ -384,3 +384,4 @@ def test_pentateuch_review(run):
     assert "HE is the Rock, HIS work is perfect" in t["De 32:4"]
     assert "HE[JESUS]" not in t["De 32:4"]
     assert "as he is able" in t["De 16:17"] and "which HE has given you" in t["De 16:17"]
+
