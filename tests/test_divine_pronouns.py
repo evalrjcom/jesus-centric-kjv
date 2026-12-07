@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.6.0"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.6.1"""
 import sys
 from pathlib import Path
 
@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 import divine_pronouns as dp  # noqa: E402
 import jesus_centric_kjv_processor as jk  # noqa: E402
 
-BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
+BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo", "Le", "Nu", "Zep", "1Co", "Ro")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
 
 
 @pytest.fixture(scope="module")
@@ -243,3 +243,29 @@ def test_overrides_accept_his_and_himself(tmp_path):
     f.write_text("Mt 5:1\tthem\t1\tinclude\n", encoding="utf-8")
     with pytest.raises(dp.OverridesError, match="word must be one of"):
         dp.load_overrides(str(f))
+
+
+# ---- v1.6.1: possessives that belong to a creature or an indefinite person -------------------------
+def test_creature_and_every_x_possessives_stay_lowercase(run):
+    t, _ = run
+    assert "every winged fowl after his kind" in t["Ge 1:21"]
+    assert "to every seed his own body" in t["1Co 15:38"]
+    assert "every thing upon his day" in t["Le 23:37"]
+    assert "HIS strength" not in t["Ps 52:7"] and "his strength" in t["Ps 52:7"]
+    assert "HIS buckets" not in t["Nu 24:7"]
+    assert "his servants you are" in t["Ro 6:16"]
+
+
+def test_every_x_his_still_allows_divine_his(run):
+    t, _ = run
+    assert "every morning does HE bring HIS judgment" in t["Zep 3:5"]
+
+
+def test_download_redirect_to_non_http_is_refused():
+    import urllib.error
+    import urllib.request
+    import jesus_centric_kjv_processor as proc
+    h = proc._HttpsOnlyRedirect()
+    req = urllib.request.Request("https://example.com/a")
+    with pytest.raises(urllib.error.URLError):
+        h.redirect_request(req, None, 302, "Found", {}, "ftp://example.com/x")

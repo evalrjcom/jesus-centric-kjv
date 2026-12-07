@@ -770,3 +770,12 @@ Joh 21:17	him	3	include	v1.6.0 Gospel review
 Joh 21:19	he	1	include	v1.6.0 Gospel review
 Joh 21:19	he	3	include	v1.6.0 Gospel review
 Joh 21:19	he	4	include	v1.6.0 Gospel review
+Nu 24:7	he	1	exclude	v1.6.1 audit: Israel, not GOD
+Nu 24:7	his	1	exclude	v1.6.1 audit: Israel
+Nu 24:7	his	2	exclude	v1.6.1 audit: Israel
+Nu 24:7	his	3	exclude	v1.6.1 audit: Israel's king
+Ps 52:7	his	1	exclude	v1.6.1 audit: the man's strength
+Ps 52:7	his	2	exclude	v1.6.1 audit: the man's riches
+Ps 52:7	himself	1	exclude	v1.6.1 audit: the man
+Ps 52:7	his	3	exclude	v1.6.1 audit: the man's wickedness
+Ro 6:16	his	1	exclude	v1.6.1 audit: whom you obey (sin or obedience)
