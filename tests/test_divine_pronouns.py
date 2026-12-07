@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.6.1"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 1.7.0"""
 import sys
 from pathlib import Path
 
@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 import divine_pronouns as dp  # noqa: E402
 import jesus_centric_kjv_processor as jk  # noqa: E402
 
-BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo", "Le", "Nu", "Zep", "1Co", "Ro")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
+BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo", "Le", "Nu", "Zep", "1Co", "Ro", "Mr")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
 
 
 @pytest.fixture(scope="module")
@@ -269,3 +269,23 @@ def test_download_redirect_to_non_http_is_refused():
     req = urllib.request.Request("https://example.com/a")
     with pytest.raises(urllib.error.URLError):
         h.redirect_request(req, None, 302, "Found", {}, "ftp://example.com/x")
+
+
+# ---- v1.7.0: Gospel recall ------------------------------------------------------------------------
+def test_place_names_do_not_break_the_gospel_chain(run):
+    t, _ = run
+    assert "And seeing the multitudes, HE[JESUS] went up into a mountain" in t["Mt 5:1"]
+    assert "HIS[JESUS] disciples came to him" in t["Mt 5:1"]
+    assert "and they brought to HIM[JESUS] all sick people" in t["Mt 4:24"]
+
+
+def test_place_names_rule_is_new_testament_only(run):
+    t, _ = run
+    assert "But his wife looked back from behind him" in t["Ge 19:26"]   # Lot's wife
+    assert "HE said" not in t["2Ki 2:6"]   # Elisha, not the LORD
+
+
+def test_override_include_passes_jesus_to_following_pronouns(run):
+    t, _ = run
+    assert "HE[JESUS] left them, and went out of the city into Bethany; and HE[JESUS] lodged there" in t["Mt 21:17"]
+    assert "HE[JESUS] constrained HIS[JESUS] disciples" in t["Mr 6:45"]
