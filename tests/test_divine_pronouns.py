@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.5.0"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.6.0"""
 import sys
 from pathlib import Path
 
@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 import divine_pronouns as dp  # noqa: E402
 import jesus_centric_kjv_processor as jk  # noqa: E402
 
-BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo", "Le", "Nu", "Zep", "1Co", "Ro", "Mr", "Re", "1Pe", "2Pe", "Col", "Php", "2Ti", "Jer", "De", "Eze", "Pr", "Job", "Mic", "Mal", "Da", "Zec", "Jos", "1Sa", "2Sa", "1Ch", "2Ch")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
+BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo", "Le", "Nu", "Zep", "1Co", "Ro", "Mr", "Re", "1Pe", "2Pe", "Col", "Php", "2Ti", "Jer", "De", "Eze", "Pr", "Job", "Mic", "Mal", "Da", "Zec", "Jos", "1Sa", "2Sa", "1Ch", "2Ch", "La", "Ho", "Joe", "Am", "Na", "Ec")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
 
 
 @pytest.fixture(scope="module")
@@ -395,3 +395,13 @@ def test_historical_books_review(run):
     assert "HIS way is perfect" in t["2Sa 22:31"]
     assert "when he humbled himself" in t["2Ch 12:12"] and "that HE would not destroy" in t["2Ch 12:12"]  # Rehoboam humbles himself
     assert "For he clung to the LORD" in t["2Ki 18:6"] and "following HIM" in t["2Ki 18:6"]               # Hezekiah clung
+
+
+# ---- v2.6.0: Proverbs, Ecclesiastes, Lamentations and the minor prophets -------------------------------
+def test_wisdom_and_minor_prophets_review(run):
+    t, _ = run
+    assert "HE turns it whithersoever HE will" in t["Pr 21:1"]
+    assert "the ways of man are before the eyes of the LORD, and HE ponders all his goings" in t["Pr 5:21"]   # 'his goings' = man's
+    assert "wait for HIM" in t["La 3:25"] and "seeks HIM" in t["La 3:25"]
+    assert "HE has given you the former rain" in t["Joe 2:23"]
+    assert "HE[JESUS]" not in t["Pr 21:1"]
