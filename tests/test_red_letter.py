@@ -1,4 +1,4 @@
-"""Tests for the words of JESUS (red letter): red_letter.tsv -> docs/red_letter.json.  Version: 2.2.0"""
+"""Tests for the words of JESUS (red letter): red_letter.tsv -> docs/red_letter.json.  Version: 2.3.0"""
 import json
 import sys
 from pathlib import Path
