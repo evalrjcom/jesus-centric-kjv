@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.3.0"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.4.0"""
 import sys
 from pathlib import Path
 
@@ -375,3 +375,12 @@ def test_job_and_prophets_review(run):
     assert "HE[JESUS]" not in t["Job 26:7"]
     assert "HE has made the earth by HIS power" in t["Jer 51:15"]
     assert "he eats grass as an ox" in t["Job 40:15"]       # behemoth, not GOD
+
+
+# ---- v2.4.0: Pentateuch review ------------------------------------------------------------------------
+def test_pentateuch_review(run):
+    t, _ = run
+    assert "made HE man" in t["Ge 9:6"] and "shall his blood be shed" in t["Ge 9:6"]   # man's blood stays lowercase
+    assert "HE is the Rock, HIS work is perfect" in t["De 32:4"]
+    assert "HE[JESUS]" not in t["De 32:4"]
+    assert "as he is able" in t["De 16:17"] and "which HE has given you" in t["De 16:17"]
