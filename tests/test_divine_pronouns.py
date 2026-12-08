@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.8.0"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.9.0"""
 import sys
 from pathlib import Path
 
@@ -420,3 +420,16 @@ def test_golden_verses_do_not_drift(run):
         if t.get(ref) != want:
             drift.append(f"{ref}\n  want: {want}\n  got:  {t.get(ref)}")
     assert not drift, "golden verses changed:\n" + "\n".join(drift[:5])
+
+
+# ---- v2.9.0: audit of the [JESUS] marks (chained "he" must not jump to Jesus from someone else) --------
+def test_jesus_marks_audit(run):
+    t, _ = run
+    assert "HE[JESUS]" not in t["Mt 9:7"] and "he arose" in t["Mt 9:7"]                    # the paralytic
+    assert "HE[JESUS]" not in t["Lu 5:25"]                                                 # the healed man
+    assert "HIS[JESUS]" not in t["Lu 3:18"] and "HE[JESUS]" not in t["Lu 3:18"]            # John the Baptist
+    assert "which he has" in t["Mr 4:25"]                                                   # a man in the saying
+    assert "they that bare him stood still" in t["Lu 7:14"] and "HE[JESUS] said, Young man" in t["Lu 7:14"]
+    assert "he had heard many things" in t["Lu 23:8"] and "he hoped" in t["Lu 23:8"]       # Herod
+    assert "he had preached boldly" in t["Ac 9:27"] and "HE[JESUS] had spoken to him" in t["Ac 9:27"]   # Saul vs the Lord
+    assert "HE[JESUS] said to him, Follow me" in t["Lu 5:27"] or "HE[JESUS] said" in t["Lu 5:27"]
