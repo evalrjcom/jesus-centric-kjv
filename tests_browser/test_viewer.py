@@ -1,4 +1,4 @@
-"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 2.9.0
+"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 2.9.1
 
 Kept out of tests/ because it needs Playwright and Chromium:
   python3 -m pip install 'playwright>=1.45,<2' pytest && python3 -m playwright install --with-deps chromium
