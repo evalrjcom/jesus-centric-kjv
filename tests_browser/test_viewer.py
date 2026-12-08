@@ -1,4 +1,4 @@
-"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 2.7.0
+"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 2.8.0
 
 Kept out of tests/ because it needs Playwright and Chromium:
   python3 -m pip install 'playwright>=1.45,<2' pytest && python3 -m playwright install --with-deps chromium
@@ -282,3 +282,21 @@ def test_his_and_himself_are_highlighted():
     html = open(__import__("pathlib").Path(__file__).resolve().parent.parent / "docs" / "index.html", encoding="utf-8").read()
     m = re.search(r"const DIVINE_RE = /(.*)/g;", html)
     assert m and "HIS" in m.group(1) and "HIMSELF" in m.group(1)
+
+
+def test_jesus_only_toggle(page):
+    # NEW v2.8.0: "JESUS only" keeps [JESUS]-marked words highlighted and un-highlights LORD / GOD / plain HE
+    open_at(page, "#Gen/1/5")
+    sel = '.verse[data-ref="1:5"]'
+    assert '<span class="divine">HE</span>' in page.inner_html(sel)
+    page.click("#jesusToggle")
+    assert page.get_attribute("#jesusToggle", "aria-pressed") == "true"
+    assert 'class="divine"' not in page.inner_html(sel)
+    open_at(page, "#John/1/1")
+    html = page.inner_html('.verse[data-ref="1:1"]')
+    assert 'class="divine">[JESUS]' in html and 'class="divine">GOD' not in html
+    page.reload()
+    page.wait_for_selector('.verse[data-ref="1:1"]')
+    assert page.get_attribute("#jesusToggle", "aria-pressed") == "true"      # remembered
+    page.click("#jesusToggle")
+    assert 'class="divine">GOD' in page.inner_html('.verse[data-ref="1:1"]')
