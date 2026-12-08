@@ -29,14 +29,14 @@ How a pronoun is resolved (heuristic, tuned for precision):
       exclude = he (not divine)
   * Which resolved referents carry [JESUS]: JESUS_REFERENTS (mark="jesus", default) or all (mark="all").
 
-Version: 2.9.1
+Version: 2.10.0
 """
 import csv
 import io
 import re
 from pathlib import Path
 
-__version__ = "2.9.1"
+__version__ = "2.10.0"
 
 JESUS_MARK = "[JESUS]"
 ACTIONS = ("include", "divine", "exclude")   # CHANGED v1.4.0: + divine (HE without [JESUS])
@@ -583,6 +583,37 @@ def _csv_cell(s):
 def _csv_safe(x):
     s = "" if x is None else str(x)
     return "'" + s if s[:1] in ("=", "+", "-", "@") else s
+
+
+# NEW v2.10.0: the viewer's "why" tap. Same token rule as the viewer's DIVINE_RE for pronouns: HE / HIM / HIS /
+# HIMSELF in capitals, except the Psalm 119 acrostic letter "HE. X".
+_CAP_PRONOUN = re.compile(r"\b(HE(?!\.\s+[A-Z])|HIM|HIS|HIMSELF)\b")
+_ANY_PRONOUN = re.compile(r"\b(he|him|his|himself)\b", re.I)
+
+
+def build_why(decisions, texts_by_ref):
+    """{ref: [reason, ...]} with one entry per capitalized pronoun in the verse, in text order.
+
+    The decisions are keyed like the overrides (ref, form, occurrence over every pronoun of that form), so the
+    n-th HE in a verse is matched to its decision by counting. A pronoun with no decision (e.g. one the source
+    already capitalized) gets an empty reason; the viewer then shows nothing for it."""
+    by_key = {(d["ref"], d["word"].lower(), d["occurrence"]): d for d in decisions}
+    out = {}
+    for ref, text in texts_by_ref.items():
+        seen, reasons = {}, []
+        for m in _ANY_PRONOUN.finditer(text):
+            form = m.group(1).lower()
+            seen[form] = seen.get(form, 0) + 1
+            if m.group(1) == m.group(1).upper() and _CAP_PRONOUN.match(text, m.start()):
+                d = by_key.get((ref, form, seen[form]))
+                if d and d["status"] == "include":
+                    who = d["referent"] or "GOD"
+                    reasons.append(f"{who} ({d['confidence']}): {d['reason']}")
+                else:
+                    reasons.append("")
+        if any(reasons):
+            out[ref] = reasons
+    return out
 
 
 def write_review(decisions, prefix, book_order, samples=None):

@@ -1,4 +1,4 @@
-"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 2.9.1
+"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 2.10.0
 
 Kept out of tests/ because it needs Playwright and Chromium:
   python3 -m pip install 'playwright>=1.45,<2' pytest && python3 -m playwright install --with-deps chromium
@@ -214,10 +214,10 @@ def test_divine_pronouns_highlighted(page):
     # acrostic letter "HE." (119:33) is not a pronoun and stays plain.
     open_at(page, "#Gen/1/5")
     html = page.inner_html('.verse[data-ref="1:5"]')
-    assert '<span class="divine">HE</span> called Night' in html
+    assert '>HE</span> called Night' in html and 'class="divine' in html
     open_at(page, "#Ps/119/33")
     html = page.inner_html('.verse[data-ref="119:33"]')
-    assert '<span class="divine">HE</span>' not in html and "HE." in html
+    assert '>HE</span>' not in html and "HE." in html
 
 
 def test_share_sends_the_link_once(page):
@@ -288,15 +288,36 @@ def test_jesus_only_toggle(page):
     # NEW v2.8.0: "JESUS only" keeps [JESUS]-marked words highlighted and un-highlights LORD / GOD / plain HE
     open_at(page, "#Gen/1/5")
     sel = '.verse[data-ref="1:5"]'
-    assert '<span class="divine">HE</span>' in page.inner_html(sel)
+    assert '>HE</span>' in page.inner_html(sel)
     page.click("#jesusToggle")
     assert page.get_attribute("#jesusToggle", "aria-pressed") == "true"
     assert 'class="divine"' not in page.inner_html(sel)
     open_at(page, "#John/1/1")
     html = page.inner_html('.verse[data-ref="1:1"]')
-    assert 'class="divine">[JESUS]' in html and 'class="divine">GOD' not in html
+    assert '>[JESUS]</span>' in html and 'class="divine">GOD' not in html
     page.reload()
     page.wait_for_selector('.verse[data-ref="1:1"]')
     assert page.get_attribute("#jesusToggle", "aria-pressed") == "true"      # remembered
     page.click("#jesusToggle")
     assert 'class="divine">GOD' in page.inner_html('.verse[data-ref="1:1"]')
+
+
+def test_tap_pronoun_shows_why(page):
+    # NEW v2.10.0: a capitalized pronoun carries its reason (from pronoun_why.json) and shows it on tap
+    open_at(page, "#Gen/1/5")
+    sel = '.verse[data-ref="1:5"] .has-why'
+    page.wait_for_selector(sel)
+    assert "GOD" in page.get_attribute(sel, "data-why")
+    page.click(sel)
+    page.wait_for_selector("#toast.show")
+    assert "GOD" in page.inner_text("#toast")
+    open_at(page, "#Gen/1/1")                       # a verse without a pronoun has no why spans
+    assert page.query_selector('.verse[data-ref="1:1"] .has-why') is None
+
+
+def test_viewer_works_without_pronoun_why_file(page):
+    page.route("**/pronoun_why.json", lambda route: route.fulfill(status=404, body="nope"))
+    page.reload()
+    open_at(page, "#Gen/1/5")
+    html = page.inner_html('.verse[data-ref="1:5"]')
+    assert '>HE</span>' in html and "has-why" not in html

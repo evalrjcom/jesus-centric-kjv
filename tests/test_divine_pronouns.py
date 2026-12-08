@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.9.1"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.10.0"""
 import sys
 from pathlib import Path
 
@@ -443,3 +443,28 @@ def test_epistle_marks_audit(run):
     assert "has HE quickened together with HIM[JESUS]" in t["Col 2:13"]            # GOD quickened, together with Christ
     assert "HIS promise" in t["2Pe 3:9"] and "HIS[JESUS] promise" not in t["2Pe 3:9"]
     assert "when HE[JESUS] shall appear" in t["1Jo 3:2"]
+
+
+# ---- v2.10.0: "why" file for the viewer ---------------------------------------------------------------
+def test_build_why_matches_capitalized_pronouns(run):
+    t, decisions = run
+    why = dp.build_why(decisions, {r: x for r, x in t.items() if r in ("Ge 1:5", "Joh 1:3", "Ge 1:1")})
+    assert "GOD" in why["Ge 1:5"][0] or "God" in why["Ge 1:5"][0]
+    assert why["Joh 1:3"][0].startswith("Jesus")
+    assert "Ge 1:1" not in why                                  # no pronoun, no entry
+    # one entry per capitalized pronoun, in text order
+    import re
+    for ref, reasons in why.items():
+        assert len(reasons) == len(re.findall(r"\b(?:HE(?!\.\s+[A-Z])|HIM|HIS|HIMSELF)\b", t[ref]))
+
+
+def test_processor_writes_and_skips_why_file(tmp_path):
+    src = ROOT / "docs" / "TEXT-PCE.txt"
+    out = tmp_path / "o.txt"
+    jk.process_pce(src, out, pronoun_why_json=tmp_path / "why.json")
+    import json
+    data = json.loads((tmp_path / "why.json").read_text(encoding="utf-8"))
+    assert data["version"] == 1 and "GENESIS" in data["books"] and "1:5" in data["books"]["GENESIS"]
+    out2 = tmp_path / "o2.txt"
+    jk.process_pce(src, out2)                                    # default: no file requested
+    assert not (tmp_path / "pronoun_why.json").exists()

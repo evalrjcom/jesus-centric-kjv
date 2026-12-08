@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Jesus-Centric KJV viewer  —  index.html version 2.9.1 (VIEWER_VERSION in the script below) -->
+<!-- Jesus-Centric KJV viewer  —  index.html version 2.10.0 (VIEWER_VERSION in the script below) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -197,6 +197,7 @@
       font-size: 0.85em;
     }
     .divine { color: var(--red); font-weight: 600; }
+    .divine.has-why { cursor: pointer; }   /* NEW v2.10.0: tap for the reason */
     /* NEW v1.5.0: words of JESUS in red italics, inside quotation marks drawn by CSS (so copying the
        verse text does not pick them up). KJV supplied words (<i>) inside them are set upright. */
     .jw { color: var(--red); font-style: italic; }
@@ -498,9 +499,10 @@
   <button id="backTop" title="Back to top">↑</button>
   <div id="toast" role="status" aria-live="polite"></div>
   <script>
-    const VIEWER_VERSION = "2.9.1";
+    const VIEWER_VERSION = "2.10.0";
     const REPO = "evalrjcom/jesus-centric-kjv";
     const TXT_URL = "jesus_centric_kjv_all66.txt";
+    const WHY_URL = "pronoun_why.json";   // NEW v2.10.0: why each pronoun is capitalized (optional)
     const RED_URL = "red_letter.json";   // NEW v1.5.0: words of JESUS (optional; the viewer works without it)
     let showWords = true;
     let jesusOnly = false;   // NEW v2.8.0: highlight only the words marked [JESUS]
@@ -715,12 +717,12 @@
       // CHANGED v1.4.1: `quote` (no URL) is what navigator.share gets as text; see shareOrCopy.
       return { full, quote, url, citation, title: citation + " (Jesus-Centric KJV)", body };
     }
-    function showToast(message) {
+    function showToast(message, ms) {   // CHANGED v2.10.0: optional duration
       if (!toastEl) return;
       toastEl.textContent = message;
       toastEl.classList.add("show");
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 1800);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), ms || 1800);
     }
     function copyText(text) {
       const done = (ok) => { if (ok) showToast("Copied"); return ok; };
@@ -867,10 +869,20 @@
       const ranges = [];   // [start, end, kind]
       DIVINE_RE.lastIndex = 0;
       let m;
+      let pronIdx = 0, lastWhy = "", lastEnd = -1;
       while ((m = DIVINE_RE.exec(plain))) {
+        // NEW v2.10.0: the n-th capitalized pronoun of the verse matches the n-th reason in pronoun_why.json
+        let why = "";
+        if (/^(?:HE|HIM|HIS|HIMSELF)$/.test(m[0])) {
+          why = (verse.why && verse.why[pronIdx]) || "";
+          pronIdx++;
+          lastWhy = why; lastEnd = m.index + m[0].length;
+        } else if (m[0] === MARK && lastEnd === m.index) {
+          why = lastWhy;
+        }
         // NEW v2.8.0: "JESUS only" keeps the marker itself and the word right before it ("HE[JESUS]")
         if (jesusOnly && m[0] !== MARK && !plain.startsWith(MARK, m.index + m[0].length)) continue;
-        ranges.push([m.index, m.index + m[0].length, "d"]);
+        ranges.push([m.index, m.index + m[0].length, "d", why]);
       }
       verse.ital.forEach(r => ranges.push([r[0], r[1], "i"]));
       const jw = showWords && verse.jw ? verse.jw : null;   // NEW v1.5.0: [start, end, opens, closes]
@@ -893,7 +905,12 @@
         let seg = escapeHtml(plain.slice(a, b));
         const inside = kind => ranges.some(r => r[2] === kind && r[0] <= a && r[1] >= b);
         if (inside("i")) seg = "<i>" + seg + "</i>";
-        if (inside("d")) seg = '<span class="divine">' + seg + "</span>";
+        if (inside("d")) {
+          const dr = ranges.find(r => r[2] === "d" && r[0] <= a && r[1] >= b);
+          seg = dr && dr[3]
+            ? '<span class="divine has-why" data-why="' + escapeHtml(dr[3]) + '">' + seg + "</span>"
+            : '<span class="divine">' + seg + "</span>";
+        }
         if (inside("m")) seg = "<mark>" + seg + "</mark>";
         if (inside("j")) seg = '<span class="jw">' + seg + "</span>";
         if (jw) {
@@ -1646,6 +1663,11 @@
         && selectAnchor.verse !== parseInt(verseEl.dataset.verse, 10));
       selectVerseEl(verseEl, extend);
     });
+    // NEW v2.10.0: tapping a capitalized pronoun shows why it was capitalized
+    versesEl.addEventListener("click", (e) => {
+      const w = e.target.closest ? e.target.closest(".has-why") : null;
+      if (w) showToast(w.getAttribute("data-why"), 5000);
+    });
     versesEl.addEventListener("keydown", (e) => {
       if (e.target.closest && e.target.closest(".verse-act")) return;
       const hit = resultVerseEl(e.target);
@@ -1739,6 +1761,19 @@
       });
     }
 
+    // NEW v2.10.0: attach the reasons (validated: arrays of strings, one per capitalized pronoun)
+    function attachWhy(data) {
+      if (!data || data.version !== 1 || !data.books || typeof data.books !== "object") return;
+      books.forEach(book => {
+        const map = Object.prototype.hasOwnProperty.call(data.books, book.name) ? data.books[book.name] : null;
+        if (!map) return;
+        book.verses.forEach(v => {
+          const rows = Object.prototype.hasOwnProperty.call(map, v.ref) ? map[v.ref] : null;
+          if (Array.isArray(rows) && rows.every(x => typeof x === "string")) v.why = rows;
+        });
+      });
+    }
+
     function applyWords(on) {
       showWords = on;
       wordsToggleEl.classList.toggle("active", on);
@@ -1778,11 +1813,14 @@
         // viewer still works, just without red letters.
         const redP = fetch(RED_URL, { cache: "no-cache" })
           .then(r => (r.ok ? r.json() : null)).catch(() => null);
+        const whyP = fetch(WHY_URL, { cache: "no-cache" })
+          .then(r => (r.ok ? r.json() : null)).catch(() => null);
         const res = await fetch(TXT_URL, { cache: "no-cache" });
         if (!res.ok) throw new Error("HTTP " + res.status);
         const raw = await res.text();
         parseText(raw);
         attachRedLetter(await redP);
+        attachWhy(await whyP);
         if (!books.length) throw new Error("no books found in " + TXT_URL);
         renderSidebar();
         loadPosition();
