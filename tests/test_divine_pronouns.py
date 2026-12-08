@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.6.0"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.7.0"""
 import sys
 from pathlib import Path
 
@@ -405,3 +405,18 @@ def test_wisdom_and_minor_prophets_review(run):
     assert "wait for HIM" in t["La 3:25"] and "seeks HIM" in t["La 3:25"]
     assert "HE has given you the former rain" in t["Joe 2:23"]
     assert "HE[JESUS]" not in t["Pr 21:1"]
+
+
+# ---- v2.7.0: golden verses ------------------------------------------------------------------------------
+def test_golden_verses_do_not_drift(run):
+    """Pins heuristic output (verses with no override) so a rule change cannot silently flip a pronoun."""
+    t, _ = run
+    import pathlib
+    drift = []
+    for line in pathlib.Path(__file__).with_name("golden_pronouns.tsv").read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.startswith("#"):
+            continue
+        ref, want = line.split("\t", 1)
+        if t.get(ref) != want:
+            drift.append(f"{ref}\n  want: {want}\n  got:  {t.get(ref)}")
+    assert not drift, "golden verses changed:\n" + "\n".join(drift[:5])
