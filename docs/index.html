@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Jesus-Centric KJV viewer  —  index.html version 2.7.0 (VIEWER_VERSION in the script below) -->
+<!-- Jesus-Centric KJV viewer  —  index.html version 2.8.0 (VIEWER_VERSION in the script below) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -471,6 +471,7 @@
       <select id="chapterJump" title="Jump to chapter"></select>
       <input type="search" id="search" placeholder="Search or John 3:16…" aria-label="Search verses or jump to a reference" />
       <button class="ctrl" id="redToggle" title="Show only red-letter verses">Red only</button>
+      <button class="ctrl" id="jesusToggle" title="Highlight only JESUS (words marked [JESUS]); LORD and GOD stay plain" aria-pressed="false">JESUS only</button>
       <button class="ctrl active" id="wordsToggle" title="Words of JESUS in red italics" aria-pressed="true">Words</button>
       <button class="ctrl" id="colorCycle" title="Cycle red color">Color</button>
       <button class="ctrl" id="themeToggle" title="Toggle light/dark mode">Light</button>
@@ -497,11 +498,12 @@
   <button id="backTop" title="Back to top">↑</button>
   <div id="toast" role="status" aria-live="polite"></div>
   <script>
-    const VIEWER_VERSION = "2.7.0";
+    const VIEWER_VERSION = "2.8.0";
     const REPO = "evalrjcom/jesus-centric-kjv";
     const TXT_URL = "jesus_centric_kjv_all66.txt";
     const RED_URL = "red_letter.json";   // NEW v1.5.0: words of JESUS (optional; the viewer works without it)
     let showWords = true;
+    let jesusOnly = false;   // NEW v2.8.0: highlight only the words marked [JESUS]
     const versesEl = document.getElementById("verses");
     const spacerEl = document.getElementById("virtualSpacer");
     const windowEl = document.getElementById("virtualWindow");
@@ -513,6 +515,7 @@
     const statusEl = document.getElementById("status");
     const suggestEl = document.getElementById("suggest");
     const redToggleEl = document.getElementById("redToggle");
+    const jesusToggleEl = document.getElementById("jesusToggle");   // NEW v2.8.0
     const wordsToggleEl = document.getElementById("wordsToggle");   // NEW v1.5.0
     const colorCycleEl = document.getElementById("colorCycle");
     const themeToggleEl = document.getElementById("themeToggle");
@@ -864,7 +867,11 @@
       const ranges = [];   // [start, end, kind]
       DIVINE_RE.lastIndex = 0;
       let m;
-      while ((m = DIVINE_RE.exec(plain))) ranges.push([m.index, m.index + m[0].length, "d"]);
+      while ((m = DIVINE_RE.exec(plain))) {
+        // NEW v2.8.0: "JESUS only" keeps the marker itself and the word right before it ("HE[JESUS]")
+        if (jesusOnly && m[0] !== MARK && !plain.startsWith(MARK, m.index + m[0].length)) continue;
+        ranges.push([m.index, m.index + m[0].length, "d"]);
+      }
       verse.ital.forEach(r => ranges.push([r[0], r[1], "i"]));
       const jw = showWords && verse.jw ? verse.jw : null;   // NEW v1.5.0: [start, end, opens, closes]
       if (jw) jw.forEach(r => ranges.push([r[0], r[1], "j"]));
@@ -1749,6 +1756,20 @@
       }
     };
     applyWords(store.get("kjv-words") !== "0");
+
+    // NEW v2.8.0: "JESUS only" - dim LORD / GOD and every pronoun not marked [JESUS]
+    function applyJesusOnly(on) {
+      jesusOnly = on;
+      jesusToggleEl.classList.toggle("active", on);
+      jesusToggleEl.setAttribute("aria-pressed", on ? "true" : "false");
+      store.set("kjv-jesus-only", on ? "1" : "0");
+    }
+    jesusToggleEl.onclick = () => {
+      applyJesusOnly(!jesusOnly);
+      lastStart = -1;
+      renderWindow();
+    };
+    applyJesusOnly(store.get("kjv-jesus-only") === "1");
 
     async function load() {
       try {
