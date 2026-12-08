@@ -1,4 +1,4 @@
-# rule-suggestion-pr.yml  —  version 2.9.0
+# rule-suggestion-pr.yml  —  version 2.9.1
 # Turns a "Rule suggestion" issue (.github/ISSUE_TEMPLATE/rule-suggestion.yml) into a pull request
 # that adds, changes or removes one row in swaps.tsv, jesus_types.tsv or divine_pronouns.tsv
 # (CHANGED v1.3.0: Change / Remove; rows are matched by key, comments and order are kept).

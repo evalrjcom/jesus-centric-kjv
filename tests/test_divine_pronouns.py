@@ -1,4 +1,4 @@
-"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.9.0"""
+"""Tests for the divine-pronoun stage: he/him of GOD -> HE / HIM, of JESUS -> HE[JESUS] / HIM[JESUS].  Version: 2.9.1"""
 import sys
 from pathlib import Path
 
@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT))
 import divine_pronouns as dp  # noqa: E402
 import jesus_centric_kjv_processor as jk  # noqa: E402
 
-BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo", "Le", "Nu", "Zep", "1Co", "Ro", "Mr", "Re", "1Pe", "2Pe", "Col", "Php", "2Ti", "Jer", "De", "Eze", "Pr", "Job", "Mic", "Mal", "Da", "Zec", "Jos", "1Sa", "2Sa", "1Ch", "2Ch", "La", "Ho", "Joe", "Am", "Na", "Ec")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
+BOOKS = ("Ge", "Ex", "1Ki", "2Ki", "Ps", "Isa", "Mt", "Lu", "Joh", "Ac", "Eph", "Heb", "1Jo", "Le", "Nu", "Zep", "1Co", "Ro", "Mr", "Re", "1Pe", "2Pe", "Col", "Php", "2Ti", "Jer", "De", "Eze", "Pr", "Job", "Mic", "Mal", "Da", "Zec", "Jos", "1Sa", "2Sa", "1Ch", "2Ch", "La", "Ho", "Joe", "Am", "Na", "Ec", "2Co", "2Th")   # v1.5.1: + 1Ki Lu Ac   # CHANGED v1.4.2: + Ex 2Ki Eph 1Jo
 
 
 @pytest.fixture(scope="module")
@@ -433,3 +433,13 @@ def test_jesus_marks_audit(run):
     assert "he had heard many things" in t["Lu 23:8"] and "he hoped" in t["Lu 23:8"]       # Herod
     assert "he had preached boldly" in t["Ac 9:27"] and "HE[JESUS] had spoken to him" in t["Ac 9:27"]   # Saul vs the Lord
     assert "HE[JESUS] said to him, Follow me" in t["Lu 5:27"] or "HE[JESUS] said" in t["Lu 5:27"]
+
+
+# ---- v2.9.1: second audit pass over the Acts-Revelation [JESUS] marks -----------------------------------
+def test_epistle_marks_audit(run):
+    t, _ = run
+    assert "righteousness of GOD in HIM[JESUS]" in t["2Co 5:21"]
+    assert "raised HIM[JESUS] from the dead" in t["Col 2:12"]
+    assert "has HE quickened together with HIM[JESUS]" in t["Col 2:13"]            # GOD quickened, together with Christ
+    assert "HIS promise" in t["2Pe 3:9"] and "HIS[JESUS] promise" not in t["2Pe 3:9"]
+    assert "when HE[JESUS] shall appear" in t["1Jo 3:2"]

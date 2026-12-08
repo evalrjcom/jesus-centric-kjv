@@ -1649,3 +1649,10 @@ Lu 7:14	he	2	include	v2.9.0 audit: Jesus said Arise
 Lu 23:8	he	3	exclude	v2.9.0 audit: Herod had heard
 Lu 23:8	he	4	exclude	v2.9.0 audit: Herod hoped
 Ac 9:27	he	3	exclude	v2.9.0 audit: Saul preached boldly
+2Co 5:21	him	2	include	v2.9.1 audit: righteousness in HIM (Christ)
+Col 2:12	him	3	include	v2.9.1 audit: raised HIM (Christ) from the dead
+1Jo 3:2	he	1	include	v2.9.1 audit: when HE (Christ) shall appear
+2Th 1:10	his	1	include	v2.9.1 audit: glorified in HIS saints (Christ)
+2Pe 3:9	his	1	divine	v2.9.1 audit: HIS promise - GOD is the referent, not marked as Jesus
+Col 2:13	he	1	divine	v2.9.1 audit: GOD quickened you together with HIM (Christ)
+2Co 6:1	him	1	divine	v2.9.1 audit: workers together with GOD (not marked as Jesus)

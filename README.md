@@ -1,4 +1,4 @@
-# Jesus-Centric KJV (v2.9.0)
+# Jesus-Centric KJV (v2.9.1)
 
 Independent modernization and Jesus-centric markup of the public-domain King James Version.
 
