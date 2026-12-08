@@ -1,4 +1,4 @@
-# Jesus-Centric KJV (v2.6.0)
+# Jesus-Centric KJV (v2.7.0)
 
 Independent modernization and Jesus-centric markup of the public-domain King James Version.
 
@@ -64,7 +64,7 @@ If `docs/TEXT-PCE.txt` is missing, the script downloads it from
 `https://raw.githubusercontent.com/evalrjcom/jesus-centric-kjv/main/docs/TEXT-PCE.txt`.
 Every load is validated: 66 books, 1,189 chapters and 31,102 verses, in canonical order with no duplicates. The script exits with an error if any check fails.
 
-Tests: `python3 -m pytest -q tests`
+Tests: `python3 -m pytest -q tests` (includes `tests/golden_pronouns.tsv`, 150 hand-pinned verses: a rule change that flips any of them fails the test until the golden file is updated on purpose)
 
 Viewer tests (headless Chromium; CI runs them in the `viewer` job and uploads screenshots of failures):
 
