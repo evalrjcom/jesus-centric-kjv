@@ -29,14 +29,14 @@ How a pronoun is resolved (heuristic, tuned for precision):
       exclude = he (not divine)
   * Which resolved referents carry [JESUS]: JESUS_REFERENTS (mark="jesus", default) or all (mark="all").
 
-Version: 2.8.0
+Version: 2.9.0
 """
 import csv
 import io
 import re
 from pathlib import Path
 
-__version__ = "2.8.0"
+__version__ = "2.9.0"
 
 JESUS_MARK = "[JESUS]"
 ACTIONS = ("include", "divine", "exclude")   # CHANGED v1.4.0: + divine (HE without [JESUS])

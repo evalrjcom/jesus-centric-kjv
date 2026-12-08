@@ -1634,3 +1634,18 @@ Mic 2:7	his	1	divine	v2.6.0 Prophets and wisdom books review
 Na 1:7	him	1	divine	v2.6.0 Prophets and wisdom books review
 Zec 10:12	his	1	divine	v2.6.0 Prophets and wisdom books review
 Pr 5:21	his	1	exclude	v2.6.0 the goings are the man's
+Mt 9:7	he	1	exclude	v2.9.0 audit: not Jesus (healed man / John the Baptist / parable / bier)
+Mt 9:7	his	1	exclude	v2.9.0 audit: not Jesus (healed man / John the Baptist / parable / bier)
+Mr 4:25	he	3	exclude	v2.9.0 audit: not Jesus (healed man / John the Baptist / parable / bier)
+Lu 3:18	his	1	exclude	v2.9.0 audit: not Jesus (healed man / John the Baptist / parable / bier)
+Lu 3:18	he	1	exclude	v2.9.0 audit: not Jesus (healed man / John the Baptist / parable / bier)
+Lu 5:25	he	1	exclude	v2.9.0 audit: not Jesus (healed man / John the Baptist / parable / bier)
+Lu 5:25	he	2	exclude	v2.9.0 audit: not Jesus (healed man / John the Baptist / parable / bier)
+Lu 5:25	his	1	exclude	v2.9.0 audit: not Jesus (healed man / John the Baptist / parable / bier)
+Lu 7:14	him	1	exclude	v2.9.0 audit: not Jesus (healed man / John the Baptist / parable / bier)
+Lu 5:27	he	1	include	v2.9.0 audit: Jesus (restored after Lu 5:25 fix)
+Lu 5:27	he	2	include	v2.9.0 audit: Jesus (restored after Lu 5:25 fix)
+Lu 7:14	he	2	include	v2.9.0 audit: Jesus said Arise
+Lu 23:8	he	3	exclude	v2.9.0 audit: Herod had heard
+Lu 23:8	he	4	exclude	v2.9.0 audit: Herod hoped
+Ac 9:27	he	3	exclude	v2.9.0 audit: Saul preached boldly

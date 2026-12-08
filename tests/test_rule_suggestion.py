@@ -1,4 +1,4 @@
-"""Tests for tools/suggestion_to_rule.py (issue form -> TSV row -> PR body).  Version: 2.8.0"""
+"""Tests for tools/suggestion_to_rule.py (issue form -> TSV row -> PR body).  Version: 2.9.0"""
 import json
 import re
 import sys

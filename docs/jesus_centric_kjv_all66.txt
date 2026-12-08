@@ -23424,7 +23424,7 @@ MATTHEW
 9:4: And JESUS knowing their thoughts said, Therefore think you evil in your hearts?
 9:5: For whether is easier, to say, Your sins be forgiven you; or to say, Arise, and walk?
 9:6: But that you may know that the SON OF MAN[JESUS] has power on earth to forgive sins, (then says HE[JESUS] to the sick of the palsy,) Arise, take up your bed, and go to yours house.
-9:7: And HE[JESUS] arose, and departed to HIS[JESUS] house.
+9:7: And he arose, and departed to his house.
 9:8: But when the multitudes saw it, they marvelled, and glorified GOD, which had given such power to men.
 9:9: And as JESUS passed forth from there, HE[JESUS] saw a man, named Matthew, sitting at the receipt of custom: and he says to him, Follow me. And he arose, and followed him.
 9:10: And it happened, as JESUS sat at meat in the house, look, many publicans and sinners came and sat down with him and his disciples.
@@ -24387,7 +24387,7 @@ MARK
 4:22: For there is nothing hid, which shall not be manifested; neither was any thing kept secret, but that it should come abroad.
 4:23: If any man have ears to hear, let him hear.
 4:24: And HE[JESUS] said to them, Take heed what you hear: with what measure you mete, it shall be measured to you: and to you that hear shall more be given.
-4:25: For he that has, to him shall be given: and he that has not, from him shall be taken even that which HE[JESUS] has.
+4:25: For he that has, to him shall be given: and he that has not, from him shall be taken even that which he has.
 4:26: And HE[JESUS] said, So is the kingdom of GOD, as if a man should cast seed into the ground;
 4:27: And should sleep, and rise night and day, and the seed should spring and grow up, he knows not how.
 4:28: For the earth brings forth fruit of herself; first the blade, then the ear, after that the full corn in the ear.
@@ -25083,7 +25083,7 @@ LUKE
 3:15: And as the people were in expectation, and all men mused in their hearts of John, whether he were the CHRIST[JESUS], or not;
 3:16: John answered, saying to them all, I indeed baptize you with water; but one mightier than I comes, the latchet of whose shoes I am not worthy to unloose: he shall baptize you with the Holy Ghost and with fire:
 3:17: Whose fan is in HIS[JESUS] hand, and HE[JESUS] will throughly purge HIS[JESUS] floor, and will gather the wheat into HIS[JESUS] garner; but the chaff HE[JESUS] will burn with fire unquenchable.
-3:18: And many other things in HIS[JESUS] exhortation preached HE[JESUS] to the people.
+3:18: And many other things in his exhortation preached he to the people.
 3:19: But Herod the tetrarch, being reproved by him for Herodias his brother Philip’s wife, and for all the evils which Herod had done,
 3:20: Added yet this above all, that he shut up John in prison.
 3:21: Now when all the people were baptized, it happened, that JESUS also being baptized, and praying, the heaven was opened,
@@ -25172,9 +25172,9 @@ LUKE
 5:22: But when JESUS perceived their thoughts, HE[JESUS] answering said to them, What reason you in your hearts?
 5:23: Whether is easier, to say, Your sins be forgiven you; or to say, Rise up and walk?
 5:24: But that you may know that the SON OF MAN[JESUS] has power upon earth to forgive sins, (HE[JESUS] said to the sick of the palsy,) I say to you, Arise, and take up your couch, and go into yours house.
-5:25: And immediately HE[JESUS] rose up before them, and took up that whereon HE[JESUS] lay, and departed to HIS[JESUS] own house, glorifying GOD.
+5:25: And immediately he rose up before them, and took up that whereon he lay, and departed to his own house, glorifying GOD.
 5:26: And they were all amazed, and they glorified GOD, and were filled with fear, saying, We have seen strange things to day.
-5:27: And after these things HE[JESUS] went forth, and saw a publican, named Levi, sitting at the receipt of custom: and he said to him, Follow me.
+5:27: And after these things HE[JESUS] went forth, and saw a publican, named Levi, sitting at the receipt of custom: and HE[JESUS] said to him, Follow me.
 5:28: And he left all, rose up, and followed him.
 5:29: And Levi made him a great feast in his own house: and there was a great company of publicans and of others that sat down with them.
 5:30: But their scribes and Pharisees murmured against his disciples, saying, Why do you eat and drink with publicans and sinners?
@@ -25249,7 +25249,7 @@ LUKE
 7:11: And it happened the day after, that he went into a city called Nain; and many of his disciples went with him, and much people.
 7:12: Now when he came near to the gate of the city, look, there was a dead man carried out, the only son of his mother, and she was a widow: and much people of the city was with her.
 7:13: And when the LORD saw her, HE[JESUS] had compassion on her, and said to her, Weep not.
-7:14: And HE[JESUS] came and touched the bier: and they that bare HIM[JESUS] stood still. And HE[JESUS] said, Young man, I say to you, Arise.
+7:14: And HE[JESUS] came and touched the bier: and they that bare him stood still. And HE[JESUS] said, Young man, I say to you, Arise.
 7:15: And he that was dead sat up, and began to speak. And he delivered him to his mother.
 7:16: And there came a fear on all: and they glorified GOD, saying, That a great prophet is risen up among us; and, That GOD has visited HIS people.
 7:17: And this rumour of HIM[JESUS] went forth throughout all Judaea, and throughout all the region round about.
@@ -25983,7 +25983,7 @@ LUKE
 23:5: And they were the more fierce, saying, He stirs up the people, teaching throughout all Jewry, beginning from Galilee to this place.
 23:6: When Pilate heard of Galilee, he asked whether the man were a Galilaean.
 23:7: And as soon as he knew that he belonged to Herod’s jurisdiction, he sent him to Herod, who himself also was at Jerusalem at that time.
-23:8: And when Herod saw JESUS, he was exceeding glad: for he was desirous to see HIM[JESUS] of a long season, because HE[JESUS] had heard many things of HIM[JESUS]; and HE[JESUS] hoped to have seen some miracle done by HIM[JESUS].
+23:8: And when Herod saw JESUS, he was exceeding glad: for he was desirous to see HIM[JESUS] of a long season, because he had heard many things of HIM[JESUS]; and he hoped to have seen some miracle done by HIM[JESUS].
 23:9: Then he questioned with HIM[JESUS] in many words; but HE[JESUS] answered him nothing.
 23:10: And the chief priests and scribes stood and vehemently accused HIM[JESUS].
 23:11: And Herod with his men of war set him at nought, and mocked him, and arrayed him in a gorgeous robe, and sent him again to Pilate.
@@ -27285,7 +27285,7 @@ ACTS
 9:24: But their laying await was known of Saul. And they watched the gates day and night to kill him.
 9:25: Then the disciples took him by night, and let him down by the wall in a basket.
 9:26: And when Saul was come to Jerusalem, he assayed to join himself to the disciples: but they were all afraid of him, and believed not that he was a disciple.
-9:27: But Barnabas took him, and brought him to the apostles, and declared to them how he had seen the LORD in the way, and that HE[JESUS] had spoken to him, and how HE[JESUS] had preached boldly at Damascus in the name of JESUS.
+9:27: But Barnabas took him, and brought him to the apostles, and declared to them how he had seen the LORD in the way, and that HE[JESUS] had spoken to him, and how he had preached boldly at Damascus in the name of JESUS.
 9:28: And he was with them coming in and going out at Jerusalem.
 9:29: And he spoke boldly in the name of the LORD JESUS, and disputed against the Grecians: but they went about to slay him.
 9:30: Which when the brethren knew, they brought him down to Caesarea, and sent him forth to Tarsus.
