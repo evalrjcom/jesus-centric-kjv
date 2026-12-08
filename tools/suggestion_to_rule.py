@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn a "Rule suggestion" issue (.github/ISSUE_TEMPLATE/rule-suggestion.yml) into a TSV edit.
 
-Version: 2.9.1
+Version: 2.10.0
 
 Each suggestion makes exactly one edit to swaps.tsv, jesus_types.tsv or divine_pronouns.tsv:
   Add     append a new row (rejected if a row with the same key exists)
@@ -34,7 +34,7 @@ import sys
 import unicodedata
 from pathlib import Path
 
-__version__ = "2.9.1"
+__version__ = "2.10.0"
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))

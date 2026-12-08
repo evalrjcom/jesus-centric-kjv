@@ -1,4 +1,4 @@
-# Jesus-Centric KJV (v2.9.1)
+# Jesus-Centric KJV (v2.10.0)
 
 Independent modernization and Jesus-centric markup of the public-domain King James Version.
 
@@ -10,6 +10,7 @@ Independent modernization and Jesus-centric markup of the public-domain King Jam
 - GitHub Pages searchable viewer organized by books, with **JESUS**, **LORD**, and **GOD** highlighted in red
 - Words of JESUS in *red italics* inside quotation marks (the **Words** button turns them off)
 - A **JESUS only** button highlights just the words marked `[JESUS]` (HE/HIM/HIS/HIMSELF and titles); LORD and GOD stay plain, and the choice is remembered
+- Tap a capitalized HE / HIM / HIS to see why it was capitalized (the referent, the confidence and the rule or hand-review note). The reasons come from `docs/pronoun_why.json`, which the processor writes next to the text (`--pronoun-why-json PATH`, `--no-pronoun-why`); the viewer works without it
 - Suggest-a-change button that opens a pre-filled Issue (with the selected verse reference and text)
 - Type a reference (`John 3:16`, `1 cor 13:4-7`, `ps 23`) in the search box and press Enter to jump there; `/` focuses search, `Esc` clears a selection
 - Search ignores `[JESUS]` markers, so `he will draw near` finds `HE[JESUS] will draw near`

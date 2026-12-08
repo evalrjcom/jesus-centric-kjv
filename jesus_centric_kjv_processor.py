@@ -7,7 +7,7 @@ uppercases JESUS, and adds [JESUS] markers.
 Canonical source text: the Pure Cambridge Edition (PCE) of the KJV from https://www.bibleprotector.com,
 stored in this repo as docs/TEXT-PCE.txt (one verse per line: "Abbrev C:V text").
 
-Version: 2.9.1 (see __version__; bump together with the docs/README version line)
+Version: 2.10.0 (see __version__; bump together with the docs/README version line)
 """
 import argparse, hashlib, json, os, re, sys, tempfile
 import urllib.error, urllib.request
@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import divine_pronouns as dp  # noqa: E402
 import red_letter as rl  # noqa: E402   NEW v1.5.0: words of JESUS
 
-__version__ = "2.9.1"
+__version__ = "2.10.0"
 # CHANGED v1.1.0: hard cap on a downloaded/loaded source (the real PCE file is ~4.5 MB).
 MAX_SOURCE_BYTES = 32 * 1024 * 1024
 
@@ -702,7 +702,8 @@ def process_file(inp, outp, pronouns=True):
 
 
 def process_pce(source, outp, italics="strip", titles_json=None, timeout=30.0, pronouns=True,
-                pronoun_review=None, sha256=None, red_letter_json=None, red_letter_tsv=DEFAULT_RED_LETTER_PATH):
+                pronoun_review=None, sha256=None, red_letter_json=None, red_letter_tsv=DEFAULT_RED_LETTER_PATH,
+                pronoun_why_json=None):
     """red_letter_json: where to write the words-of-JESUS spans for the viewer (None = skip). NEW v1.5.0"""
     verses, origin = load_pce(source, timeout=timeout, sha256=sha256)
     print(f"Loaded PCE from {origin}: {EXPECTED_BOOKS} books, {EXPECTED_CHAPTERS} chapters, {len(verses)} verses")
@@ -740,7 +741,20 @@ def process_pce(source, outp, italics="strip", titles_json=None, timeout=30.0, p
         data = rl.build_json([(ref, raw, t) for (ref, _, _, raw), t in zip(items, texts)], spans)
         data = rl.by_book_header(data, {abbr: header for abbr, _, header in BOOKS})
         payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n"
+    why_payload = None
+    if pronoun_why_json and pronouns:
+        # NEW v2.10.0: why each capitalized pronoun is capitalized (the viewer shows it on tap)
+        why = dp.build_why(decisions, {ref: t for (ref, _, _, _), t in zip(items, texts)})
+        headers = {abbr: header for abbr, _, header in BOOKS}
+        books = {}
+        for ref, reasons in why.items():
+            abbr, cv = ref.split(" ", 1)
+            books.setdefault(headers[abbr], {})[cv] = reasons
+        why_payload = json.dumps({"version": 1, "books": books}, ensure_ascii=False, separators=(",", ":")) + "\n"
     atomic_write_text(outp, "".join(out))   # CHANGED v1.1.0: atomic
+    if why_payload:
+        atomic_write_text(pronoun_why_json, why_payload)
+        print(f"Pronoun reasons: {sum(map(len, books.values()))} verses -> {pronoun_why_json}")
     if red_letter_json:
         atomic_write_text(red_letter_json, payload)
         print(f"Words of JESUS: {sum(map(len, data['books'].values()))} verses -> {red_letter_json}")
@@ -748,6 +762,13 @@ def process_pce(source, outp, italics="strip", titles_json=None, timeout=30.0, p
         atomic_write_text(titles_json, json.dumps(titles_metadata(verses), ensure_ascii=False, indent=1) + "\n")
         print(f"Wrote Psalm titles / colophons -> {titles_json}")
     print(f"Processed {origin} -> {outp}")
+
+
+def _why_json(args, outp):
+    """NEW v2.10.0: pronoun_why.json goes next to the processed text unless told otherwise."""
+    if args.no_pronoun_why:
+        return None
+    return args.pronoun_why_json or Path(outp).with_name("pronoun_why.json")
 
 
 def _red_json(args, outp):
@@ -782,7 +803,7 @@ def main(argv=None):
                    help="skip the stage that writes HE / HIM (and HE[JESUS] / HIM[JESUS]) for divine pronouns")
     p.add_argument("--pronoun-forms", default=",".join(dp.DEFAULT_FORMS), metavar="LIST",
                    help="which divine pronouns are capitalized, comma separated (default he,him,his,himself; "
-                        "he,him is the pre-2.9.1 behaviour)")
+                        "he,him is the pre-2.10.0 behaviour)")
     p.add_argument("--pronoun-mark", choices=dp.MARK_MODES, default="jesus",
                    help="which divine he/him get [JESUS]: jesus = only those that refer to JESUS (default), "
                         "all = every divine pronoun (the pre-1.4.0 behaviour)")
@@ -793,6 +814,9 @@ def main(argv=None):
     p.add_argument("--red-letter-json", type=Path, metavar="PATH",
                    help="where to write the viewer's words-of-JESUS file (default: red_letter.json next to the output)")
     p.add_argument("--no-red-letter", action="store_true", help="do not write the words-of-JESUS file")
+    p.add_argument("--pronoun-why-json", type=Path, metavar="PATH",
+                   help="where to write the viewer's pronoun-reason file (default: pronoun_why.json next to the output)")
+    p.add_argument("--no-pronoun-why", action="store_true", help="do not write the pronoun-reason file")
     p.add_argument("--italics", choices=["strip", "keep", "html"], default="strip",
                    help="PCE [italic] supplied words: strip brackets (default), keep [ ], or wrap in <i></i>")
     p.add_argument("--titles-json", type=Path, help="also write Psalm titles / colophons (<<...>>) as JSON")
@@ -838,13 +862,13 @@ def main(argv=None):
                 p.error("input and output must be different files")
             if _is_pce_file(inp):
                 process_pce(inp, outp, args.italics, args.titles_json, args.timeout, pron, args.pronoun_review,
-                            args.sha256, _red_json(args, outp), args.red_letter)
+                            args.sha256, _red_json(args, outp), args.red_letter, _why_json(args, outp))
             else:
                 process_file(inp, outp, pron)
         else:
             outp = args.paths[0] if args.paths else DEFAULT_OUTPUT
             process_pce(args.source, outp, args.italics, args.titles_json, args.timeout, pron, args.pronoun_review,
-                        args.sha256, _red_json(args, outp), args.red_letter)
+                        args.sha256, _red_json(args, outp), args.red_letter, _why_json(args, outp))
     except Exception as e:
         if args.debug:
             raise

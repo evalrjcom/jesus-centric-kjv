@@ -1,4 +1,4 @@
-# process-kjv.yml  —  version 2.9.1
+# process-kjv.yml  —  version 2.10.0
 name: Process Jesus-Centric KJV
 
 on:
@@ -90,7 +90,7 @@ jobs:
           set -euo pipefail
           git config --local user.name "github-actions[bot]"
           git config --local user.email "github-actions[bot]@users.noreply.github.com"
-          git add docs/jesus_centric_kjv_all66.txt docs/red_letter.json REPLACEMENTS.md JESUS_TYPES.md   # CHANGED v1.5.0: + red_letter.json
+          git add docs/jesus_centric_kjv_all66.txt docs/red_letter.json docs/pronoun_why.json REPLACEMENTS.md JESUS_TYPES.md   # CHANGED v1.5.0: + red_letter.json; v2.10.0: + pronoun_why.json
           if git diff --staged --quiet; then
             echo "No changes to commit"
             exit 0
