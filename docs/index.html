@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<!-- Jesus-Centric KJV viewer  —  index.html version 2.10.0 (VIEWER_VERSION in the script below) -->
+<!-- Jesus-Centric KJV viewer  —  index.html version 2.11.0 (VIEWER_VERSION in the script below) -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -63,8 +63,10 @@
       align-items: center;
       flex-wrap: wrap;
       z-index: 30;
+      position: relative;
+      box-shadow: 0 1px 0 var(--border), 0 4px 14px rgba(0, 0, 0, 0.08);
     }
-    h1 { margin: 0; font-size: 1.15rem; white-space: nowrap; }
+    h1 { margin: 0; font-size: 1.15rem; white-space: nowrap; letter-spacing: 0.01em; }
     .controls { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; flex: 1; }
     input, select, button.ctrl {
       padding: 0.4rem 0.6rem;
@@ -76,7 +78,50 @@
     }
     input[type=search] { flex: 1; min-width: 140px; }
     #bookSearch { min-width: 120px; max-width: 180px; }
-    #chapterJump { width: 80px; }
+    #chapterJump { width: 84px; text-align: center; }
+    /* NEW v2.11.0: chapter stepper, Display panel, focus rings */
+    .chapnav { display: flex; align-items: stretch; gap: 0; }
+    .chapnav select { border-radius: 0; }
+    .chapnav button.icon { padding: 0.4rem 0.7rem; font-size: 1.1rem; line-height: 1; }
+    .chapnav button.icon:first-child { border-radius: 4px 0 0 4px; border-right: none; }
+    .chapnav button.icon:last-child { border-radius: 0 4px 4px 0; border-left: none; }
+    #search { max-width: 520px; }
+    #displayBtn { white-space: nowrap; margin-left: auto; }
+    #displayBtn[aria-expanded="true"] { background: var(--accent); color: #1a1a1a; border-color: var(--accent); }
+    #displayBtn span { font-weight: 700; opacity: 0.85; }
+    #displayPanel {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0.75rem;
+      width: min(380px, calc(100vw - 1.5rem));
+      max-height: calc(100vh - 90px);
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+      padding: 0.9rem 1rem 1rem;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+    #displayPanel[hidden] { display: none; }
+    #displayPanel h3 { margin: 0 0 0.45rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+    .chips { display: flex; flex-direction: column; gap: 0.4rem; }
+    button.chip { display: flex; flex-direction: column; align-items: flex-start; text-align: left; gap: 0.05rem; padding: 0.55rem 0.8rem; }
+    button.chip small { color: var(--muted); font-size: 0.78rem; }
+    button.chip.active small { color: #3a3226; }
+    button.chip[aria-pressed="true"]::after { content: "On"; position: absolute; }   /* visual state is the fill; text kept for a11y tools */
+    button.chip { position: relative; }
+    button.chip[aria-pressed="true"]::after { right: 0.8rem; top: 0.55rem; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-bottom: 0.6rem; }
+    .swatch { display: inline-block; width: 0.85em; height: 0.85em; border-radius: 50%; background: var(--red); vertical-align: -0.1em; margin-right: 0.2rem; }
+    label.slider { display: flex; align-items: center; justify-content: space-between; gap: 0.8rem; color: var(--muted); font-size: 0.88rem; margin-top: 0.4rem; }
+    label.slider input[type=range] { flex: 1; max-width: 200px; padding: 0; accent-color: var(--accent); }
+    #displayPanel .btn { text-align: center; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    button.ctrl:hover, .btn:hover { filter: brightness(1.08); }
     .btn {
       background: var(--accent);
       color: #1a1a1a;
@@ -394,23 +439,21 @@
         gap: 0.4rem;
       }
       h1 { font-size: 1rem; }
-      .controls {
-        width: 100%;
-        gap: 0.35rem;
-      }
+      /* CHANGED v2.11.0: compact header - title + Display on row 1, search on row 2, book + chapter on row 3 */
+      header { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+      .controls { display: contents; }
+      h1 { grid-column: 1; grid-row: 1; margin: 0; }
+      #displayBtn { grid-column: 2; grid-row: 1; margin: 0; }
+      #search { grid-column: 1 / -1; grid-row: 2; max-width: none; order: 0; }
+      #bookSearch { grid-column: 1; grid-row: 3; max-width: none; min-width: 0; }
+      .chapnav { grid-column: 2; grid-row: 3; }
       input, select, button.ctrl, .btn {
-        padding: 0.55rem 0.7rem;
+        padding: 0.45rem 0.7rem;
         font-size: 1rem;
-        min-height: 44px;
+        min-height: 42px;
       }
-      input[type=search] { min-width: 0; flex: 1 1 140px; }
-      #bookSearch { min-width: 0; max-width: none; flex: 1 1 120px; }
-      #chapterJump { width: 70px; min-width: 70px; }
-      .settings-row {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .settings-row label { font-size: 0.8rem; }
+      #chapterJump { width: 76px; min-width: 70px; }
+      #displayPanel { left: 0.5rem; right: 0.5rem; width: auto; max-height: calc(100vh - 150px); }
       .layout { flex-direction: column; }
       #sidebar {
         width: 100%;
@@ -456,31 +499,47 @@
       }
     }
     @media (max-width: 420px) {
-      header { flex-wrap: wrap; }
-      h1 { width: 100%; margin-bottom: 0.2rem; }
-      .controls { gap: 0.3rem; }
-      #search { flex: 1 1 100%; order: 10; }
+      h1 { font-size: 0.98rem; }
     }
+    @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
   </style>
 </head>
 <body>
   <header>
     <h1>Jesus-Centric KJV</h1>
     <div class="controls">
-      <input type="search" id="bookSearch" placeholder="Find book…" list="bookList" />
+      <input type="search" id="bookSearch" placeholder="Find book…" list="bookList" aria-label="Find a book" />
       <datalist id="bookList"></datalist>
-      <select id="chapterJump" title="Jump to chapter"></select>
-      <input type="search" id="search" placeholder="Search or John 3:16…" aria-label="Search verses or jump to a reference" />
-      <button class="ctrl" id="redToggle" title="Show only red-letter verses">Red only</button>
-      <button class="ctrl" id="jesusToggle" title="Highlight only JESUS (words marked [JESUS]); LORD and GOD stay plain" aria-pressed="false">JESUS only</button>
-      <button class="ctrl active" id="wordsToggle" title="Words of JESUS in red italics" aria-pressed="true">Words</button>
-      <button class="ctrl" id="colorCycle" title="Cycle red color">Color</button>
-      <button class="ctrl" id="themeToggle" title="Toggle light/dark mode">Light</button>
-      <div class="settings-row">
-        <label>Size <input aria-label="Font size" type="range" id="fontSize" min="14" max="22" value="16" style="width:70px"></label>
-        <label>Width <input aria-label="Reading width" type="range" id="readWidth" min="600" max="1200" value="900" step="50" style="width:70px"></label>
+      <div class="chapnav" role="group" aria-label="Chapter">
+        <button class="ctrl icon" id="prevChap" title="Previous chapter ( [ )" aria-label="Previous chapter">‹</button>
+        <select id="chapterJump" title="Jump to chapter" aria-label="Chapter"></select>
+        <button class="ctrl icon" id="nextChap" title="Next chapter ( ] )" aria-label="Next chapter">›</button>
       </div>
-      <a class="btn" id="suggest" href="#" target="_blank" rel="noopener noreferrer">Suggest</a>
+      <input type="search" id="search" placeholder="Search or John 3:16…" aria-label="Search verses or jump to a reference" />
+      <button class="ctrl" id="displayBtn" aria-expanded="false" aria-controls="displayPanel" title="Highlights, theme and text size">
+        <span aria-hidden="true">Aa</span> Display
+      </button>
+    </div>
+    <!-- NEW v2.11.0: every display option lives in one panel instead of crowding the header -->
+    <div id="displayPanel" role="dialog" aria-label="Display options" hidden>
+      <section>
+        <h3>Highlight</h3>
+        <div class="chips">
+          <button class="ctrl chip" id="wordsToggle" title="Words of JESUS in red italics" aria-pressed="true"><b>Words of JESUS</b><small>Red italics inside quotation marks</small></button>
+          <button class="ctrl chip" id="redToggle" title="Show only red-letter verses" aria-pressed="false"><b>Red verses only</b><small>Hide every verse without His words</small></button>
+          <button class="ctrl chip" id="jesusToggle" title="Highlight only JESUS (words marked [JESUS]); LORD and GOD stay plain" aria-pressed="false"><b>JESUS only</b><small>Bold only what refers to Him; LORD and GOD stay plain</small></button>
+        </div>
+      </section>
+      <section>
+        <h3>Appearance</h3>
+        <div class="row2">
+          <button class="ctrl" id="themeToggle" title="Toggle light/dark mode">Light</button>
+          <button class="ctrl" id="colorCycle" title="Cycle red color"><span class="swatch" aria-hidden="true"></span> Red color</button>
+        </div>
+        <label class="slider">Text size <input aria-label="Font size" type="range" id="fontSize" min="14" max="22" value="16"></label>
+        <label class="slider">Reading width <input aria-label="Reading width" type="range" id="readWidth" min="600" max="1200" value="900" step="50"></label>
+      </section>
+      <a class="btn" id="suggest" href="#" target="_blank" rel="noopener noreferrer">Suggest a correction</a>
     </div>
   </header>
   <div class="layout">
@@ -499,7 +558,7 @@
   <button id="backTop" title="Back to top">↑</button>
   <div id="toast" role="status" aria-live="polite"></div>
   <script>
-    const VIEWER_VERSION = "2.10.0";
+    const VIEWER_VERSION = "2.11.0";
     const REPO = "evalrjcom/jesus-centric-kjv";
     const TXT_URL = "jesus_centric_kjv_all66.txt";
     const WHY_URL = "pronoun_why.json";   // NEW v2.10.0: why each pronoun is capitalized (optional)
@@ -521,6 +580,10 @@
     const wordsToggleEl = document.getElementById("wordsToggle");   // NEW v1.5.0
     const colorCycleEl = document.getElementById("colorCycle");
     const themeToggleEl = document.getElementById("themeToggle");
+    const displayBtnEl = document.getElementById("displayBtn");     // NEW v2.11.0
+    const displayPanelEl = document.getElementById("displayPanel");
+    const prevChapEl = document.getElementById("prevChap");
+    const nextChapEl = document.getElementById("nextChap");
     const fontSizeEl = document.getElementById("fontSize");
     const readWidthEl = document.getElementById("readWidth");
     const backTopEl = document.getElementById("backTop");
@@ -979,7 +1042,7 @@
         if (Number.isInteger(p.chapter) && p.chapter > 0) currentChapter = p.chapter;
         if (typeof p.redOnly === "boolean") {
           redOnly = p.redOnly;
-          redToggleEl.classList.toggle("active", redOnly);
+          redToggleEl.classList.toggle("active", redOnly); redToggleEl.setAttribute("aria-pressed", redOnly ? "true" : "false");
         }
         if (Number.isInteger(p.colorIdx) && p.colorIdx >= 0) {   // CHANGED v1.1.0: negative gave undefined
           colorIdx = p.colorIdx % redColors.length;
@@ -1530,6 +1593,44 @@
       }
     };
 
+    // NEW v2.11.0: previous / next chapter (crossing into the neighbouring book at the ends); keys [ and ]
+    function chaptersOf(book) { return [...new Set(book.verses.map(v => v.chapter))].sort((a, b) => a - b); }
+    function stepChapter(delta) {
+      const book = books[currentBook];
+      if (!book) return;
+      const chaps = chaptersOf(book);
+      const i = chaps.indexOf(currentChapter) + delta;
+      if (i >= 0 && i < chaps.length) {
+        showBook(currentBook, { chapter: chaps[i] });
+      } else if (books[currentBook + delta]) {
+        const nc = chaptersOf(books[currentBook + delta]);
+        showBook(currentBook + delta, { chapter: delta > 0 ? nc[0] : nc[nc.length - 1] });
+      }
+    }
+    prevChapEl.onclick = () => stepChapter(-1);
+    nextChapEl.onclick = () => stepChapter(1);
+
+    // NEW v2.11.0: the Display panel (open/close, Escape, click outside, focus handling)
+    function setDisplayPanel(open, opts) {
+      displayPanelEl.hidden = !open;
+      displayBtnEl.setAttribute("aria-expanded", open ? "true" : "false");
+      if (open) {
+        const first = displayPanelEl.querySelector("button:not([hidden]), input, a");
+        if (first && !(opts && opts.noFocus)) first.focus();
+      } else if (opts && opts.restoreFocus) {
+        displayBtnEl.focus();
+      }
+    }
+    displayBtnEl.onclick = () => setDisplayPanel(displayPanelEl.hidden);
+    document.addEventListener("pointerdown", (e) => {
+      if (!displayPanelEl.hidden && !displayPanelEl.contains(e.target) && !displayBtnEl.contains(e.target)) {
+        setDisplayPanel(false);
+      }
+    });
+    displayPanelEl.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { e.stopPropagation(); setDisplayPanel(false, { restoreFocus: true }); }
+    });
+
     chapterJumpEl.onchange = () => {
       currentChapter = parseInt(chapterJumpEl.value, 10);
       showBook(currentBook, { chapter: currentChapter });
@@ -1565,7 +1666,10 @@
     document.addEventListener("keydown", (e) => {
       const tag = (e.target && e.target.tagName) || "";
       const typing = /^(INPUT|SELECT|TEXTAREA)$/.test(tag) || (e.target && e.target.isContentEditable);
-      if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+      if ((e.key === "[" || e.key === "]") && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        e.preventDefault();
+        stepChapter(e.key === "]" ? 1 : -1);
+      } else if (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey) {
         e.preventDefault();
         searchEl.focus();
         searchEl.select();
@@ -1693,7 +1797,7 @@
 
     redToggleEl.onclick = () => {
       redOnly = !redOnly;
-      redToggleEl.classList.toggle("active", redOnly);
+      redToggleEl.classList.toggle("active", redOnly); redToggleEl.setAttribute("aria-pressed", redOnly ? "true" : "false");
       if (searchEl.value.trim()) doSearch();
       else showBook(currentBook);
       savePosition();
@@ -1723,7 +1827,7 @@
 
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
-      themeToggleEl.textContent = theme === "dark" ? "Light" : "Dark";
+      themeToggleEl.textContent = theme === "dark" ? "☀ Light mode" : "☾ Dark mode";   // CHANGED v2.11.0: says what a tap does
       store.set("kjv-theme", theme);
       const themeColor = document.querySelector('meta[name="theme-color"]');
       if (themeColor) themeColor.setAttribute("content", theme === "dark" ? "#0d0f12" : "#f7f5f2");

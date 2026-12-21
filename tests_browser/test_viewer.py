@@ -1,4 +1,4 @@
-"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 2.10.0
+"""Headless-browser checks for the GitHub Pages viewer (docs/index.html).  Version: 2.11.0
 
 Kept out of tests/ because it needs Playwright and Chromium:
   python3 -m pip install 'playwright>=1.45,<2' pytest && python3 -m playwright install --with-deps chromium
@@ -255,16 +255,25 @@ def test_words_of_jesus_red_italic_in_quotes(page):
     assert v.locator(".jq-o").evaluate("e => getComputedStyle(e, '::before').content") == '"\u201c"'
 
 
+def show_display(page):
+    """v2.11.0: the toggles live in the Display panel; open it if it is closed."""
+    if page.is_hidden("#displayPanel"):
+        page.click("#displayBtn")
+        page.wait_for_selector("#displayPanel", state="visible")
+
+
 def test_words_toggle_and_persistence(page):
     open_at(page, "#Mark/5/41")
     sel = '.verse[data-ref="5:41"]'
     assert page.inner_html(sel).count('class="jw"') == 3
+    show_display(page)
     page.click("#wordsToggle")
     assert 'class="jw"' not in page.inner_html(sel)
     assert page.get_attribute("#wordsToggle", "aria-pressed") == "false"
     page.reload()
     page.wait_for_selector(sel)
     assert 'class="jw"' not in page.inner_html(sel)          # remembered
+    show_display(page)
     page.click("#wordsToggle")
     assert page.inner_html(sel).count('class="jw"') == 3
 
@@ -289,6 +298,7 @@ def test_jesus_only_toggle(page):
     open_at(page, "#Gen/1/5")
     sel = '.verse[data-ref="1:5"]'
     assert '>HE</span>' in page.inner_html(sel)
+    show_display(page)
     page.click("#jesusToggle")
     assert page.get_attribute("#jesusToggle", "aria-pressed") == "true"
     assert 'class="divine"' not in page.inner_html(sel)
@@ -298,6 +308,7 @@ def test_jesus_only_toggle(page):
     page.reload()
     page.wait_for_selector('.verse[data-ref="1:1"]')
     assert page.get_attribute("#jesusToggle", "aria-pressed") == "true"      # remembered
+    show_display(page)
     page.click("#jesusToggle")
     assert 'class="divine">GOD' in page.inner_html('.verse[data-ref="1:1"]')
 
@@ -321,3 +332,47 @@ def test_viewer_works_without_pronoun_why_file(page):
     open_at(page, "#Gen/1/5")
     html = page.inner_html('.verse[data-ref="1:5"]')
     assert '>HE</span>' in html and "has-why" not in html
+
+
+def test_display_panel_opens_closes_and_keeps_focus(page):
+    # NEW v2.11.0
+    open_at(page, "#John/3/16")
+    assert page.is_hidden("#displayPanel")
+    page.click("#displayBtn")
+    assert page.is_visible("#displayPanel") and page.get_attribute("#displayBtn", "aria-expanded") == "true"
+    page.keyboard.press("Escape")
+    assert page.is_hidden("#displayPanel") and page.get_attribute("#displayBtn", "aria-expanded") == "false"
+    assert page.evaluate("document.activeElement && document.activeElement.id") == "displayBtn"
+    page.click("#displayBtn")
+    page.click(".verse[data-ref='3:16'] .verse-text")          # a click outside closes it
+    assert page.is_hidden("#displayPanel")
+
+
+def test_chapter_stepper_and_keys(page):
+    # NEW v2.11.0: next/prev chapter, across a book boundary, and the [ ] keys
+    open_at(page, "#John/3/1")
+    page.click("#nextChap")
+    page.wait_for_function("document.getElementById('chapterJump').value === '4'")
+    page.click("#prevChap")
+    page.wait_for_function("document.getElementById('chapterJump').value === '3'")
+    page.keyboard.press("]")
+    page.wait_for_function("document.getElementById('chapterJump').value === '4'")
+    open_at(page, "#John/21/1")
+    page.click("#nextChap")                                      # John 21 is the last chapter: on to Acts 1
+    page.wait_for_function("document.getElementById('bookTitle').textContent === 'ACTS'")
+    assert page.input_value("#chapterJump") == "1"
+    page.click("#prevChap")                                      # and back to John 21
+    page.wait_for_function("document.getElementById('bookTitle').textContent === 'JOHN'")
+    assert page.input_value("#chapterJump") == "21"
+
+
+def test_mobile_header_is_compact(browser, base_url):
+    # NEW v2.11.0: the reading area gets most of a phone screen
+    ctx = browser.new_context(viewport={"width": 390, "height": 780}, is_mobile=True, has_touch=True)
+    pg = ctx.new_page()
+    pg.goto(base_url + "#John/3/16")
+    pg.wait_for_selector(".verse")
+    assert pg.evaluate("document.querySelector('header').getBoundingClientRect().height") < 190
+    assert pg.is_visible("#displayBtn") and pg.is_hidden("#jesusToggle")
+    assert pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth")   # no sideways scroll
+    ctx.close()

@@ -1,4 +1,4 @@
-# Jesus-Centric KJV (v2.10.0)
+# Jesus-Centric KJV (v2.11.0)
 
 Independent modernization and Jesus-centric markup of the public-domain King James Version.
 
@@ -144,3 +144,7 @@ It is used as published: its spelling, punctuation and curly apostrophes are kep
 Thanks to bibleprotector.com for preparing and distributing the PCE text. The words-of-JESUS spans come from the public-domain eBible.org KJV (via seven1m/open-bibles).
 
 Earlier versions used the takelley1/plaintext-bible-kjv files. `docs/crosscheck-report.md` compares that text with PCE.
+
+## Viewer layout (v2.11.0)
+
+The header is compact: title, book search, chapter picker with previous/next buttons, and search. Everything else (Words of JESUS, Red verses only, JESUS only, light/dark mode, red color, text size, reading width, Suggest a correction) is in the **Display** panel. On a phone the header is three short rows and the panel opens full width. Press `[` and `]` to step between chapters (it continues into the neighbouring book); `Esc` closes the panel.
